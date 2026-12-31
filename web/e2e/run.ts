@@ -40,6 +40,32 @@ const checks: Record<string, () => Promise<unknown>> = {
     assert.deepEqual(strange, [])
   }),
 
+  'the bug shows itself in both forms, once in each': () => both(async (language) => {
+    const { page } = await visit(language)
+    const dark = () => page.locator('.diff .line').evaluateAll((all) => all.filter((e) => getComputedStyle(e).color === 'rgb(255, 255, 255)').map((e) => e.textContent!.slice(1).trim()))
+    assert.deepEqual(await dark(), [])
+    await page.click('.twice .main')
+    assert.deepEqual(await dark(), [data.twice.line, data.twice.line])
+  }),
+
+  'somebody who always answers right ends with all of them, from the keyboard': () => both(async (language) => {
+    const { page, strange } = await visit(language)
+    const rounds = data.examples.slice(1)
+    await page.locator('.ask button').first().focus()
+    for (const { said, why } of rounds) {
+      if (!said) await page.keyboard.press('Tab')
+      await page.keyboard.press('Enter')
+      assert.ok((await page.locator('.verdict').innerText()).includes(why[language]))
+      assert.equal(await page.locator('.rounds .bench').getAttribute('data-test'), said ? 'fails' : 'passes')
+      await page.keyboard.press('Enter')
+    }
+    const total = String(rounds.length)
+    assert.equal((await page.locator('.end h3').innerText()).split(total).length, 3)
+    await page.keyboard.press('Enter')
+    assert.equal(await page.locator('.ask button').count(), 2)
+    assert.deepEqual(strange, [])
+  }),
+
   'every mark is a fix of the study': async () => {
     const { page } = await visit('en')
     const { decided, ...pool } = data.results.people.pool
@@ -69,6 +95,8 @@ const checks: Record<string, () => Promise<unknown>> = {
         const found = await page.evaluate(async () => (await (window as unknown as { axe: { run(): Promise<{ violations: { id: string; nodes: { html: string }[] }[] }> } }).axe.run()).violations.map((v) => `${v.id}: ${v.nodes[0]!.html}`))
         assert.deepEqual(found, [])
         await page.locator('.bench button').first().click()
+        await page.click('.twice .main')
+        await page.locator('.ask button').first().click()
       }
     }
   }),

@@ -3,7 +3,7 @@ import type { Copy, Language } from './copy.ts'
 import type { Rows, Twice } from './example.ts'
 import { h } from './html.ts'
 
-export function twice(bug: Twice, comments: { fixes: number; explained: number }, t: Copy, language: Language, n: (value: number) => string): HTMLElement {
+export function twice(bug: Twice, comments: { fixes: number; withComment: number; read: number; says: number }, t: Copy, language: Language, n: (value: number) => string): HTMLElement {
   const when = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString(language === 'es' ? 'es-AR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })
   const sheet = (form: 'natural' | 'reversed', title: string, note: string): HTMLElement => {
     const { rows, url, date }: { rows: Rows; url: string; date: string } = bug[form]
@@ -26,7 +26,7 @@ export function twice(bug: Twice, comments: { fixes: number; explained: number }
       sheet('natural', t.natural, t.naturalNote(lines(bug.natural.rows))),
       h('div', { class: 'made' },
         sheet('reversed', t.reversed, t.reversedNote(lines(bug.reversed.rows))),
-        h('h3', {}, t.commentsTitle(n(comments.explained), n(comments.fixes))),
-        h('p', {}, t.comments))))
+        h('h3', {}, t.commentsTitle(n(comments.withComment), n(comments.fixes))),
+        h('p', {}, t.comments(n(comments.says), n(comments.read))))))
   return section
 }

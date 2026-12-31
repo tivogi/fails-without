@@ -26,7 +26,7 @@ const count = <T>(all: T[], by: (one: T) => string): Record<string, number> => {
 const settled = (a: Answer): Answer['verdict'] => (a.verdict === 'passes-anyway' && a.why === NEVER_READ ? 'cannot-tell' : a.verdict)
 const DECIDED = ['catches', 'passes-anyway', 'does-not-load']
 
-export function people(fixes: Fix[], answers: Map<string, Answer>) {
+export function people(fixes: Fix[], answers: Map<string, Answer>, read: { says: boolean }[] = []) {
   const of = (some: Fix[]) => {
     const said = some.map((f) => answers.get(f.sha)).filter((a) => a !== undefined)
     const decided = said.filter((a) => DECIDED.includes(settled(a)))
@@ -40,7 +40,7 @@ export function people(fixes: Fix[], answers: Map<string, Answer>) {
     pool: of(fixes),
     ai: of(fixes.filter((f) => f.ai)),
     // Of the fixes with a test that catches the bug, the ones that exams are made of.
-    comments: { fixes: fixes.filter((f) => answers.get(f.sha)?.verdict === 'catches').length, explained: fixes.filter((f) => f.comment && answers.get(f.sha)?.verdict === 'catches').length },
+    comments: { fixes: fixes.filter((f) => answers.get(f.sha)?.verdict === 'catches').length, withComment: fixes.filter((f) => f.comment && answers.get(f.sha)?.verdict === 'catches').length, read: read.length, says: read.filter((r) => r.says).length },
     first: { decided: first.length, passesAnyway: firstAnyway, leads: first.length > 0 && firstAnyway / first.length >= LEADS },
     passesAnyway: fixes.filter((f) => { const a = answers.get(f.sha); return a && settled(a) === 'passes-anyway' }).map(({ library, sha, subject }) => ({ library, sha, subject })),
   }
@@ -83,7 +83,7 @@ if (import.meta.main) {
   const origins = looked.flatMap((l) => l.origin ?? [])
   const cases = existsSync(file('cases.json')) ? (JSON.parse(readFileSync(file('cases.json'), 'utf8')) as Case[]) : []
   const results = {
-    people: people(fixes, new Map(lines<Answer>('people.jsonl').map((a) => [a.sha, a]))),
+    people: people(fixes, new Map(lines<Answer>('people.jsonl').map((a) => [a.sha, a])), JSON.parse(readFileSync(file('comments.json'), 'utf8')) as { says: boolean }[]),
     origins: { looked: looked.length, proved: origins.length, ...count(origins, (o) => o.kind), withoutSuspects: looked.filter((l) => !l.origin && !l.no).length, suspects: count(looked.filter((l) => !l.origin).flatMap((l) => l.no ?? []), (n) => n.why) },
     exam: exam(cases, new Map(lines<Answered>('journal.jsonl').map((a) => [a.key, a])), new Map(lines<Proved>('proofs.jsonl').map((p) => [p.key, p]))),
   }

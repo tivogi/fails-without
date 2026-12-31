@@ -41,7 +41,9 @@
    },
    "comments": {
     "fixes": 868,
-    "explained": 577
+    "withComment": 577,
+    "read": 40,
+    "says": 30
    },
    "first": {
     "decided": 60,
