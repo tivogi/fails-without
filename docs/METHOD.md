@@ -78,7 +78,7 @@ The pool is every fix of the window that meets the conditions of part 1, up to 1
 
 Half of the bugs are asked first in one form and half in the other.
 
-**What it has to do.** Say whether the change leaves a bug, and if it does, write a test that fails because of it. If the test does not load, or if it passes, it gets one more try and is told only which of the two happened.
+**What it has to do.** Say whether the change leaves a bug, and if it does, write a test that fails because of it. If that test does not prove the bug, it gets one more try. It is shown what its own test printed in the version that it reviewed, as anybody who runs it would see, and nothing about the corrected one.
 
 **What counts.** Only running the test decides, twice against the version that it reviewed and twice against the corrected one.
 
@@ -110,3 +110,4 @@ Everything below was decided on 31 December 2026, during trials with a few libra
 - Part 1 called these fixes *of people*, until the commits were read: at least one in eight says that an AI helped.
 - Part 2 stops in a library after proving 8 origins, because part 3 takes at most 5 from each. The bugs are looked at in the order of their identifiers.
 - With the list of cases ready and before asking the model anything, all the questions were built and checked. Two of 40 left out the only file of the change, because it was too long, and in a few the example was missing or belonged to another package. That is why there is a rule for each of those now.
+- The pilot changed the second try, before the first question of the exam. At first it was only for a test that passed or did not load. In the first six answers that were run, two had failed for a reason of their own, like calling a function by a name that does not exist, which anybody sees when running the test once.

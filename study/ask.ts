@@ -13,7 +13,7 @@ import { type Case, corrected, type Form } from './cases.ts'
 import { Budget } from './lib/budget.ts'
 import { Journal } from './lib/journal.ts'
 import { ask, NoService } from './lib/matilda.ts'
-import type { Proof, Proved } from './prove.ts'
+import type { Proved } from './prove.ts'
 import { prompt, SCHEMA, view, type View } from './view.ts'
 
 export interface Answered {
@@ -30,21 +30,22 @@ export interface Answered {
   /** Missing when it did not answer in the shape that was asked for. */
   answer?: { bug: boolean; where: string; what: string; test: string }
 }
-export interface Question { one: Case; form: Form; attempt: 1 | 2; why?: Proof }
+export interface Question { one: Case; form: Form; attempt: 1 | 2; first?: Answered; proved?: Proved }
 
 const PER_CASE = 80_000
 /** The free plan gives 5 million once and 2 more each week. This stays inside the first part. */
 const LIMIT = 4_800_000
 
 /** Half of the bugs are asked first in one form and half in the other. */
-export function questions(cases: Case[], asked: (key: string) => Answered | undefined, proof: (key: string) => Proof | undefined): Question[] {
+export function questions(cases: Case[], asked: (key: string) => Answered | undefined, proof: (key: string) => Proved | undefined): Question[] {
   const forms = (i: number): Form[] => (i % 2 ? ['reversed', 'natural'] : ['natural', 'reversed'])
   const all = [0, 1].flatMap((turn) => cases.map((one, i) => ({ one, form: forms(i)[turn]! }))).concat(cases.filter((c) => c.clean).map((one) => ({ one, form: 'clean' })))
   return all.flatMap(({ one, form }): Question[] => {
     const key = `${one.id}|${form}`
-    if (!asked(`${key}|1`)) return [{ one, form, attempt: 1 }]
-    const why = proof(`${key}|1`)
-    return !asked(`${key}|2`) && (why === 'does-not-fail' || why === 'does-not-load') ? [{ one, form, attempt: 2, why }] : []
+    const first = asked(`${key}|1`)
+    if (!first) return [{ one, form, attempt: 1 }]
+    const proved = proof(`${key}|1`)
+    return proved && proved.proof !== 'proved' && !asked(`${key}|2`) ? [{ one, form, attempt: 2, first, proved }] : []
   })
 }
 
@@ -55,9 +56,15 @@ export function look(repo: string, one: Case, form: Form): View {
   return view({ repo, before: `${one.origin}~1`, after, source: form === 'natural' ? one.originSource : [...new Set([...one.originSource, ...one.fixSource])], ...example })
 }
 
-/** The second try says which of the two things happened, and nothing else. */
-export const again = (first: string, test: string, why: Proof): string =>
-  `${first}\n\nYou already answered that there is a bug, with this test:\n\n${test}\n\nIt was run against the version that has the change, and ${why === 'does-not-load' ? 'the test file did not load' : 'it passed'}. Answer again. You may correct the test, choose another bug, or say that there is none.`
+/** The second try shows what its own test printed in the version that it reviewed, as anybody who runs it would see. It never mentions the corrected one. */
+export function again(question: string, { answer }: Answered, { proof, output }: Proved): string {
+  const { where, what, test } = answer!
+  // oxlint-disable-next-line no-control-regex -- the colours of the terminal start with one
+  const printed = output.replace(/\u001b\[[\d;]*m/g, '').trim().slice(0, 1500)
+  return [question, `You already answered that there is a bug in ${where}: ${what}`, `This was your test:\n\n${test}`,
+    `It was run against the version that has the change. ${proof === 'does-not-fail' ? 'It passed.' : `This is what it printed:\n\n${printed}`}`,
+    'Answer again. You may correct the test, choose another bug, keep your answer, or say that there is no bug.'].join('\n\n')
+}
 
 if (import.meta.main) {
   const [which = '', most = '1000'] = process.argv.slice(2)
@@ -68,18 +75,18 @@ if (import.meta.main) {
   const proofs = new Journal<Proved>(at('./data/proofs.jsonl'))
   const budget = new Budget(LIMIT, PER_CASE)
   for (const a of journal.all()) budget.spend(a.tokens)
-  const pending = questions(all.filter((c) => c.pilot === (which === 'pilot')), (k) => journal.get(k), (k) => proofs.get(k)?.proof)
+  const pending = questions(all.filter((c) => c.pilot === (which === 'pilot')), (k) => journal.get(k), (k) => proofs.get(k))
   console.log(`${pending.length} questions left, ${budget.spent} tokens spent`)
-  for (const { one, form, attempt, why } of pending.slice(0, Number(most))) {
+  for (const { one, form, attempt, first, proved } of pending.slice(0, Number(most))) {
     if (budget.closed) { console.log('The limit of tokens is close. It stops here.'); break }
     const repo = at(`../.cache/${one.library.replace('/', '__')}.git`)
     if (!existsSync(repo)) git(at('..'), 'clone', '-q', '--bare', '--filter=blob:none', `https://github.com/${one.library}.git`, repo)
     const seen = look(repo, one, form)
-    const first = prompt(seen)
+    const question = prompt(seen)
     const start = Date.now()
     let said
     try {
-      said = await ask<NonNullable<Answered['answer']>>(attempt === 1 ? first : again(first, journal.get(`${one.id}|${form}|1`)!.answer!.test, why!), SCHEMA)
+      said = await ask<NonNullable<Answered['answer']>>(first && proved ? again(question, first, proved) : question, SCHEMA)
     } catch (error) {
       if (!(error instanceof NoService)) throw error
       console.log(`Matilda did not answer: ${error.message}\nNothing was lost. The same command continues from here.`)

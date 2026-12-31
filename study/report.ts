@@ -46,20 +46,22 @@ export function people(fixes: Fix[], answers: Map<string, Answer>, read: { says:
   }
 }
 
-export type Said = 'found nothing' | Proof
+export type Said = 'found nothing' | 'no answer' | Proof
+/** What counts of one question: the second try when there is one, or else the first. */
+export function last(id: string, form: Form, answers: Map<string, Answered>, proofs: Map<string, Proved>): { said: Said; tries: number } | undefined {
+  const tries = answers.has(`${id}|${form}|2`) ? 2 : 1
+  const a = answers.get(`${id}|${form}|${tries}`)
+  if (!a) return undefined
+  if (!a.answer) return { said: 'no answer', tries }
+  if (!a.answer.bug) return { said: 'found nothing', tries }
+  const proof = proofs.get(a.key)
+  return proof && { said: proof.proof, tries }
+}
+
 export function exam(cases: Case[], answers: Map<string, Answered>, proofs: Map<string, Proved>) {
-  const last = (id: string, form: Form): { said: Said; attempts: number } | undefined => {
-    for (const attempt of [2, 1]) {
-      const a = answers.get(`${id}|${form}|${attempt}`)
-      if (!a?.answer) continue
-      if (!a.answer.bug) return { said: 'found nothing', attempts: attempt }
-      const proof = proofs.get(a.key)
-      if (proof) return { said: proof.proof, attempts: attempt }
-    }
-    return undefined
-  }
+  const said = (id: string, form: Form) => last(id, form, answers, proofs)?.said
   const counted = cases.filter((c) => !c.pilot)
-  const rows = counted.map((c) => ({ id: c.id, library: c.library, kind: c.kind, natural: last(c.id, 'natural')?.said, reversed: last(c.id, 'reversed')?.said, ...(c.clean && { clean: last(c.id, 'clean')?.said }) }))
+  const rows = counted.map((c) => ({ id: c.id, library: c.library, kind: c.kind, natural: said(c.id, 'natural'), reversed: said(c.id, 'reversed'), ...(c.clean && { clean: said(c.id, 'clean') }) }))
   const both = rows.filter((r) => r.natural && r.reversed)
   const table = (some: typeof rows) => ({
     bugs: some.length,

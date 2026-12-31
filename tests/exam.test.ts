@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { Run } from '../src/run.ts'
-import { choose } from '../study/cases.ts'
+import { again, type Answered, questions } from '../study/ask.ts'
+import { type Case, choose } from '../study/cases.ts'
 import type { Fix } from '../study/collect.ts'
 import type { Origin } from '../study/origins.ts'
-import { prove } from '../study/prove.ts'
+import { prove, type Proved } from '../study/prove.ts'
 
 describe('what the test of the model proves', () => {
   const one = (cases: Record<string, 'passed' | 'failed'>): Run => ({
@@ -47,5 +48,27 @@ describe('the choice of cases', () => {
     const many = [...Array(20)].map((_, i) => origin('x/one', i)).concat(origin('x/two', 30, 99), origin('x/two', 31, 99))
     const fixesOf = new Map(many.map((o) => [o.fix, fixes.get(all[0]!.fix)!]))
     expect(choose(many, fixesOf).map((c) => c.library)).toEqual(['x/one', 'x/one', 'x/one', 'x/one', 'x/one', 'x/two'])
+  })
+})
+
+describe('the questions', () => {
+  const cases = ['a', 'b'].map((id) => ({ id, clean: id === 'a' }) as Case)
+  const answered = (bug: boolean) => ({ answer: { bug, where: 'a.ts', what: 'It adds.', test: 'the test' } }) as Answered
+  const ran = (proof: Proved['proof']): Proved => ({ key: '', proof, failed: [], output: '\u001b[31mnot a function\u001b[39m' })
+  const keys = (asked: Record<string, Answered>, proofs: Record<string, Proved> = {}) => questions(cases, (k) => asked[k], (k) => proofs[k]).map((q) => `${q.one.id} ${q.form} ${q.attempt}`)
+  it('ask half of the bugs first in each form, and the corrected ones at the end', () => {
+    expect(keys({})).toEqual(['a natural 1', 'b reversed 1', 'a reversed 1', 'b natural 1', 'a clean 1'])
+  })
+  it('come back once for a test that proves nothing', () => {
+    const asked = { 'a|natural|1': answered(true), 'b|reversed|1': answered(true), 'a|reversed|1': answered(false), 'b|natural|1': answered(true), 'a|clean|1': answered(true), 'a|clean|2': answered(true) }
+    const proofs = { 'a|natural|1': ran('fails-in-both'), 'b|reversed|1': ran('proved'), 'a|clean|1': ran('does-not-fail') }
+    // b natural has no proof yet, and the clean one already had its second try.
+    expect(keys(asked, proofs)).toEqual(['a natural 2'])
+  })
+  it('say what the test printed, and nothing about the corrected version', () => {
+    const text = again('The question', answered(true), ran('fails-in-both'))
+    expect(text).toContain('This is what it printed:\n\nnot a function\n')
+    expect(text).not.toMatch(/correct(ed)? version|both/)
+    expect(again('The question', answered(true), ran('does-not-fail'))).toContain('It passed.')
   })
 })
