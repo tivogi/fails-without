@@ -19,3 +19,29 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: node check.mjs tool
+  # The Action, used as somebody else would use it: in a small project, with a test that catches a bug and one that does not.
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { path: tool, persist-credentials: false }
+      - run: |
+          git init -q -b main . && git config user.name ci && git config user.email ci@example.com
+          echo 'tool/' > .gitignore
+          mkdir test && echo 'export const add = (a, b) => a - b' > add.mjs
+          git add -A && git commit -q -m 'the bug'
+          echo 'export const add = (a, b) => a + b' > add.mjs
+          printf "import { test } from 'node:test'\nimport assert from 'node:assert'\nimport { add } from '../add.mjs'\ntest('adds', () => assert.equal(add(2, 3), 5))\n" > test/add.test.mjs
+          git add -A && git commit -q -m 'fix: add'
+      - uses: ./tool
+        with: { test: 'node --test {tests}', before: HEAD~1 }
+      - run: |
+          test -z "$(git status --porcelain)"
+          sed -i 's/add(2, 3), 5/add(2, 0), 2/' test/add.test.mjs && git add -A && git commit -q --amend --no-edit
+      - id: weak
+        continue-on-error: true
+        uses: ./tool
+        with: { test: 'node --test {tests}', before: HEAD~1 }
+      - run: test "$OUTCOME" = failure
+        env: { OUTCOME: '${{ steps.weak.outcome }}' }
