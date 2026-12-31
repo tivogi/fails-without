@@ -23,6 +23,11 @@ describe('what the test of the model proves', () => {
     ['does-not-load', twice({}), good],
     ['changes-its-mind', [bad[0]!, good[0]!], good],
     ['changes-its-mind', bad, [bad[0]!, good[0]!]],
+    // Some projects run each file again in a second way, which old versions do not have. That is not about the test.
+    ['proved', twice({ 'f.test.ts > f.test.ts': 'failed', 'f.test.ts > adds': 'failed' }), twice({ 'f.test.ts > f.test.ts': 'failed', 'f.test.ts > adds': 'passed' })],
+    ['does-not-fail', twice({ 'f.test.ts > f.test.ts': 'failed', 'f.test.ts > adds': 'passed' }), good],
+    // Every test passes and the command complains of something else, like an error that nobody caught.
+    ['fails-in-both', good.map((r) => ({ ...r, ok: false })), good.map((r) => ({ ...r, ok: false }))],
     // Half of the file is right and the other half accuses the corrected version of something.
     ['fails-in-both', twice({ a: 'failed', b: 'failed' }), twice({ a: 'passed', b: 'failed' })],
   ] as const)('%s', (proof, reviewed, corrected) => expect(prove([...reviewed], [...corrected]).proof).toBe(proof))

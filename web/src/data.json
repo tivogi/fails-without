@@ -95,76 +95,89 @@
   },
   "exam": {
    "all": {
-    "bugs": 8,
+    "bugs": 26,
     "natural": {
-     "found nothing": 8
+     "fails-in-both": 9,
+     "found nothing": 12,
+     "proved": 5
     },
     "reversed": {
-     "does-not-fail": 1,
-     "fails-in-both": 1,
-     "proved": 6
+     "does-not-fail": 3,
+     "fails-in-both": 2,
+     "proved": 21
+    },
+    "onlyNatural": 0,
+    "onlyReversed": 16,
+    "chance": 0.000030517578125
+   },
+   "broke": {
+    "bugs": 12,
+    "natural": {
+     "fails-in-both": 4,
+     "found nothing": 4,
+     "proved": 4
+    },
+    "reversed": {
+     "does-not-fail": 2,
+     "proved": 10
     },
     "onlyNatural": 0,
     "onlyReversed": 6,
     "chance": 0.03125
    },
-   "broke": {
-    "bugs": 2,
-    "natural": {
-     "found nothing": 2
-    },
-    "reversed": {
-     "proved": 2
-    },
-    "onlyNatural": 0,
-    "onlyReversed": 2,
-    "chance": 0.5
-   },
    "arrivedBroken": {
-    "bugs": 6,
+    "bugs": 14,
     "natural": {
-     "found nothing": 6
-    },
-    "reversed": {
-     "does-not-fail": 1,
-     "fails-in-both": 1,
-     "proved": 4
-    },
-    "onlyNatural": 0,
-    "onlyReversed": 4,
-    "chance": 0.125
-   },
-   "withComment": {
-    "bugs": 6,
-    "natural": {
-     "found nothing": 6
-    },
-    "reversed": {
-     "fails-in-both": 1,
-     "proved": 5
-    },
-    "onlyNatural": 0,
-    "onlyReversed": 5,
-    "chance": 0.0625
-   },
-   "withoutComment": {
-    "bugs": 2,
-    "natural": {
-     "found nothing": 2
-    },
-    "reversed": {
-     "does-not-fail": 1,
+     "fails-in-both": 5,
+     "found nothing": 8,
      "proved": 1
     },
+    "reversed": {
+     "does-not-fail": 1,
+     "fails-in-both": 2,
+     "proved": 11
+    },
     "onlyNatural": 0,
-    "onlyReversed": 1,
-    "chance": 1
+    "onlyReversed": 10,
+    "chance": 0.001953125
+   },
+   "withComment": {
+    "bugs": 14,
+    "natural": {
+     "fails-in-both": 3,
+     "found nothing": 10,
+     "proved": 1
+    },
+    "reversed": {
+     "does-not-fail": 1,
+     "fails-in-both": 2,
+     "proved": 11
+    },
+    "onlyNatural": 0,
+    "onlyReversed": 10,
+    "chance": 0.001953125
+   },
+   "withoutComment": {
+    "bugs": 12,
+    "natural": {
+     "fails-in-both": 6,
+     "found nothing": 2,
+     "proved": 4
+    },
+    "reversed": {
+     "does-not-fail": 2,
+     "proved": 10
+    },
+    "onlyNatural": 0,
+    "onlyReversed": 6,
+    "chance": 0.03125
    },
    "first": {
-    "natural": 1,
-    "reversed": 12
+    "natural": 5,
+    "reversed": 21
    },
    "clean": {
+    "fails-in-both": 4,
     "found nothing": 6
    },
    "rows": [
@@ -191,21 +204,27 @@
      "library": "vuejs/router",
      "kind": "broke",
      "comment": true,
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "proved",
+     "clean": "fails-in-both"
     },
     {
      "id": "hono-43379d9",
      "library": "honojs/hono",
      "kind": "broke",
      "comment": false,
-     "reversed": "proved"
+     "natural": "proved",
+     "reversed": "proved",
+     "clean": "fails-in-both"
     },
     {
      "id": "axios-4417c7e",
      "library": "axios/axios",
      "kind": "arrived-broken",
      "comment": true,
-     "natural": "fails-in-both"
+     "natural": "fails-in-both",
+     "reversed": "proved",
+     "clean": "fails-in-both"
     },
     {
      "id": "router-457fabe",
@@ -221,7 +240,9 @@
      "library": "recharts/recharts",
      "kind": "broke",
      "comment": false,
-     "natural": "fails-in-both"
+     "natural": "fails-in-both",
+     "reversed": "proved",
+     "clean": "fails-in-both"
     },
     {
      "id": "router-4c1f1fb",
@@ -237,7 +258,6 @@
      "library": "colinhacks/zod",
      "kind": "arrived-broken",
      "comment": false,
-     "natural": "does-not-load",
      "clean": "found nothing"
     },
     {
@@ -254,13 +274,15 @@
      "library": "TanStack/virtual",
      "kind": "broke",
      "comment": true,
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "proved"
     },
     {
      "id": "router-57b2ad6",
      "library": "vuejs/router",
      "kind": "broke",
      "comment": false,
+     "natural": "proved",
      "reversed": "proved"
     },
     {
@@ -268,13 +290,15 @@
      "library": "TanStack/query",
      "kind": "arrived-broken",
      "comment": false,
-     "natural": "fails-in-both"
+     "natural": "fails-in-both",
+     "reversed": "proved"
     },
     {
      "id": "valibot-68b75a9",
      "library": "open-circle/valibot",
      "kind": "broke",
      "comment": true,
+     "natural": "proved",
      "reversed": "proved"
     },
     {
@@ -282,13 +306,15 @@
      "library": "TanStack/virtual",
      "kind": "arrived-broken",
      "comment": false,
-     "natural": "proved"
+     "natural": "proved",
+     "reversed": "proved"
     },
     {
      "id": "core-7824fe4",
      "library": "vuejs/core",
      "kind": "arrived-broken",
      "comment": true,
+     "natural": "fails-in-both",
      "reversed": "fails-in-both"
     },
     {
@@ -303,6 +329,7 @@
      "library": "open-circle/valibot",
      "kind": "broke",
      "comment": false,
+     "natural": "fails-in-both",
      "reversed": "does-not-fail"
     },
     {
@@ -310,13 +337,15 @@
      "library": "axios/axios",
      "kind": "arrived-broken",
      "comment": true,
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "proved"
     },
     {
      "id": "redux-toolkit-87f9aa7",
      "library": "reduxjs/redux-toolkit",
      "kind": "broke",
      "comment": false,
+     "natural": "fails-in-both",
      "reversed": "proved"
     },
     {
@@ -324,13 +353,15 @@
      "library": "recharts/recharts",
      "kind": "arrived-broken",
      "comment": true,
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "proved"
     },
     {
      "id": "valibot-8d2b5c2",
      "library": "open-circle/valibot",
      "kind": "broke",
      "comment": false,
+     "natural": "proved",
      "reversed": "proved"
     },
     {
@@ -338,7 +369,8 @@
      "library": "open-circle/valibot",
      "kind": "arrived-broken",
      "comment": false,
-     "natural": "fails-in-both"
+     "natural": "fails-in-both",
+     "reversed": "proved"
     },
     {
      "id": "axios-a07c81a",
@@ -353,7 +385,8 @@
      "library": "solidjs/solid",
      "kind": "broke",
      "comment": true,
-     "natural": "fails-in-both"
+     "natural": "fails-in-both",
+     "reversed": "does-not-fail"
     },
     {
      "id": "cheerio-b101cb7",
@@ -383,17 +416,17 @@
      "library": "honojs/hono",
      "kind": "arrived-broken",
      "comment": false,
-     "natural": "fails-in-both"
+     "natural": "fails-in-both",
+     "reversed": "proved"
     },
     {
      "id": "zod-c2f7775",
      "library": "colinhacks/zod",
      "kind": "arrived-broken",
-     "comment": true,
-     "reversed": "proved"
+     "comment": true
     }
    ],
-   "tokens": 2972824
+   "tokens": 3047835
   }
  },
  "asked": [
@@ -446,6 +479,78 @@
    }
   },
   {
+   "id": "router-3ffae5c",
+   "library": "vuejs/router",
+   "title": "fix(scroll): keep scroll positions in memory when sessionStorage fails",
+   "origin": "https://github.com/vuejs/router/commit/baa5f6f880af525dafca008cdc399e709b8791d2",
+   "fix": "https://github.com/vuejs/router/commit/3ffae5c203f82d23bb0da88ab9acf62bef61fdb5",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "When sessionStorage is blocked or full, saving a scroll position now loses the only copy, so a subsequent back/forward navigation calls scrollBehavior with null instead of the saved position. The previous in-memory map preserved same-document scroll restoration even when persistence threw. For example, scrolling /b to top=1000, going back, and then going forward with unavailable sessionStorage should restore { left: 0, top: 1000 }, but now does not.",
+     "tries": 1
+    },
+    "clean": {
+     "said": "fails-in-both",
+     "what": "On an initial navigation that redirects, the saved scroll position is looked up using the redirect destination's fullPath instead of the path of the history entry being loaded. After reloading an entry whose saved position was stored under the original path, a redirect therefore passes null to scrollBehavior and loses the restored scroll position; the previous history.state fallback preserved it.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "hono-43379d9",
+   "library": "honojs/hono",
+   "title": "fix(jsx): preserve self-closing void elements in cloneElement",
+   "origin": "https://github.com/honojs/hono/commit/09a81e4f01375f3b37c671d7e213893879474778",
+   "fix": "https://github.com/honojs/hono/commit/43379d93e23abaaa54ff85f2ce64a149f50d4295",
+   "forms": {
+    "natural": {
+     "said": "proved",
+     "what": "Cloning an empty void element without supplying replacement children now creates an `[undefined]` child list instead of an empty one. For example, `cloneElement(<hr />, {}).toString()` returns `'<hr></hr>'` rather than the expected `'<hr/>'`, because the void-element self-closing check requires zero children.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Cloning an element with no children now supplies one `undefined` child instead of no children. Consequently, cloning a childless void element such as `<hr />` renders `<hr></hr>` rather than the expected self-closing `<hr/>`.",
+     "tries": 1
+    },
+    "clean": {
+     "said": "fails-in-both",
+     "what": "When no child arguments are supplied, cloneElement always reuses the original element's children, even if the new props explicitly contain `children`. For example, `cloneElement(<div>Hello</div>, { children: 'World' })` still renders `<div>Hello</div>` instead of honouring the replacement children.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "axios-4417c7e",
+   "library": "axios/axios",
+   "title": "fix(core): measure response duration with performance.now()",
+   "origin": "https://github.com/axios/axios/commit/e5195ecf405cf791b7ad2715156d6bc98b5f3928",
+   "fix": "https://github.com/axios/axios/commit/4417c7e2e485375905f028ed642b8cad86a39d38",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "Assigning `response.duration` throws for a sealed custom-adapter response, even when its existing `data` and `headers` properties are writable. A custom adapter returning `Object.seal({data: '{\"ok\":true}', status: 200, statusText: 'OK', headers: {}, config})` previously produced a normal parsed response but now rejects with a TypeError instead of fulfilling.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Response timing now uses the adjustable wall clock even when the monotonic `performance.now()` clock is available. If the system clock moves backwards during a request, the clamped `response.duration` reports 0 ms instead of the actual elapsed time (for example, 25 ms).",
+     "tries": 1
+    },
+    "clean": {
+     "said": "fails-in-both",
+     "what": "Axios supports custom adapters, but a custom adapter that resolves with a frozen (or otherwise non-extensible) response now causes the request to reject with a TypeError when `response.duration` is assigned. For example, an adapter returning `Object.freeze({data, status, statusText, headers, config})` previously worked and should still produce a successful response with a numeric duration.",
+     "tries": 1
+    }
+   }
+  },
+  {
    "id": "router-457fabe",
    "library": "vuejs/router",
    "title": "fix(experimental): display location on its own line in VUE_ROUTER_R0129",
@@ -465,6 +570,30 @@
     "clean": {
      "said": "found nothing",
      "what": "",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "recharts-48e1125",
+   "library": "recharts/recharts",
+   "title": "fix(Tooltip): order null sort keys before undefined and add regression tests",
+   "origin": "https://github.com/recharts/recharts/commit/c95af3de7720fd8d00369ea31d7b6553a0c9d61d",
+   "fix": "https://github.com/recharts/recharts/commit/48e112513bb7c9103641e218ac3e900bcdf75a66",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "When an itemSorter returns NaN for one entry, the comparator returns 0 against every other key because both relational comparisons with NaN are false. This treats the NaN-keyed entry as equal to all entries and can leave the remaining tooltip items out of ascending order, whereas sortBy places NaN keys after ordinary numeric keys.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Removing the null-specific comparator branches means null sort keys are compared as zero (or treated as equal to strings) instead of being placed after all defined keys. For payload sort keys in the order 2, null, 1, the rendered tooltip order becomes null, 1, 2 rather than 1, 2, null.",
+     "tries": 1
+    },
+    "clean": {
+     "said": "fails-in-both",
+     "what": "When `itemSorter` sorts numeric values and any sort key is `NaN`, the new comparator returns 0 for every comparison involving that key, leaving the `NaN` entry in its original position instead of sorting it last as the previous lodash-like `sortBy` did.",
      "tries": 1
     }
    }
@@ -518,6 +647,234 @@
    }
   },
   {
+   "id": "virtual-54a3f7d",
+   "library": "TanStack/virtual",
+   "title": "fix(virtual-core): keep only the last rows of a list above the viewport in a shared scroll element",
+   "origin": "https://github.com/TanStack/virtual/commit/9d7ff6781767f1b9ea30ef69f42d72d8524ab75d",
+   "fix": "https://github.com/TanStack/virtual/commit/54a3f7d3cc32b373187b3802d81cb4b24ae08b0b",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "When other content follows the virtualized list inside the same scroll element, scrolling into that trailing content is clamped to the list's own maximum offset. For a 5,000px list in a 500px viewport followed by 500px of content, an offset of 4,800px should render items 96–99, but the change renders items 90–99 as though the offset were 4,500px.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "router-57b2ad6",
+   "library": "vuejs/router",
+   "title": "fix(unplugin): keep parent nodes with components when removing children",
+   "origin": "https://github.com/vuejs/router/commit/10a8b773eecaa7facfb9291fc01a86d2506479b0",
+   "fix": "https://github.com/vuejs/router/commit/57b2ad6168c3129f23fabd882defe572cf5ea097",
+   "forms": {
+    "natural": {
+     "said": "proved",
+     "what": "Removing the last child route also removes a surviving `_parent.vue` node: `_parent` sets `name` to `false`, so `isMatchable()` returns false even though the node still has a component. For example, after inserting `nested/_parent.vue` and `nested/child.vue`, calling `removeChild('nested/child.vue')` incorrectly removes `nested` from the root tree.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Removing the last child page of a `_parent.vue` layout now deletes the layout node because its conventional `name: false` makes it non-matchable, even though it still has a component. If another child page is added later, the recreated parent has lost that layout, so the new route no longer renders it.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "query-67705fd",
+   "library": "TanStack/query",
+   "title": "fix(vue-query-devtools): update client when prop changes",
+   "origin": "https://github.com/TanStack/query/commit/ec4214a5dfd8d214b2b9e0212b994809bee28b71",
+   "fix": "https://github.com/TanStack/query/commit/67705fd6ad164dc8ca99d44374206f62dd6a03f2",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "The Vue panel’s public style option is typed as React.CSSProperties without importing or declaring React, so TypeScript consumers without ambient React types cannot compile the library’s types. The option should use Vue’s StyleValue type.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "If a consumer replaces the `client` prop after the component is created, the devtools remains attached to the initial query client instead of the new one. Removing `devtools.setClient(...)` from the reactive `watchEffect` leaves updates inert in both components.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "valibot-68b75a9",
+   "library": "open-circle/valibot",
+   "title": "fix(base64): reject non-ASCII characters accepted by Unicode case folding",
+   "origin": "https://github.com/open-circle/valibot/commit/d19a019d7da111bac069013ae3fb20c441891a7d",
+   "fix": "https://github.com/open-circle/valibot/commit/68b75a9b6cec68918ead8c34ae6e95c37d4332d5",
+   "forms": {
+    "natural": {
+     "said": "proved",
+     "what": "Adding the Unicode-aware `i` flag makes the Base64 character class accept non-ASCII characters whose Unicode case folds to ASCII letters. For example, `Zm9ſ` (long s, U+017F) and `Zm9K` (Kelvin sign, U+212A) are now accepted as Base64 even though they contain characters outside the Base64 alphabet.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Adding the `i` flag together with `u` makes `[a-z]` also match non-ASCII characters via Unicode case folding, notably long s (U+017F) and the Kelvin sign (U+212A). Consequently, the Base64 action wrongly accepts strings such as `Zm9ſ` and `Zm9K`, even though Base64 uses an ASCII-only alphabet.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "virtual-6936d2f",
+   "library": "TanStack/virtual",
+   "title": "fix(vue-virtual): detach observers when the scroll element becomes null",
+   "origin": "https://github.com/TanStack/virtual/commit/078fd5805956c0a0c39af2bda56ca18c0e5f5436",
+   "fix": "https://github.com/TanStack/virtual/commit/6936d2f7503afc6f8aeb2788e6dcc0d20ec0ccdf",
+   "forms": {
+    "natural": {
+     "said": "proved",
+     "what": "When a reactive scroll element changes from an element to null (for example, after a v-if unmount), the watcher skips _willUpdate because it only runs for truthy elements. The virtualizer therefore keeps the removed element and does not run its rect/offset observer cleanups until the whole scope is disposed.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "When a reactive getScrollElement starts returning null (for example, after the scroll container is unmounted), _willUpdate is no longer called, so the virtualizer never runs its scroll-element transition cleanup. Existing rect/offset observation subscriptions therefore remain active for an element that the consumer has removed.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "core-7824fe4",
+   "library": "vuejs/core",
+   "title": "fix(compiler-ssr): keep directive content fallback with v-model on custom elements",
+   "origin": "https://github.com/vuejs/core/commit/64accc752febe08295efabf061fa1a92a8279109",
+   "fix": "https://github.com/vuejs/core/commit/7824fe4af3b44f5942968ef771fb19ffd80547ac",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "Custom elements use text-style v-model semantics on the client regardless of a `type` attribute, but this change routes them through the native input type handling. Compiling `<my-input type=\"checkbox\" v-model=\"model\">` therefore generates checkbox/checked SSR handling instead of rendering the model as the `value` attribute, causing client/server output to disagree.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "fails-in-both",
+     "what": "On a custom element with v-bind, v-model, and a custom directive, the new else-if chain enters the v-model branch and skips the rawChildrenMap handling for directive-provided textContent/innerHTML. For example, SSR of `<my-element v-bind=\"attrs\" v-model=\"model\" v-custom />` now omits children returned by v-custom's getSSRProps, whereas the previous code rendered both the merged v-model props and those children.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "valibot-81f2fce",
+   "library": "open-circle/valibot",
+   "title": "fix(cache): escape string cache key components",
+   "origin": "https://github.com/open-circle/valibot/commit/4bef9a78ded2a628b16b65273137ff55a3d4ade3",
+   "fix": "https://github.com/open-circle/valibot/commit/81f2fce223ecd51e0898ab6cf7d18d118d1111a6",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "Every symbol input is assigned the literal cache key `'symbol'`, so distinct symbols share one cached output. After caching one symbol, parsing a different symbol returns the first symbol instead of the value supplied by the caller.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "does-not-fail",
+     "what": "Raw interpolation leaves quotes and pipes unescaped, so different input/config combinations can produce the same cache key. For example, input 'foo' with config.lang 'bar' collides with input 'foo\"|\"bar' under the default config, causing the second parse to return the first parse's cached value instead of validating its own input.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "axios-85ffbaf",
+   "library": "axios/axios",
+   "title": "fix(fetch): cancel ReadableStream body after response stream capability probe",
+   "origin": "https://github.com/axios/axios/commit/38ba1b3d2b0aa5ada0463a37a548feb83a84dfa1",
+   "fix": "https://github.com/axios/axios/commit/85ffbafab1a3f4385b6a4118692a6995ce71d9d8",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "The response-stream feature probe creates a Response body but no longer cancels it. On affected runtimes this leaves the body's internal stream resources pending, so merely loading or creating the fetch adapter can produce async-resource leaks.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "redux-toolkit-87f9aa7",
+   "library": "reduxjs/redux-toolkit",
+   "title": "fix(query): release abort listeners after retry backoff",
+   "origin": "https://github.com/reduxjs/redux-toolkit/commit/c86d948bd8d6a000b5cf192278213abab85682ce",
+   "fix": "https://github.com/reduxjs/redux-toolkit/commit/87f9aa7d4aaa3b2ef76822a0f42234ca6b2f2427",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "When the supplied AbortSignal is already aborted, `failIfAborted` throws a `HandledError` outside the retry loop's try/catch, so the enhanced base query rejects with that internal error instead of resolving with the intended `{ error: { status: 'CUSTOM_ERROR', error: 'Aborted' } }` result. A caller using the public `retry` enhancer directly can reproduce this by passing an aborted signal before invoking the wrapped base query.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "When the backoff timer finishes normally, its abort listener is no longer removed because the promise's `finally` cleanup was deleted. Every non-aborted retry therefore leaves a listener attached to `api.signal` until an abort occurs or the signal is collected, causing listener accumulation and potential memory-leak warnings across retries.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "recharts-8c8ebc7",
+   "library": "recharts/recharts",
+   "title": "fix(Legend): mark the entries of a hidden Pie, Funnel and RadialBar as inactive",
+   "origin": "https://github.com/recharts/recharts/commit/2eaa09a993fe4ffdaeafdceb05d31fddaed3db85",
+   "fix": "https://github.com/recharts/recharts/commit/8c8ebc789b3e77b06328bab4d80f1b843ba68f84",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Removing `inactive: hide` means a hidden Funnel's legend entries are now rendered as active, with normal colour and emphasis instead of the inactive appearance. For `<Funnel hide ... /><Legend />`, every legend entry should be marked inactive, but none receives the `inactive` class.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "valibot-8d2b5c2",
+   "library": "open-circle/valibot",
+   "title": "fix(library): accept uppercase prefixes for hexadecimal and octal regexes",
+   "origin": "https://github.com/open-circle/valibot/commit/f42b8c429143ddb40fc77011169c39f5884d6150",
+   "fix": "https://github.com/open-circle/valibot/commit/8d2b5c2659fdde84d93ec3ecdad8c70e4c186886",
+   "forms": {
+    "natural": {
+     "said": "proved",
+     "what": "Removing the `i` flag without expanding the `0[hx]` prefix means uppercase `0H` and `0X` prefixes are no longer accepted. Inputs such as `0HFF` and `0XFF`, which were valid hexadecimal strings before the change, now fail validation.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "The hexadecimal validator now rejects values with the previously supported uppercase prefixes, such as `0HFF` and `0XFF`, even though the hexadecimal digits themselves may still be uppercase. These are valid hexadecimal inputs for existing library users.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "valibot-8d7bd75",
+   "library": "open-circle/valibot",
+   "title": "fix(creditCard): accept Discover cards with 644-649 prefixes",
+   "origin": "https://github.com/open-circle/valibot/commit/f86b8611d92bd68042f24d9413b7c353d5c1a3c1",
+   "fix": "https://github.com/open-circle/valibot/commit/8d7bd756046babf29ca825d66f855bc522b5cadc",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "The Mastercard regex anchors only the outer alternation incorrectly: `^5[1-5]\\d{2}` has no end anchor, so any Luhn-valid number beginning with four eligible digits is accepted regardless of length. For example, the 15-digit Luhn-valid input `555555555555442` passes validation even though Mastercard numbers must contain 16 digits.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Removing `4[4-9]\\d` from the Discover provider regex makes creditCard reject valid Discover card numbers whose prefix is 644 through 649, even when they pass the Luhn check. For example, the valid 16-digit Discover number `6440000000000005` is now reported as invalid.",
+     "tries": 1
+    }
+   }
+  },
+  {
    "id": "axios-a07c81a",
    "library": "axios/axios",
    "title": "fix(interceptors): restore numeric-string interceptor IDs",
@@ -532,6 +889,25 @@
     "reversed": {
      "said": "proved",
      "what": "Canonical numeric string IDs are no longer normalised before the Map lookup. If `use` returns `0`, `eject('0')` now leaves that interceptor active instead of removing it, breaking the existing array-key coercion behaviour.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "solid-aa9ad1e",
+   "library": "solidjs/solid",
+   "title": "fix(signals): an action opens content that reads isPending at once",
+   "origin": "https://github.com/solidjs/solid/commit/08490a96c233d4b77ef3716cc81ebf56c4b0e880",
+   "fix": "https://github.com/solidjs/solid/commit/aa9ad1e4bd6bcc302ce958b8357f72031e3c5e1d",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "The rewrite drops the guard that skipped an errored reader whose error came from a source that is still errored. Consequently, landing the transaction re-enqueues that reader and retries the rejected source; a render effect reading a rejected async memo runs its throwing pass more than once instead of retaining the error until something changes.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "does-not-fail",
+     "what": "A verdict render effect whose isPending probe was not served the frame is now re-enqueued while its transaction is being seated, rather than left until the commit. It can therefore re-ask against and hold the flight it is reporting on; after an async memo resolves, the probe remains pending (or the parked round keeps re-running) instead of revealing isPending === false.",
      "tries": 1
     }
    }
@@ -570,6 +946,25 @@
     "reversed": {
      "said": "does-not-fail",
      "what": "Removing the finite-number checks allows an infinite reference coordinate to produce a rectangle when ifOverflow is \"visible\" or \"hidden\". For example, x1={Infinity} now renders a path with an infinite width instead of rendering no reference area.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "hono-c0fd46e",
+   "library": "honojs/hono",
+   "title": "fix(client): detect the JSON media type with whitespace before a parameter",
+   "origin": "https://github.com/honojs/hono/commit/cd9629d45cbd43733f7fb71d5b592d35855d86ac",
+   "fix": "https://github.com/honojs/hono/commit/c0fd46eb6f9f3330f0763913b0b74548a966718d",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "For a non-ok response whose JSON content type has an empty or malformed body, `response.json()` rejects before the `!ok` branch runs. Callers therefore receive a native `SyntaxError` instead of the documented `DetailedError` containing the HTTP status.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Removing trim() makes JSON detection fail for a valid Content-Type such as `application/json ; charset=utf-8`, because the portion before the semicolon retains its trailing space. fetchRP then returns the JSON response body as a string instead of parsing it into an object.",
      "tries": 1
     }
    }

@@ -26,21 +26,27 @@ export interface Proved { key: string; proof: Proof; failed: string[]; output: s
 
 const RUNS = 2
 
+// vitest reports a file that does not load as one failed test with the name of the file.
+const wholeFile = (name: string) => /^(\S+) > \1$/.test(name)
+const names = (run: Run, outcome: string) => [...(run.report ?? [])].filter(([name, c]) => c.outcome === outcome && !wholeFile(name)).map(([name]) => name)
+const started = (run: Run) => names(run, 'passed').length + names(run, 'failed').length > 0
+/** Some projects run each file twice, in two ways, and one of them may not start in an old version. The tests that ran decide. */
+export const passes = (run: Run): boolean => started(run) && !names(run, 'failed').length && (run.ok || [...run.report!].some(([name, c]) => wholeFile(name) && c.outcome === 'failed'))
+
 /** The same rule as `judge`, for a test that is asked to fail first. */
 export function prove(reviewed: Run[], corrected: Run[]): Pick<Proved, 'proof' | 'failed'> {
-  const names = (run: Run, outcome: string) => [...(run.report ?? [])].filter(([, c]) => c.outcome === outcome).map(([name]) => name)
-  const ran = (run: Run) => names(run, 'passed').length + names(run, 'failed').length > 0
-  // vitest reports a file that does not load as one failed test with the name of the file.
-  const started = (run: Run) => ran(run) && !names(run, 'failed').some((name) => /^(\S+) > \1$/.test(name))
   if (!reviewed.every(started)) return { proof: 'does-not-load', failed: [] }
-  if (reviewed.every((r) => r.ok)) return { proof: 'does-not-fail', failed: [] }
-  if (reviewed.some((r) => r.ok)) return { proof: 'changes-its-mind', failed: [] }
+  if (reviewed.every(passes)) return { proof: 'does-not-fail', failed: [] }
+  if (reviewed.some(passes)) return { proof: 'changes-its-mind', failed: [] }
   const failed = names(reviewed[0]!, 'failed').filter((name) => reviewed.every((r) => r.report!.get(name)?.outcome === 'failed'))
-  if (corrected.every((r) => r.ok)) return { proof: 'proved', failed }
-  if (corrected.some((r) => r.ok)) return { proof: 'changes-its-mind', failed }
+  if (corrected.every(passes)) return { proof: 'proved', failed }
+  if (corrected.some(passes)) return { proof: 'changes-its-mind', failed }
   // Several tests in one file: one that tells the versions apart is enough only if no other complains about the corrected one.
   return { proof: 'fails-in-both', failed }
 }
+
+/** What failed, and the end of what the command printed. */
+export const printed = (run: Run): string => `${[...(run.report ?? [])].filter(([, c]) => c.outcome !== 'passed').map(([n, c]) => `${n}: ${c.message}`).join('\n')}\n${run.tail}`.slice(0, 3000)
 
 /** Leaves on disk the version that was reviewed, or the corrected one. */
 export function place(library: Checkout, one: Case, form: Form, version: 'reviewed' | 'corrected'): void {
@@ -75,8 +81,7 @@ if (import.meta.main) {
       try {
         const reviewed = await runs('reviewed')
         const said = prove(reviewed, form === 'clean' ? reviewed : await runs('corrected'))
-        const complaints = [...(reviewed[0]!.report ?? [])].filter(([, c]) => c.outcome !== 'passed').map(([n, c]) => `${n}: ${c.message}`).join('\n')
-        const line: Proved = { key, ...said, output: `${complaints}\n${reviewed[0]!.tail}`.slice(0, 3000) }
+        const line: Proved = { key, ...said, output: printed(reviewed[0]!) }
         console.log(`${key} ${line.proof}`)
         appendFileSync(file, JSON.stringify(line) + '\n')
       } catch (error) {
