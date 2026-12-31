@@ -50,17 +50,19 @@ describe('a change that no test can notice', () => {
 
 describe('what the model sees', () => {
   const repo = new Repo(
-    { 'src/a.ts': "import { b } from './b.js'\nexport const a = () => b\n", 'src/b.ts': 'export const b = 1\n', 'src/c.ts': 'secret\n', 'src/a.test.ts': "import { a } from './a'\n" },
-    { 'src/a.ts': "import { b } from './b.js'\nexport const a = () => -b // ~~~~\n" },
+    { 'src/a.ts': "import { b } from './b.js'\nexport const a = () => b\n", 'src/b.ts': 'export const b = 1\n', 'src/c.ts': 'secret\n', 'src/a.test.ts': "the test of that day\n" },
+    { 'src/a.ts': "import { b } from './b.js'\nexport const a = () => -b // ~~~~\n", 'src/a.test.ts': 'a later test\n' },
   )
   afterAll(() => repo.remove())
-  const seen = () => view({ repo: repo.path, before: 'HEAD~1', after: 'HEAD', source: ['src/a.ts'], example: 'src/a.test.ts' })
+  const seen = () => view({ repo: repo.path, before: 'HEAD~1', after: 'HEAD', source: ['src/a.ts'], example: 'src/a.test.ts', exampleAt: 'HEAD~1' })
 
   it('is the change, the changed file, what it imports, and a test as an example', () => {
     expect(seen().files.map((f) => [f.path, f.why])).toEqual([['src/a.test.ts', 'test'], ['src/a.ts', 'changed'], ['src/b.ts', 'imported']])
     expect(seen().testPath).toBe('src/fails-without.test.ts')
     expect(prompt(seen())).toContain('+export const a = () => -b')
     expect(prompt(seen())).not.toContain('secret')
+    expect(prompt(seen())).toContain('the test of that day')
+    expect(prompt(seen())).not.toContain('a later test')
   })
   it('cannot close the marks around it', () => expect(prompt(seen())).toContain('\n~~~~~\n'))
   it('follows the ways of importing a file', () => {

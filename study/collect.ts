@@ -21,6 +21,8 @@ export interface Fix {
   lines: number
   /** One of the most recent of its library, which are the sample of part 1. The rest only feed part 2. */
   sample: boolean
+  /** The commit says that an AI helped to write it. Many others may not say it. */
+  ai: boolean
 }
 
 const CACHE = fileURLToPath(new URL('../.cache/', import.meta.url))
@@ -35,6 +37,8 @@ const FIX = /^(fix|bugfix)(\([^)]*\))?!?:|^fix(es|ed)?\b/i
 /** Fixes of something that is not the behaviour of the library. */
 const OTHER = /^\w+\((docs?|ci|test|tests|deps|deps-dev|types?|build|release|examples?|www|website|lint|jsr|bench(marks?)?|playground)\)|\b(typos?|lint(er|ing)?|flaky|changelog|readme|jsdoc|types? only|type error|typings?|typecheck)\b/i
 const CODE = /\.[cm]?[jt]sx?$|\.vue$/
+const TOOLS = 'claude|copilot|cursor|codex|gemini|devin'
+const AI = new RegExp(`^\\s*(co-authored-by|assisted-by):.*\\b(${TOOLS})\\b|generated (with|by) .*\\b(${TOOLS})\\b`, 'im')
 
 function history(library: Library): string {
   const folder = `${CACHE}${library.repo.replace('/', '__')}.git`
@@ -49,11 +53,11 @@ function history(library: Library): string {
 /** `git log --raw` names the files of every commit without reading them, so this takes one call and not hundreds. */
 export function candidates(library: Library): Fix[] {
   const folder = history(library)
-  const log = git(folder, 'log', library.head, '--first-parent', '--no-merges', '--no-renames', '--raw', '-z', `--since=${WINDOW.from}T00:00:00Z`, `--until=${WINDOW.to}T23:59:59Z`, '--format=%x01%H%x02%cI%x02%s')
+  const log = git(folder, 'log', library.head, '--first-parent', '--no-merges', '--no-renames', '--raw', '-z', `--since=${WINDOW.from}T00:00:00Z`, `--until=${WINDOW.to}T23:59:59Z`, '--format=%x01%H%x02%cI%x02%s%x02%b')
   const found: Fix[] = []
   for (const entry of log.split('\x01').slice(1)) {
     const end = entry.search(/\0/)
-    const [sha = '', date = '', subject = ''] = (end < 0 ? entry : entry.slice(0, end)).split('\x02')
+    const [sha = '', date = '', subject = '', body = ''] = (end < 0 ? entry : entry.slice(0, end)).split('\x02')
     if (!FIX.test(subject) || OTHER.test(subject)) continue
     const parts = end < 0 ? [] : entry.slice(end + 1).split('\0').map((p) => p.replace(/^\n/, '')).filter(Boolean)
     const files: Change[] = []
@@ -64,7 +68,7 @@ export function candidates(library: Library): Fix[] {
     const { tests, fix }: Split = split(files)
     const source = fix.filter((c) => CODE.test(c.path) && library.source.test(c.path)).map((c) => c.path)
     const ours = tests.filter((t) => CODE.test(t) && library.tests.test(t))
-    if (ours.length && source.length && source.length <= MOST_FILES) found.push({ library: library.repo, sha, date, subject, tests: ours, source, lines: 0, sample: false })
+    if (ours.length && source.length && source.length <= MOST_FILES) found.push({ library: library.repo, sha, date, subject, tests: ours, source, lines: 0, sample: false, ai: AI.test(body) })
   }
   return found
 }

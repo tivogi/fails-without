@@ -14,8 +14,9 @@ export interface Change {
   before: string
   after: string
   source: string[]
-  /** A test file of the project, to copy its imports and its style. */
+  /** A test file of the project, to copy its imports and its style, and the version to take it from. */
   example: string
+  exampleAt: string
 }
 
 /** Around 30,000 tokens. */
@@ -34,9 +35,9 @@ export function imported(path: string, text: string, exists: (path: string) => b
   return [...found]
 }
 
-export function view({ repo, before, after, source, example }: Change): View {
+export function view({ repo, before, after, source, example, exampleAt }: Change): View {
   const all = new Set(git(repo, 'ls-tree', '-r', '--name-only', '-z', after).split('\0'))
-  const read = (path: string) => git(repo, 'show', `${after}:${path}`)
+  const read = (path: string, version = after) => git(repo, 'show', `${version}:${path}`)
   const files: View['files'] = []
   let left = MOST_CHARS
   const add = (path: string, why: View['files'][number]['why'], text: string): void => {
@@ -44,8 +45,8 @@ export function view({ repo, before, after, source, example }: Change): View {
     left -= text.length
     files.push({ path, why, text })
   }
-  if (all.has(example)) {
-    const lines = read(example).split('\n')
+  if (git(repo, 'ls-tree', '--name-only', exampleAt, '--', example)) {
+    const lines = read(example, exampleAt).split('\n')
     add(example, 'test', lines.length > EXAMPLE_LINES ? `${lines.slice(0, EXAMPLE_LINES).join('\n')}\n// … ${lines.length - EXAMPLE_LINES} more lines` : lines.join('\n'))
   }
   const present = source.filter((path) => all.has(path))

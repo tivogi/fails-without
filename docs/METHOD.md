@@ -4,9 +4,9 @@ This page was written before looking at the results of each part. Git keeps the 
 
 ## One rule
 
-**A test counts only if it fails without the fix and passes with it.** It is applied to people first, and to an AI model later, by the same program: `src/check.ts`.
+**A test counts only if it fails without the fix and passes with it.** It is applied first to fixes that well-known projects accepted, and later to an AI model, by the same program: `src/check.ts`.
 
-## Part 1. People
+## Part 1. What the projects accept
 
 **Question.** Somebody fixes a bug in a well-known library and adds a test. How often does that test pass without the fix?
 
@@ -38,6 +38,8 @@ When a test passes anyway, the source files are filled with nonsense and the tes
 
 **What will lead the report.** The fixes have a fixed order that depends on nothing but their identifiers. If among the first 60 that could be answered 2 or more pass anyway (3%), this number leads. If not, part 2 leads.
 
+**Who wrote them.** Not only people: some commits say that an AI helped, and others may not say it. The ones that say it are counted apart too.
+
 **What this cannot say.** These are libraries that take tests seriously, with titles that name their fixes. It says nothing about private code or other languages. Only the test files that the fix touched run: a bug could be noticed by another test.
 
 ## Part 2. Where each bug came from
@@ -64,7 +66,7 @@ The pool is every fix of the window that meets the conditions of part 1, up to 1
 
 **Bugs.** `study/cases.ts` takes them from part 2 in the order of their identifiers: at most 5 of each library, one for each change that brought them. The first 10 are a pilot, used only to settle the limits and the shape of the answer, and never counted. The next 30 are the exam. If fewer than 25 remain, there is no exam: the cases are told one by one, without totals.
 
-**What the model sees** (`study/view.ts`). The change, the files that it touches as they are after it, the files of the project that those import, and one test file as an example. No title, no description, no date, no name of the library beyond what the code says. The question does not say that there is a bug.
+**What the model sees** (`study/view.ts`). The change, the files that it touches as they are after it, the files of the project that those import, and one test file as an example. The example is the same in all the forms: the test file that the fix touched, as it was just before, because the tests run with the tools of that day. No title, no description, no date, no name of the library beyond what the code says. The question does not say that there is a bug.
 
 | Form | The change that it reviews |
 |---|---|
@@ -100,4 +102,6 @@ Everything below was decided on 31 December 2026, during trials with a few libra
 - At first one broken test discarded the whole file. Now tests are compared one by one, because many files hold a test that needs a browser.
 - The first idea of part 2 accepted only changes that broke something that worked. In the first trial that was 5 of 95 bugs: most arrive together with new code. The second kind was added then.
 - Part 2 also tried to install the whole old version when today's tools could not run the test. None of the first 21 origins came from there, and one version installed over another broke the ones that followed. That way was removed and part 2 ran again from the start.
+- In the first runs of part 2, going back in time also took away files that the tests share and that live among the source code. In cheerio 66 of 93 attempts did not run, most of them for that reason. Now those files stay as they are in the fix, and part 2 ran again from the start.
+- Part 1 called these fixes *of people*, until the commits were read: at least one in eight says that an AI helped.
 - Part 2 stops in a library after proving 8 origins, because part 3 takes at most 5 from each. The bugs are looked at in the order of their identifiers.

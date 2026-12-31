@@ -38,6 +38,7 @@ export function people(fixes: Fix[], answers: Map<string, Answer>) {
   return {
     sample: of(sample),
     pool: of(fixes),
+    ai: of(fixes.filter((f) => f.ai)),
     first: { decided: first.length, passesAnyway: firstAnyway, leads: first.length > 0 && firstAnyway / first.length >= LEADS },
     passesAnyway: fixes.filter((f) => { const a = answers.get(f.sha); return a && settled(a) === 'passes-anyway' }).map(({ library, sha, subject }) => ({ library, sha, subject })),
   }

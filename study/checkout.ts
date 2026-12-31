@@ -2,6 +2,7 @@
 import { execFileSync, execSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, posix, resolve } from 'node:path'
+import { looksLikeTest } from '../src/check.ts'
 import { git, restore } from '../src/git.ts'
 import { run, type Run } from '../src/run.ts'
 import { LIBRARIES, type Library } from './libraries.ts'
@@ -58,9 +59,9 @@ export class Checkout {
     this.git('checkout', '-q', '-f', sha)
   }
 
-  /** The source code as it was in `sha`, with everything around it, the tools and the settings, as it is now. */
+  /** The source code as it was in `sha`, with everything around it as it is now: the tools, the settings and what the tests use. */
   bringSource(sha: string): void {
-    const names = (args: string[]) => this.git(...args).split('\0').filter((path) => this.#library.source.test(path))
+    const names = (args: string[]) => this.git(...args).split('\0').filter((path) => this.#library.source.test(path) && !looksLikeTest(path))
     restore(this.path, sha, [...new Set([...names(['ls-tree', '-r', '--name-only', '-z', sha]), ...names(['ls-files', '-z'])])])
   }
 
