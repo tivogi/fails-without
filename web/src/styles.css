@@ -98,7 +98,8 @@ footer { width: min(76rem, 100% - 2 * clamp(1.1rem, 4vw, 3rem)); margin-inline: 
 
 @media (max-width: 60rem) {
   .pair { grid-template-columns: minmax(0, 1fr); }
-  .made { position: static; order: -1; }
+  .made { position: static; }
+  .natural .code { max-height: 60vh; overflow: auto; }
   .use { grid-template-columns: minmax(0, 1fr); }
   .opening { grid-template-columns: minmax(0, 1fr); }
   .code { font-size: 0.8125rem; }
