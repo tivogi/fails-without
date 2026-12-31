@@ -75,18 +75,22 @@ export function exam(cases: Case[], answers: Map<string, Answered>, proofs: Map<
   }
 }
 
-if (import.meta.main) {
+export function build() {
   const file = (name: string) => new URL(`./data/${name}`, import.meta.url)
   const lines = <T>(name: string): T[] => (existsSync(file(name)) ? readFileSync(file(name), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T) : [])
   const fixes = JSON.parse(readFileSync(file('fixes.json'), 'utf8')) as Fix[]
   const looked = lines<Looked>('origins.jsonl')
   const origins = looked.flatMap((l) => l.origin ?? [])
   const cases = existsSync(file('cases.json')) ? (JSON.parse(readFileSync(file('cases.json'), 'utf8')) as Case[]) : []
-  const results = {
+  return {
     people: people(fixes, new Map(lines<Answer>('people.jsonl').map((a) => [a.sha, a])), JSON.parse(readFileSync(file('comments.json'), 'utf8')) as { says: boolean }[]),
     origins: { looked: looked.length, proved: origins.length, ...count(origins, (o) => o.kind), withoutSuspects: looked.filter((l) => !l.origin && !l.no).length, suspects: count(looked.filter((l) => !l.origin).flatMap((l) => l.no ?? []), (n) => n.why) },
     exam: exam(cases, new Map(lines<Answered>('journal.jsonl').map((a) => [a.key, a])), new Map(lines<Proved>('proofs.jsonl').map((p) => [p.key, p]))),
   }
+}
+
+if (import.meta.main) {
+  const results = build()
   writeFileSync(new URL('./results.json', import.meta.url), JSON.stringify(results, null, 1) + '\n')
   console.log(JSON.stringify({ ...results, exam: { ...results.exam, rows: undefined } }, null, 1))
 }

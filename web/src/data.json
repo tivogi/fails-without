@@ -79,18 +79,18 @@
    ]
   },
   "origins": {
-   "looked": 481,
-   "proved": 32,
-   "arrived-broken": 17,
-   "broke": 15,
-   "withoutSuspects": 67,
+   "looked": 747,
+   "proved": 54,
+   "arrived-broken": 31,
+   "broke": 23,
+   "withoutSuspects": 87,
    "suspects": {
-    "it changes no source code": 4,
-    "the fix does not fit there": 239,
-    "the fix does not fix it there": 19,
-    "the test already failed before it, in the same way": 106,
-    "the test does not fail there": 15,
-    "the tests do not run in that version": 399
+    "it changes no source code": 5,
+    "the fix does not fit there": 431,
+    "the fix does not fix it there": 34,
+    "the test already failed before it, in the same way": 165,
+    "the test does not fail there": 26,
+    "the tests do not run in that version": 589
    }
   },
   "exam": {

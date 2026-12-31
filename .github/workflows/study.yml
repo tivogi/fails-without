@@ -10,7 +10,7 @@ on:
       step:
         description: What to run
         type: choice
-        options: [people, origins]
+        options: [people, origins, prove]
 permissions:
   contents: read
 jobs:
