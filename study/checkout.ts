@@ -65,6 +65,7 @@ export class Checkout {
 
   /** The closest folder above the tests that has its own settings for vitest. */
   home(tests: string[]): string {
+    if (this.#library.fromRoot) return '.'
     const homes = new Set(tests.map((test) => {
       for (let folder = dirname(test); folder !== '.'; folder = dirname(folder)) {
         if (['vitest.config', 'vite.config'].some((name) => ['ts', 'mts', 'js', 'mjs'].some((ext) => existsSync(`${this.path}/${folder}/${name}.${ext}`)))) return folder

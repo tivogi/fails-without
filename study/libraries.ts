@@ -9,6 +9,8 @@ export interface Library {
   tests: RegExp
   /** How it installs what it needs, when its lock file does not say it. */
   install?: string
+  /** Its tests start from the main folder, even if a package has settings of its own. */
+  fromRoot?: boolean
   /** What has to be built before its tests can start. */
   build?: string
 }
@@ -21,7 +23,7 @@ export const LIBRARIES: Library[] = [
   { repo: 'h3js/h3', head: '238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e', source: /^src\//, tests: any },
   { repo: 'colinhacks/zod', head: '43ef1883df72bf73116cd49c5f9e5be057a6ced1', source: /^packages\/zod\/src\//, tests: any,
     // Its lock file looks like the one of pnpm, but only this program reads it.
-    install: 'npx -y @nubjs/nub@0.11.6 install --frozen-lockfile --ignore-scripts' },
+    install: 'npx -y @nubjs/nub@0.11.6 install --frozen-lockfile --ignore-scripts', fromRoot: true },
   { repo: 'vuejs/core', head: '1d11d9d02fc16658559e7ca2a625008ea1fca241', source: packages(), tests: any },
   { repo: 'vuejs/router', head: '9916eaebe63d9e91342352c6d77fd796bfcebbfb', source: packages(), tests: any },
   { repo: 'TanStack/query', head: '72256f83c862f55edf2bcd355e0f7417b1121bd8', source: packages(), tests: any },
