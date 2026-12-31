@@ -6,7 +6,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { split, type Split } from '../src/check.ts'
+import { SHARED, split } from '../src/check.ts'
 import { ask, git, type Change } from '../src/git.ts'
 import { LIBRARIES, WINDOW, type Library } from './libraries.ts'
 
@@ -67,9 +67,10 @@ export function candidates(library: Library): Fix[] {
       const letter = parts[i]!.at(-1)
       files.push({ path: parts[i + 1]!, kind: letter === 'A' ? 'added' : letter === 'D' ? 'deleted' : 'modified' })
     }
-    const { tests, fix }: Split = split(files)
+    const { tests, fix } = split(files)
     const source = fix.filter((c) => CODE.test(c.path) && library.source.test(c.path)).map((c) => c.path)
-    const ours = tests.filter((t) => CODE.test(t) && library.tests.test(t))
+    // Until 31 December the tool took no test from these folders, whatever its name. The study stays as it was collected.
+    const ours = tests.filter((t) => CODE.test(t) && library.tests.test(t) && !SHARED.test(t))
     if (ours.length && source.length && source.length <= MOST_FILES) found.push({ library: library.repo, sha, date, subject, tests: ours, source, lines: 0, sample: false, ai: AI.test(body), comment: false })
   }
   return found

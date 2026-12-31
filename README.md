@@ -19,11 +19,11 @@ It takes your fix out, keeps your test, runs it again, and leaves your files as 
 
 ## Use it
 
-`{tests}` becomes the test files of your change. With `{report}`, a path for a JUnit report, it compares test by test and names the one that catches the bug.
+`{tests}` becomes the test files of your change. With `{report}`, a path for a JUnit report, it compares test by test and names the one that catches the bug. Without it, a test that does not even load looks like one that catches the bug, and the tool says so.
 
 | Language | Command |
 |---|---|
-| JavaScript | `--test "npx vitest run {tests}"` |
+| JavaScript | `--test "npx vitest run --reporter=junit --outputFile={report} {tests}"` |
 | Python | `--test "pytest {tests} --junitxml={report}"` |
 | Go | `--test "go test ./..."` |
 | C++ | `--build "cmake --build build" --test "ctest --test-dir build"` |
@@ -35,7 +35,8 @@ In every pull request, with GitHub Actions:
   with: { fetch-depth: 0 }
 - run: npm ci
 - uses: tivogi/fails-without@v1
-  with: { test: 'npx vitest run {tests}' }
+  with:
+    test: npx vitest run --reporter=junit --outputFile={report} {tests}
 ```
 
 It ends with 0 if the test catches the bug, 1 if it does not, and 2 if it could not find out. `fails-without --help` has the rest.
@@ -76,7 +77,7 @@ flowchart LR
   P & O & V --> R[report] --> W[Page and README]
 ```
 
-The tool and the study share one piece, `src/check.ts`. It works in place, on a repository without pending changes, and puts everything back even if you stop it halfway.
+The tool and the study share one piece, `src/check.ts`. It works in place, on a repository without pending changes, and puts everything back, also if you stop it with Ctrl+C. If something kills it halfway, the next run says how to bring your files back.
 
 - **It compares each test, and not the whole run.** Many files hold a test that is broken for its own reasons, and that must not hide the one that matters.
 - **It runs everything twice.** A test that changes its mind proves nothing.

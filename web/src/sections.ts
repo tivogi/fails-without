@@ -17,7 +17,8 @@ const ACTION = `- uses: actions/checkout@v7
   with: { fetch-depth: 0 }
 - run: npm ci
 - uses: tivogi/fails-without@v1
-  with: { test: 'npx vitest run {tests}' }`
+  with:
+    test: npx vitest run --reporter=junit --outputFile={report} {tests}`
 
 export const use = (t: Copy): HTMLElement =>
   h('section', { class: 'use' },

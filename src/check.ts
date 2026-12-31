@@ -5,12 +5,12 @@
  *   2. Run the tests with the fix. They must pass.
  *   3. Put everything else back as it was before, and run the same tests. They must fail.
  *   4. If they pass anyway, fill those files with nonsense and run once more. Tests that still pass
- *      never read them, which is a different problem from reading them and not noticing.
+ *      never read them, so nothing can be said about them.
  *   5. Leave the files as they were found, whatever happened.
  */
-import { existsSync, writeFileSync } from 'node:fs'
-import { posix } from 'node:path'
-import { changes, commit, dirty, git, GitError, restore, type Change } from './git.ts'
+import { existsSync, lstatSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { posix, resolve } from 'node:path'
+import { changes, commit, dirty, git, GitError, hidden, restore, untracked, type Change } from './git.ts'
 import { run, type Run } from './run.ts'
 
 export type Verdict =
@@ -22,7 +22,7 @@ export type Verdict =
   | 'does-not-load'
   /** The change has no test. */
   | 'no-test'
-  /** It fails with the fix too, or it does not give the same answer twice. */
+  /** It fails with the fix too, it does not give the same answer twice, or it never reads what the fix changed. */
   | 'cannot-tell'
 
 export interface Result {
@@ -57,14 +57,16 @@ export class Unusable extends Error {}
 
 const TEST_FOLDER = /(^|\/)(tests?|__tests__|specs?|e2e|testdata|__snapshots__|__fixtures__)\//
 const TEST_NAME = /[._-](test|tests|spec|specs|test-d)\.[^/]+$|(^|\/)test_[^/]+\.py$|(^|\/)(conftest\.py|[^/]+Tests?\.(java|kt|cs|swift))$/
-const SUPPORT = /(^|\/)(__snapshots__|__fixtures__|fixtures?|testdata|helpers?|utils?)\/|\.(snap|json|txt|md|html|css|svg|png)$/
+/** What tests use, and is not a test: data, and code in a folder for sharing it. */
+const DATA = /(^|\/)__snapshots__\/|\.(snap|json|txt|md|html|css|svg|png)$/
+export const SHARED = /(^|\/)(__fixtures__|fixtures?|testdata|helpers?|utils?)\//
 const NOT_A_FIX = /\.(md|mdx|rst|adoc|txt)$|(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|uv\.lock|poetry\.lock|Cargo\.lock|go\.sum)$|^\.(github|changeset|vscode)\//
 
 export const looksLikeTest = (path: string): boolean => TEST_FOLDER.test(path) || TEST_NAME.test(path)
 
 /** Not valid in any language that this could meet. */
 const NONSENSE = '}{ fails-without: this is not code )(\n'
-export const NEVER_READ = 'The tests pass without the fix, and never read the files that it changed.'
+export const NEVER_READ = 'The tests pass without the fix, and never read the files that it changed. They may be testing a compiled copy: say how to make it with --build.'
 
 export interface Split {
   /** Test files that a runner can be asked for by name. */
@@ -73,8 +75,11 @@ export interface Split {
   fix: Change[]
 }
 
-export function split(all: Change[], isTest = looksLikeTest): Split {
-  const tests = all.filter((c) => isTest(c.path) && c.kind !== 'deleted' && !SUPPORT.test(c.path)).map((c) => c.path)
+/** `chosen` is what the person says that is a test. Without it, the usual names decide, and `utils/add.test.js` is one. */
+export function split(all: Change[], chosen?: (path: string) => boolean): Split {
+  const isTest = chosen ?? looksLikeTest
+  const runs = (path: string) => isTest(path) && !DATA.test(path) && (!!chosen || TEST_NAME.test(path) || !SHARED.test(path))
+  const tests = all.filter((c) => c.kind !== 'deleted' && runs(c.path)).map((c) => c.path)
   return { tests, fix: all.filter((c) => !isTest(c.path) && !NOT_A_FIX.test(c.path)) }
 }
 
@@ -109,10 +114,19 @@ export function judge(withFix: Run[], without: Run[]): Pick<Result, 'verdict' | 
 /** The tests that failed, when there is a report, and then what the command printed. */
 export const explain = (run: Run): string => [...[...(run.report ?? [])].filter(([, c]) => c.outcome === 'failed' || c.outcome === 'error').slice(0, 5).map(([name, c]) => `${name}${c.message && `: ${c.message}`}`), run.tail].join('\n')
 
+/** Written while the files are without the fix. If it is still there at the start, somebody killed the last run. */
+const CUT = 'fails-without-running'
+const BACK = 'git restore --staged --worktree .'
+
 export async function check(options: Options): Promise<Result> {
   const { cwd, test, build, runs = 2, timeoutMs = 600_000, onStep = () => {} } = options
   const root = git(cwd, 'rev-parse', '--show-toplevel').trim()
+  const mark = resolve(root, git(root, 'rev-parse', '--git-path', CUT).trim())
   const changed = dirty(root)
+  if (existsSync(mark)) {
+    if (changed.length) throw new Unusable(`The last run was cut, and your files are still without the fix. Do not commit them. This brings them back, from ${root}:\n  ${BACK}`)
+    rmSync(mark)
+  }
   if (changed.length) throw new Unusable(`Commit or stash your changes first: this puts files back as they were, and would lose them.\n  ${changed.slice(0, 5).join('\n  ')}`)
   const after = commit(root, 'HEAD')
   let before: string
@@ -127,7 +141,12 @@ export async function check(options: Options): Promise<Result> {
   const { tests, fix } = split(changes(root, before, after), matched && ((path) => matched.has(path)))
   const undone = fix.map((c) => c.path)
   if (!fix.length) throw new Unusable('This change only touches tests or documents: there is no fix to undo.')
-  if (!tests.length) return { verdict: 'no-test', why: 'The change has no test.', tests, undone, caught: [] }
+  if (!tests.length) {
+    const [loose] = split(untracked(root).map((path) => ({ path, kind: 'added' as const }))).tests
+    return { verdict: 'no-test', why: loose ? `The change has no test. Git does not follow ${loose}: commit it first.` : 'The change has no test.', tests, undone, caught: [] }
+  }
+  const [unseen] = hidden(root, undone)
+  if (unseen) throw new Unusable(`Git was told to ignore your changes in ${unseen}, and they would be lost. Undo that first: git update-index --no-skip-worktree --no-assume-unchanged`)
 
   const inTheWay = fix.find((c) => c.kind === 'deleted' && existsSync(`${root}/${c.path}`))
   if (inTheWay) throw new Unusable(`The fix deleted ${inTheWay.path}, and there is a file of yours with that name. Move it first.`)
@@ -154,11 +173,29 @@ export async function check(options: Options): Promise<Result> {
   const broken = withFix.done.find((r) => !r.ok)
   if (broken && !steady(withFix.done).length) return { ...judge(withFix.done, []), tests, undone, output: explain(broken) }
 
-  const putBack = () => restore(root, after, undone)
-  const interrupted = () => { putBack(); process.exit(130) }
-  process.once('SIGINT', interrupted).once('SIGTERM', interrupted)
+  // Git may write other line endings than the ones that were there, so the files come back byte by byte.
+  const found = new Map(undone.map((path) => `${root}/${path}`).filter((path) => existsSync(path) && lstatSync(path).isFile()).map((path) => [path, readFileSync(path)]))
+  const putBack = () => {
+    try {
+      try { restore(root, after, undone) } catch { restore(root, after, undone) }
+    } catch (error) {
+      throw new Unusable(`Your files are still without the fix, because git could not bring them back. Do not commit them. Try this, from ${root}:\n  ${BACK}\n${(error as Error).message}`)
+    }
+    for (const [path, bytes] of found) if (!readFileSync(path).equals(bytes)) writeFileSync(path, bytes)
+    rmSync(mark, { force: true })
+  }
+  let built = false
+  const interrupted = () => {
+    putBack()
+    if (built) console.error('Your files are back. Build again: the last build was without the fix.')
+    process.exit(130)
+  }
+  const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'] as const
+  signals.forEach((signal) => process.once(signal, interrupted))
   try {
+    writeFileSync(mark, `${after}\n`)
     restore(root, before, undone)
+    built = !!build
     const without = await attempt('Without the fix')
     if (!without.built) return { verdict: 'does-not-load', why: 'Without the fix, the tests do not build.', tests, undone, caught: [], output: without.done[0]!.tail }
     const answer = judge(withFix.done, without.done)
@@ -169,9 +206,14 @@ export async function check(options: Options): Promise<Result> {
     for (const { path, kind } of fix) if (kind !== 'added') writeFileSync(`${root}/${path}`, NONSENSE)
     const nonsense = await attempt('With nonsense instead', 1)
     const read = !nonsense.built || nonsense.done.some((r) => !r.ok)
-    return { ...answer, why: read ? answer.why : NEVER_READ, tests, undone }
+    return { ...answer, ...(!read && { verdict: 'cannot-tell' as const, why: NEVER_READ }), tests, undone }
   } finally {
-    process.off('SIGINT', interrupted).off('SIGTERM', interrupted)
+    signals.forEach((signal) => process.off(signal, interrupted))
     putBack()
+    // Otherwise the person keeps, without knowing it, a build that has the bug.
+    if (build && built) {
+      onStep('Building again, with the fix')
+      await run(build, cwd, names, timeoutMs)
+    }
   }
 }

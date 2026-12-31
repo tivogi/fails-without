@@ -1,12 +1,13 @@
 /**
  * Second step: which change brought each bug, proved by running the test of the fix on three versions.
  *
- *                         it broke something     it arrived broken
- *   before the suspect    passes                 fails in another way: what it tests did not exist
- *   the suspect           fails                  fails
- *   the suspect, fixed    passes                 passes
+ *   before the suspect    passes
+ *   the suspect           fails
+ *   the suspect, fixed    passes
  *
- * If before the suspect the test fails in the same way, the bug is older and the suspect is innocent.
+ * If the test fails before the suspect too, nothing is proved: the bug may be older, or what it tests may be new.
+ * Until 31 December the second one counted as 'arrived-broken' when the test failed there with another message. That
+ * was not enough, so none of those counts any more. `docs/METHOD.md` tells what happened.
  *
  * It runs code of other people, so it only runs in GitHub Actions.
  *   node study/origins.ts honojs/hono work out
@@ -15,6 +16,7 @@ import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { explain, looksLikeTest, split } from '../src/check.ts'
 import { changes } from '../src/git.ts'
 import type { Report } from '../src/junit.ts'
+import type { Case } from './cases.ts'
 import type { Fix } from './collect.ts'
 import { apply, Checkout, LeftOut, onlyInActions } from './checkout.ts'
 import type { Answer } from './people.ts'
@@ -26,6 +28,7 @@ export interface Origin {
   origin: string
   subject: string
   date: string
+  /** Only 'broke' is proved. */
   kind: 'broke' | 'arrived-broken'
   /** The tests that tell the three versions apart. */
   witnesses: string[]
@@ -59,7 +62,7 @@ export interface Looked {
 const MOST_SUSPECTS = 3
 const MOST_FILES = 5
 const MOST_LINES = 200
-/** Part 3 takes at most five changes of each library. A few more are proved in case one of those cannot be used. */
+/** Part 3 takes at most five changes of each library. A few more are proved in case one of those cannot be used, or was in the pilot. */
 const ENOUGH = 8
 const CODE = /\.[cm]?[jt]sx?$|\.vue$/
 
@@ -108,10 +111,9 @@ async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: stri
       if (!at(`${sha}~1`)) { last = 'the test does not fit before it'; continue }
       const before = (await library.test(fix.tests)).report
       const passed = outcomes(before, mended, 'passed')
-      const other = mended.filter((n) => before?.get(n)?.message !== then?.get(n)?.message)
-      if (!passed.length && !other.length) return { why: 'the test already failed before it, in the same way' }
+      if (!passed.length) return { why: 'the test already failed before it' }
       const [subject = '', date = ''] = library.git('show', '-s', '--format=%s%x02%cI', sha).trim().split('\x02')
-      return { origin: { library: fix.library, fix: fix.sha, origin: sha, subject, date, kind: passed.length ? 'broke' : 'arrived-broken', witnesses: passed.length ? passed : other, setup, source, lines } }
+      return { origin: { library: fix.library, fix: fix.sha, origin: sha, subject, date, kind: 'broke', witnesses: passed, setup, source, lines } }
     } catch (error) {
       if (!(error instanceof LeftOut)) throw error
       clue ??= error.message
@@ -131,10 +133,13 @@ if (import.meta.main) {
   writeFileSync(`${file}.jsonl`, '')
   const library = new Checkout(name, work)
   const before = new Map(read('./data/origins.jsonl').split('\n').filter(Boolean).map((l) => JSON.parse(l) as Looked).map((l) => [l.fix, l]))
-  const proved = new Set(fixes.flatMap((f) => before.get(f.sha)?.origin?.origin ?? []))
+  const asked = new Set((JSON.parse(read('./data/cases.json')) as Case[]).map((c) => c.fix))
+  const proved = new Set(fixes.flatMap((f) => before.get(f.sha)?.origin ?? []).filter((o) => o.kind === 'broke').map((o) => o.origin))
   for (const fix of fixes) {
     if (proved.size >= ENOUGH) break
-    const first = before.get(fix.sha)
+    const old = before.get(fix.sha)
+    // It had an origin that does not count any more, and nobody asked about it: it is looked at again.
+    const first = old?.origin?.kind === 'arrived-broken' && !asked.has(fix.sha) ? undefined : old
     // In the second round, only the suspects that the first one could not judge.
     const pending = first && new Set(first.no?.filter((n) => n.why === NO_RUN).map((n) => n.suspect))
     if (first && (first.origin || first.round === 2 || !pending?.size)) continue

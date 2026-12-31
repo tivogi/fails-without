@@ -36,7 +36,7 @@ When a test passes anyway, the source files are filled with nonsense and the tes
 
 **What is counted.** The share is *passes anyway* over *catches* plus *passes anyway* plus *does not load*. Each case that passes anyway is then read, because the program knows that a test passed and not why: the fix may only show in a browser, in another system, or in speed.
 
-**What will lead the report.** The fixes have a fixed order that depends on nothing but their identifiers. If among the first 60 that could be answered 2 or more pass anyway (3%), this number leads. If not, part 2 leads.
+**What will lead the report.** The fixes have a fixed order that depends on nothing but their identifiers. If among the first 60 that could be answered 2 or more pass anyway (3%), this number leads. If not, the comparison of part 3 leads.
 
 **Who wrote them.** Not only people: some commits say that an AI helped, and others may not say it. The ones that say it are counted apart too.
 
@@ -46,17 +46,17 @@ When a test passes anyway, the source files are filled with nonsense and the tes
 
 Part 3 needs bugs whose origin is known. `study/trace.ts` asks git who wrote the lines that a fix replaced, looking through changes that only format or move code. That gives suspects and proves nothing. `study/origins.ts` then takes the test of the fix to three versions:
 
-| Version | It broke something | It arrived broken |
-|---|---|---|
-| Before the suspect | passes | fails in another way, because what it tests did not exist |
-| The suspect | fails | fails |
-| The suspect, with the fix | passes | passes |
+| Version | The test |
+|---|---|
+| Before the suspect | passes |
+| The suspect | fails |
+| The suspect, with the fix | passes |
 
 Old versions of a library used other tools, and many cannot be installed today. So the tools, the settings and the test stay as they are in the fix, and only the source code goes back in time. If the test file does not run like that, it is tried once more with the test file of that day and only the new lines on top.
 
 When neither of the two runs, there is a second round: the whole old version, installed with its own lock file and its own tools. It was tried with 190 bugs of 9 libraries and proved none, so it stopped there: the ones that were left (70 of them in Vue, 24 in Query and 9 in Vite) did not have it.
 
-If the test fails in the same way before the suspect, the bug is older and the suspect is innocent. Only changes of up to 5 files and 200 lines count, which somebody could review. The two kinds are always counted apart.
+If the test fails before the suspect too, nothing is proved, and the bug is not used. Only changes of up to 5 files and 200 lines count, which somebody could review.
 
 The pool is every fix of the window that meets the conditions of part 1, up to 100 per library: 1,091.
 
@@ -116,3 +116,13 @@ Everything below was decided on 31 December 2026, during trials with a few libra
 - Added then, without changing any count: a test that fails in both versions is run once more against the last version of the library. If it passes there, the project ended up changing that too, so the model had found something else.
 - Added after seeing the results: the length of the change in each form, and the count of the bugs where the real change is at most twice as long as the fix. The limit of twice was chosen then. It answers one doubt about the result, and it is not part of what was decided before.
 - In the second try, two answers about recharts wrote a space inside the name of a package, so their tests do not load. They count as they are.
+
+### The review, and a second list of bugs
+
+Decided on 31 December, after seeing the results of the exam, and before asking anything new. An AI that had not written any of this reviewed it, and found a mistake that changes the result.
+
+- **Part 2 accepted origins that it had not proved.** It had a second kind, *arrived broken*: before the suspect the test also failed, but with another message, and that was taken as a sign that what it tests did not exist yet. A message also changes for other reasons, like the number of a line. The review read those cases in git and in six of the 30 bugs of the exam (axios-85ffbaf, axios-530adb0, recharts-b65a04e, zod-b539e16, virtual-38ca5d9 and cheerio-b101cb7) the wrong code was there before the change that was blamed for it. The model had said that it found nothing in those six changes, and it was right.
+- First we tried to save that kind, by putting the fix on the version before the suspect to see if the bug was already there. The fix did not fit in any of the first 27, so it could not decide.
+- So that kind does not count any more. It was 17 of the 30. The other 13 have the whole proof: the test passes before the change, fails with it, and passes once corrected.
+- To have 30 again, part 2 goes on looking in the libraries where it had stopped after proving 8, now counting only the ones with the whole proof, and part 3 takes the next ones in the same fixed order, with the same limit of 5 for each library. The questions, the model and the way of judging do not change. If there are fewer than 25 in the end, the rule of part 3 for that case applies.
+- The answers about the 17 are still published, apart.

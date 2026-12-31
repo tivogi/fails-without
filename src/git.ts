@@ -37,6 +37,12 @@ export const commit = (repo: string, name: string): string => git(repo, 'rev-par
 export const dirty = (repo: string): string[] =>
   git(repo, 'status', '--porcelain', '--untracked-files=no', '-z').split('\0').filter(Boolean).map((line) => line.slice(3))
 
+export const untracked = (repo: string): string[] => git(repo, 'ls-files', '--others', '--exclude-standard', '-z').split('\0').filter(Boolean)
+
+/** The ones whose changes git was told not to look at: it would not say that they differ. */
+export const hidden = (repo: string, paths: string[]): string[] =>
+  git(repo, '--literal-pathspecs', 'ls-files', '-v', '-z', '--', ...paths).split('\0').filter((row) => /^[a-zS] /.test(row)).map((row) => row.slice(2))
+
 /** Leaves these files as they are in `source`: brings back the ones it has, and removes the ones it does not. */
 export function restore(repo: string, source: string, paths: string[]): void {
   ask(repo, ['--literal-pathspecs', 'restore', `--source=${source}`, '--staged', '--worktree', '--pathspec-from-file=-', '--pathspec-file-nul'], paths.join('\0'))

@@ -1,5 +1,7 @@
+import { spawn } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { afterAll, describe, expect, it } from 'vitest'
 import { check, judge, NEVER_READ, split, Unusable, type Options } from '../src/check.ts'
 import { git } from '../src/git.ts'
@@ -33,9 +35,19 @@ describe.concurrent('what the test of a fix is worth', () => {
     expect(git(r.path, 'status', '--porcelain')).toBe('')
   })
 
-  it('passes anyway, and never read what the fix changed', async () => {
+  it('cannot tell when the test never read what the fix changed', async () => {
     const r = repo({ 'src/add.mjs': WRONG, 'dist/add.mjs': RIGHT }, { 'src/add.mjs': RIGHT, 'test/add.test.mjs': test("test('adds', () => assert.equal(add(2, 3), 5))", "import { add } from '../dist/add.mjs'") })
-    expect(await ask(r)).toMatchObject({ verdict: 'passes-anyway', why: NEVER_READ })
+    expect(await ask(r)).toMatchObject({ verdict: 'cannot-tell', why: NEVER_READ })
+  })
+
+  it('finds a test in a folder of utilities, and says which one git does not follow', async () => {
+    const near = test("test('adds', () => assert.equal(add(2, 3), 5))", "import { add } from './add.mjs'")
+    const r = repo({ 'src/utils/add.mjs': WRONG }, { 'src/utils/add.mjs': RIGHT })
+    r.write({ 'src/utils/add.test.mjs': near })
+    expect(await ask(r)).toMatchObject({ verdict: 'no-test', why: expect.stringContaining('src/utils/add.test.mjs') })
+    r.commit({ 'src/utils/add.mjs': WRONG, 'src/utils/add.test.mjs': null })
+    r.commit({ 'src/utils/add.mjs': RIGHT, 'src/utils/add.test.mjs': near })
+    expect(await ask(r)).toMatchObject({ verdict: 'catches', tests: ['src/utils/add.test.mjs'] })
   })
 
   it('does not load, because it imports what the fix adds', async () => {
@@ -114,6 +126,50 @@ describe.concurrent('the files of the person', () => {
     r.write({ 'src/add.mjs': '// half done\n' })
     await expect(ask(r)).rejects.toThrow(Unusable)
     expect(readFileSync(join(r.path, 'src/add.mjs'), 'utf8')).toBe('// half done\n')
+  })
+
+  it('are not touched when git was told not to look at them', async () => {
+    const r = repo({ 'src/add.mjs': WRONG }, { 'src/add.mjs': RIGHT, 'test/add.test.mjs': GOOD })
+    git(r.path, 'update-index', '--skip-worktree', 'src/add.mjs')
+    r.write({ 'src/add.mjs': '// mine\n' })
+    await expect(ask(r)).rejects.toThrow('src/add.mjs')
+    expect(readFileSync(join(r.path, 'src/add.mjs'), 'utf8')).toBe('// mine\n')
+  })
+
+  it('keep their line endings, whatever git would write', async () => {
+    const r = repo({ 'src/add.mjs': WRONG }, { 'src/add.mjs': RIGHT, 'test/add.test.mjs': GOOD })
+    git(r.path, 'config', 'core.autocrlf', 'true')
+    expect((await ask(r)).verdict).toBe('catches')
+    expect(readFileSync(join(r.path, 'src/add.mjs'), 'utf8')).toBe(RIGHT)
+  })
+
+  it('leave a build with the fix in it', async () => {
+    const r = repo({ 'src/add.mjs': WRONG, '.gitignore': 'dist\n', 'build.mjs': "import { cpSync } from 'node:fs'\ncpSync('src', 'dist', { recursive: true })\n" }, { 'src/add.mjs': RIGHT, 'test/add.test.mjs': test("test('adds', () => assert.equal(add(2, 3), 5))", "import { add } from '../dist/add.mjs'") })
+    expect((await ask(r, { build: 'node build.mjs' })).verdict).toBe('catches')
+    expect(readFileSync(join(r.path, 'dist/add.mjs'), 'utf8')).toBe(RIGHT)
+  })
+
+  // Windows ends the process at once when another one sends this signal, so there it was tried by hand.
+  it.skipIf(process.platform === 'win32')('come back when somebody stops it halfway', async () => {
+    const slow = "import { readFileSync, writeFileSync } from 'node:fs'\nif (readFileSync('src/add.mjs', 'utf8').includes('-')) { writeFileSync('waiting', ''); setTimeout(() => {}, 60_000) }\n"
+    const r = repo({ 'src/add.mjs': WRONG, '.gitignore': 'waiting\n' }, { 'src/add.mjs': RIGHT, 'test/add.test.mjs': GOOD, 'slow.mjs': slow })
+    const tool = spawn(process.execPath, [fileURLToPath(new URL('../src/cli.ts', import.meta.url)), '--test', 'node slow.mjs'], { cwd: r.path })
+    const ended = new Promise((done) => tool.on('close', done))
+    while (!existsSync(join(r.path, 'waiting'))) await new Promise((next) => setTimeout(next, 50))
+    expect(readFileSync(join(r.path, 'src/add.mjs'), 'utf8')).toBe(WRONG)
+    tool.kill('SIGINT')
+    expect(await ended).toBe(130)
+    expect(readFileSync(join(r.path, 'src/add.mjs'), 'utf8')).toBe(RIGHT)
+    expect(git(r.path, 'status', '--porcelain')).toBe('')
+  })
+
+  it('can be brought back when the last run was killed', async () => {
+    const r = repo({ 'src/add.mjs': WRONG }, { 'src/add.mjs': RIGHT, 'test/add.test.mjs': GOOD })
+    r.write({ 'src/add.mjs': WRONG, '.git/fails-without-running': '' })
+    await expect(ask(r)).rejects.toThrow('git restore --staged --worktree .')
+    git(r.path, 'restore', '--staged', '--worktree', '.')
+    expect((await ask(r)).verdict).toBe('catches')
+    expect(existsSync(join(r.path, '.git/fails-without-running'))).toBe(false)
   })
 
   it('keep a file of theirs that has the name of one the fix deleted', async () => {

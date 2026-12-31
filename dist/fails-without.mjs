@@ -37,8 +37,8 @@ var package_default = {
 };
 
 // src/check.ts
-import { existsSync, writeFileSync } from "node:fs";
-import { posix } from "node:path";
+import { existsSync, lstatSync, readFileSync as readFileSync2, rmSync as rmSync2, writeFileSync } from "node:fs";
+import { posix, resolve } from "node:path";
 
 // src/git.ts
 import { execFileSync } from "node:child_process";
@@ -64,6 +64,8 @@ function changes(repo, before, after) {
 }
 var commit = (repo, name) => git(repo, "rev-parse", "--verify", "--end-of-options", `${name}^{commit}`).trim();
 var dirty = (repo) => git(repo, "status", "--porcelain", "--untracked-files=no", "-z").split("\0").filter(Boolean).map((line) => line.slice(3));
+var untracked = (repo) => git(repo, "ls-files", "--others", "--exclude-standard", "-z").split("\0").filter(Boolean);
+var hidden = (repo, paths) => git(repo, "--literal-pathspecs", "ls-files", "-v", "-z", "--", ...paths).split("\0").filter((row) => /^[a-zS] /.test(row)).map((row) => row.slice(2));
 function restore(repo, source, paths) {
   ask(repo, ["--literal-pathspecs", "restore", `--source=${source}`, "--staged", "--worktree", "--pathspec-from-file=-", "--pathspec-file-nul"], paths.join("\0"));
 }
@@ -144,13 +146,16 @@ var Unusable = class extends Error {
 };
 var TEST_FOLDER = /(^|\/)(tests?|__tests__|specs?|e2e|testdata|__snapshots__|__fixtures__)\//;
 var TEST_NAME = /[._-](test|tests|spec|specs|test-d)\.[^/]+$|(^|\/)test_[^/]+\.py$|(^|\/)(conftest\.py|[^/]+Tests?\.(java|kt|cs|swift))$/;
-var SUPPORT = /(^|\/)(__snapshots__|__fixtures__|fixtures?|testdata|helpers?|utils?)\/|\.(snap|json|txt|md|html|css|svg|png)$/;
+var DATA = /(^|\/)__snapshots__\/|\.(snap|json|txt|md|html|css|svg|png)$/;
+var SHARED = /(^|\/)(__fixtures__|fixtures?|testdata|helpers?|utils?)\//;
 var NOT_A_FIX = /\.(md|mdx|rst|adoc|txt)$|(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|uv\.lock|poetry\.lock|Cargo\.lock|go\.sum)$|^\.(github|changeset|vscode)\//;
 var looksLikeTest = (path) => TEST_FOLDER.test(path) || TEST_NAME.test(path);
 var NONSENSE = "}{ fails-without: this is not code )(\n";
-var NEVER_READ = "The tests pass without the fix, and never read the files that it changed.";
-function split(all, isTest = looksLikeTest) {
-  const tests = all.filter((c) => isTest(c.path) && c.kind !== "deleted" && !SUPPORT.test(c.path)).map((c) => c.path);
+var NEVER_READ = "The tests pass without the fix, and never read the files that it changed. They may be testing a compiled copy: say how to make it with --build.";
+function split(all, chosen) {
+  const isTest = chosen ?? looksLikeTest;
+  const runs = (path) => isTest(path) && !DATA.test(path) && (!!chosen || TEST_NAME.test(path) || !SHARED.test(path));
+  const tests = all.filter((c) => c.kind !== "deleted" && runs(c.path)).map((c) => c.path);
   return { tests, fix: all.filter((c) => !isTest(c.path) && !NOT_A_FIX.test(c.path)) };
 }
 var said = (run2, name) => run2.report?.get(name)?.outcome;
@@ -176,11 +181,19 @@ function judge(withFix, without) {
   return answer("does-not-load", "Without the fix, the test file does not load, so no test ran.");
 }
 var explain = (run2) => [...[...run2.report ?? []].filter(([, c]) => c.outcome === "failed" || c.outcome === "error").slice(0, 5).map(([name, c]) => `${name}${c.message && `: ${c.message}`}`), run2.tail].join("\n");
+var CUT = "fails-without-running";
+var BACK = "git restore --staged --worktree .";
 async function check(options) {
   const { cwd, test, build, runs = 2, timeoutMs = 6e5, onStep = () => {
   } } = options;
   const root = git(cwd, "rev-parse", "--show-toplevel").trim();
+  const mark = resolve(root, git(root, "rev-parse", "--git-path", CUT).trim());
   const changed = dirty(root);
+  if (existsSync(mark)) {
+    if (changed.length) throw new Unusable(`The last run was cut, and your files are still without the fix. Do not commit them. This brings them back, from ${root}:
+  ${BACK}`);
+    rmSync2(mark);
+  }
   if (changed.length) throw new Unusable(`Commit or stash your changes first: this puts files back as they were, and would lose them.
   ${changed.slice(0, 5).join("\n  ")}`);
   const after = commit(root, "HEAD");
@@ -195,7 +208,12 @@ async function check(options) {
   const { tests, fix } = split(changes(root, before, after), matched && ((path) => matched.has(path)));
   const undone = fix.map((c) => c.path);
   if (!fix.length) throw new Unusable("This change only touches tests or documents: there is no fix to undo.");
-  if (!tests.length) return { verdict: "no-test", why: "The change has no test.", tests, undone, caught: [] };
+  if (!tests.length) {
+    const [loose] = split(untracked(root).map((path) => ({ path, kind: "added" }))).tests;
+    return { verdict: "no-test", why: loose ? `The change has no test. Git does not follow ${loose}: commit it first.` : "The change has no test.", tests, undone, caught: [] };
+  }
+  const [unseen] = hidden(root, undone);
+  if (unseen) throw new Unusable(`Git was told to ignore your changes in ${unseen}, and they would be lost. Undo that first: git update-index --no-skip-worktree --no-assume-unchanged`);
   const inTheWay = fix.find((c) => c.kind === "deleted" && existsSync(`${root}/${c.path}`));
   if (inTheWay) throw new Unusable(`The fix deleted ${inTheWay.path}, and there is a file of yours with that name. Move it first.`);
   const here = git(cwd, "rev-parse", "--show-prefix").trim();
@@ -203,8 +221,8 @@ async function check(options) {
   const attempt = async (step, times = runs) => {
     if (build) {
       onStep(`${step}: building`);
-      const built = await run(build, cwd, names, timeoutMs);
-      if (!built.ok) return { built: false, done: [built] };
+      const built2 = await run(build, cwd, names, timeoutMs);
+      if (!built2.ok) return { built: false, done: [built2] };
     }
     const done = [];
     for (let i = 1; i <= times; i++) {
@@ -217,14 +235,35 @@ async function check(options) {
   if (!withFix.built) return { verdict: "cannot-tell", why: "The build fails with the fix in place too.", tests, undone, caught: [], output: withFix.done[0].tail };
   const broken = withFix.done.find((r) => !r.ok);
   if (broken && !steady(withFix.done).length) return { ...judge(withFix.done, []), tests, undone, output: explain(broken) };
-  const putBack = () => restore(root, after, undone);
+  const found = new Map(undone.map((path) => `${root}/${path}`).filter((path) => existsSync(path) && lstatSync(path).isFile()).map((path) => [path, readFileSync2(path)]));
+  const putBack = () => {
+    try {
+      try {
+        restore(root, after, undone);
+      } catch {
+        restore(root, after, undone);
+      }
+    } catch (error) {
+      throw new Unusable(`Your files are still without the fix, because git could not bring them back. Do not commit them. Try this, from ${root}:
+  ${BACK}
+${error.message}`);
+    }
+    for (const [path, bytes] of found) if (!readFileSync2(path).equals(bytes)) writeFileSync(path, bytes);
+    rmSync2(mark, { force: true });
+  };
+  let built = false;
   const interrupted = () => {
     putBack();
+    if (built) console.error("Your files are back. Build again: the last build was without the fix.");
     process.exit(130);
   };
-  process.once("SIGINT", interrupted).once("SIGTERM", interrupted);
+  const signals = ["SIGINT", "SIGTERM", "SIGHUP"];
+  signals.forEach((signal) => process.once(signal, interrupted));
   try {
+    writeFileSync(mark, `${after}
+`);
     restore(root, before, undone);
+    built = !!build;
     const without = await attempt("Without the fix");
     if (!without.built) return { verdict: "does-not-load", why: "Without the fix, the tests do not build.", tests, undone, caught: [], output: without.done[0].tail };
     const answer = judge(withFix.done, without.done);
@@ -234,10 +273,14 @@ async function check(options) {
     for (const { path, kind } of fix) if (kind !== "added") writeFileSync(`${root}/${path}`, NONSENSE);
     const nonsense = await attempt("With nonsense instead", 1);
     const read = !nonsense.built || nonsense.done.some((r) => !r.ok);
-    return { ...answer, why: read ? answer.why : NEVER_READ, tests, undone };
+    return { ...answer, ...!read && { verdict: "cannot-tell", why: NEVER_READ }, tests, undone };
   } finally {
-    process.off("SIGINT", interrupted).off("SIGTERM", interrupted);
+    signals.forEach((signal) => process.off(signal, interrupted));
     putBack();
+    if (build && built) {
+      onStep("Building again, with the fix");
+      await run(build, cwd, names, timeoutMs);
+    }
   }
 }
 
@@ -245,12 +288,13 @@ async function check(options) {
 var HELP = `fails-without ${package_default.version}
 ${package_default.description}
 
-  fails-without --test "npx vitest run {tests}"
+  fails-without --test "npx vitest run --reporter=junit --outputFile={report} {tests}"
 
 It undoes the fix, keeps the test, and runs the test again. Then it leaves your files as they were.
 
   --test <command>    how to run the tests. {tests} becomes the test files of the change, and
-                      {report} a file for a JUnit report, which lets it name the test that catches the bug
+                      {report} a file for a JUnit report. Without it, a test that does not load
+                      looks the same as one that catches the bug
   --build <command>   what to run before the tests, in languages that compile
   --before <commit>   the code without the fix. By default, where your branch left the main one,
                       or the previous commit if you are on the main one
@@ -282,10 +326,11 @@ function whereItStarted(cwd) {
   return "HEAD~1";
 }
 var some = (list, most) => list.length > most ? [...list.slice(0, most), `and ${list.length - most} more`] : list;
+var headline = (r) => r.verdict === "catches" && !r.caught.length ? "The tests fail without the fix, as they should." : HEADLINE[r.verdict];
 function words(r) {
   const part = (title, list) => list.length ? ["", title, ...some(list, 15).map((l) => `  ${l}`)] : [];
   return [
-    HEADLINE[r.verdict],
+    headline(r),
     r.why,
     ...part("Fails without the fix:", r.caught.map((c) => c.name)),
     ...part("Tests that ran:", r.tests),
@@ -327,7 +372,7 @@ async function main() {
   });
   console.log(o.json ? JSON.stringify(result, null, 2) : `
 ${words(result)}`);
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${HEADLINE[result.verdict]}
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${headline(result)}
 
 \`\`\`
 ${words(result).replaceAll("```", "'''")}

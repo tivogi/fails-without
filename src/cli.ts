@@ -8,12 +8,13 @@ import { git, GitError } from './git.ts'
 const HELP = `fails-without ${manifest.version}
 ${manifest.description}
 
-  fails-without --test "npx vitest run {tests}"
+  fails-without --test "npx vitest run --reporter=junit --outputFile={report} {tests}"
 
 It undoes the fix, keeps the test, and runs the test again. Then it leaves your files as they were.
 
   --test <command>    how to run the tests. {tests} becomes the test files of the change, and
-                      {report} a file for a JUnit report, which lets it name the test that catches the bug
+                      {report} a file for a JUnit report. Without it, a test that does not load
+                      looks the same as one that catches the bug
   --build <command>   what to run before the tests, in languages that compile
   --before <commit>   the code without the fix. By default, where your branch left the main one,
                       or the previous commit if you are on the main one
@@ -48,10 +49,13 @@ function whereItStarted(cwd: string): string {
 
 const some = (list: string[], most: number) => (list.length > most ? [...list.slice(0, most), `and ${list.length - most} more`] : list)
 
+/** Without a report, all that is known is that the command ended badly. */
+const headline = (r: Result) => (r.verdict === 'catches' && !r.caught.length ? 'The tests fail without the fix, as they should.' : HEADLINE[r.verdict])
+
 function words(r: Result): string {
   const part = (title: string, list: string[]) => (list.length ? ['', title, ...some(list, 15).map((l) => `  ${l}`)] : [])
   return [
-    HEADLINE[r.verdict], r.why,
+    headline(r), r.why,
     ...part('Fails without the fix:', r.caught.map((c) => c.name)),
     ...part('Tests that ran:', r.tests),
     ...part('Undone to find out:', r.undone),
@@ -82,7 +86,7 @@ async function main(): Promise<number> {
   })
   console.log(o.json ? JSON.stringify(result, null, 2) : `\n${words(result)}`)
   // A page of GitHub Actions, where file names are shown as text and never as markup.
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${HEADLINE[result.verdict]}\n\n\`\`\`\n${words(result).replaceAll('```', "'''")}\n\`\`\`\n`)
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${headline(result)}\n\n\`\`\`\n${words(result).replaceAll('```', "'''")}\n\`\`\`\n`)
   return EXIT[result.verdict]
 }
 
