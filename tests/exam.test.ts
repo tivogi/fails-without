@@ -37,6 +37,11 @@ describe('the choice of cases', () => {
     expect([cases.filter((c) => c.pilot).length, cases.filter((c) => !c.pilot).length, cases.filter((c) => c.clean).length]).toEqual([10, 30, 10])
     expect(cases.some((c) => c.pilot && c.clean)).toBe(false)
   })
+  it('puts the test of the model next to the one that noticed the bug', () => {
+    const one = { ...all[0]!, witnesses: ['src/b.test.ts > b'] }
+    const fix = { ...fixes.get(one.fix)!, tests: ['packages/z/src/a.test.ts', 'packages/z/src/b.test.ts'] }
+    expect(choose([one], new Map([[one.fix, fix]]))[0]!.example).toBe('packages/z/src/b.test.ts')
+  })
   it('does not depend on the order in which the origins arrive', () => expect(choose([...all].reverse(), fixes)).toEqual(cases))
   it('takes at most five of a library, and one of each change', () => {
     const many = [...Array(20)].map((_, i) => origin('x/one', i)).concat(origin('x/two', 30, 99), origin('x/two', 31, 99))

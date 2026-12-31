@@ -25,6 +25,7 @@ export interface Case {
   clean: boolean
   originSource: string[]
   fixSource: string[]
+  /** The test file that noticed the bug. The model writes its own next to it. */
   example: string
 }
 
@@ -48,9 +49,11 @@ export function choose(origins: Origin[], fixes: Map<string, Fix>): Case[] {
   }
   return kept.slice(0, PILOT + EXAM).map((o, i) => {
     const fix = fixes.get(o.fix)!
+    // Reports name files from the folder of their package.
+    const noticed = o.witnesses[0]?.split(' > ')[0]
     return {
       id: `${o.library.split('/')[1]!.toLowerCase()}-${o.fix.slice(0, 7)}`, library: o.library, fix: o.fix, origin: o.origin, kind: o.kind, setup: o.setup,
-      pilot: i < PILOT, clean: i >= PILOT && i < PILOT + CLEAN, originSource: o.source, fixSource: fix.source, example: fix.tests[0]!,
+      pilot: i < PILOT, clean: i >= PILOT && i < PILOT + CLEAN, originSource: o.source, fixSource: fix.source, example: fix.tests.find((path) => noticed && path.endsWith(noticed)) ?? fix.tests[0]!,
     }
   })
 }

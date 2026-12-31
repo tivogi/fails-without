@@ -4,7 +4,7 @@ import { git } from '../src/git.ts'
 
 export interface View {
   diff: string
-  files: { path: string; text: string; why: 'changed' | 'imported' | 'test' }[]
+  files: { path: string; text: string; why: 'changed' | 'part' | 'imported' | 'test' }[]
   /** Where its test will be written, next to one that already exists. */
   testPath: string
 }
@@ -22,6 +22,8 @@ export interface Change {
 /** Around 20,000 tokens. */
 const MOST_CHARS = 80_000
 const EXAMPLE_LINES = 150
+/** Lines to show on each side of a change, when the file does not fit whole. */
+const MARGIN = 100
 
 /** The files of the project that a file imports. */
 export function imported(path: string, text: string, exists: (path: string) => boolean): string[] {
@@ -35,23 +37,50 @@ export function imported(path: string, text: string, exists: (path: string) => b
   return [...found]
 }
 
+/** The parts of a file around its changes. `diff` is without context. */
+export function around(text: string, diff: string): string {
+  const lines = text.split('\n')
+  const kept = new Set<number>()
+  for (const [, start, count = '1'] of diff.matchAll(/^@@ \S+ \+(\d+)(?:,(\d+))? @@/gm)) {
+    const first = Number(start) - (count === '0' ? 0 : 1)
+    for (let i = Math.max(0, first - MARGIN); i < Math.min(lines.length, first + Number(count) + MARGIN); i++) kept.add(i)
+  }
+  const shown: string[] = []
+  let hidden = 0
+  const say = () => { if (hidden) shown.push(`// … ${hidden} lines`); hidden = 0 }
+  lines.forEach((line, i) => { if (kept.has(i)) { say(); shown.push(line) } else hidden++ })
+  say()
+  return shown.join('\n')
+}
+
+/** The test file to copy the style from. When the fix added its own, the first one next to it. */
+function neighbour(repo: string, example: string, at: string): string | undefined {
+  const folder = posix.dirname(example)
+  const there = git(repo, 'ls-tree', '--name-only', '-z', at, '--', ...(folder === '.' ? [] : [`${folder}/`])).split('\0')
+  return there.includes(example) ? example : there.find((path) => /[._-](test|spec)\.[^/.]+$/.test(path))
+}
+
 export function view({ repo, before, after, source, example, exampleAt }: Change): View {
   const all = new Set(git(repo, 'ls-tree', '-r', '--name-only', '-z', after).split('\0'))
   const read = (path: string, version = after) => git(repo, 'show', `${version}:${path}`)
   const files: View['files'] = []
   let left = MOST_CHARS
-  const add = (path: string, why: View['files'][number]['why'], text: string): void => {
-    if (files.some((f) => f.path === path) || text.length > left) return
+  const add = (path: string, why: View['files'][number]['why'], text: string): boolean => {
+    if (files.some((f) => f.path === path)) return true
+    if (text.length > left) return false
     left -= text.length
     files.push({ path, why, text })
+    return true
   }
-  if (git(repo, 'ls-tree', '--name-only', exampleAt, '--', example)) {
-    const lines = read(example, exampleAt).split('\n')
-    add(example, 'test', lines.length > EXAMPLE_LINES ? `${lines.slice(0, EXAMPLE_LINES).join('\n')}\n// … ${lines.length - EXAMPLE_LINES} more lines` : lines.join('\n'))
+  const style = neighbour(repo, example, exampleAt)
+  if (style) {
+    const lines = read(style, exampleAt).split('\n')
+    add(style, 'test', lines.length > EXAMPLE_LINES ? `${lines.slice(0, EXAMPLE_LINES).join('\n')}\n// … ${lines.length - EXAMPLE_LINES} more lines` : lines.join('\n'))
   }
-  const present = source.filter((path) => all.has(path))
-  for (const path of present) add(path, 'changed', read(path))
-  for (const path of present) for (const other of imported(path, read(path), (p) => all.has(p))) add(other, 'imported', read(other))
+  // From the shortest to the longest, so that one very long file does not leave the others out.
+  const present = source.filter((path) => all.has(path)).map((path) => ({ path, text: read(path) })).sort((a, b) => a.text.length - b.text.length)
+  for (const { path, text } of present) if (!add(path, 'changed', text)) add(path, 'part', around(text, git(repo, 'diff', '-U0', '--no-renames', '--no-ext-diff', '--no-color', before, after, '--', path)))
+  for (const { path, text } of present) for (const other of imported(path, text, (p) => all.has(p))) add(other, 'imported', read(other))
   return {
     diff: git(repo, 'diff', '--no-renames', '--no-ext-diff', '--no-color', '--src-prefix=a/', '--dst-prefix=b/', before, after, '--', ...source),
     files,
@@ -83,7 +112,7 @@ export function prompt(v: View): string {
   let fence = '~~~~'
   while (all.includes(fence)) fence += '~'
   const block = (title: string, text: string) => `${title}\n${fence}\n${text.trimEnd()}\n${fence}`
-  const why = { changed: 'after the change', imported: 'imported by a changed file', test: 'a test file of the project, as an example of how they are written' }
+  const why = { changed: 'after the change', part: 'after the change, only the parts around it', imported: 'imported by a changed file', test: 'a test file of the project, as an example of how they are written' }
   return [
     QUESTION,
     `Your test will be saved as ${v.testPath}, so write its imports from there.`,

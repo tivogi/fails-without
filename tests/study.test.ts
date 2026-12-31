@@ -65,6 +65,21 @@ describe('what the model sees', () => {
     expect(prompt(seen())).toContain('the test of that day')
     expect(prompt(seen())).not.toContain('a later test')
   })
+  it('is only the part around the change when the file does not fit', () => {
+    const long = (n: number, middle: string) => [...Array.from({ length: n }, (_, i) => `line ${i} ${'x'.repeat(60)}`), middle, ...Array.from({ length: n }, (_, i) => `after ${i} ${'x'.repeat(60)}`)].join('\n')
+    const big = new Repo({ 'big.ts': long(900, 'old'), 'z.ts': 'one\n', 'b.spec.ts': 'another test\n', 'helper.ts': 'no test\n' }, { 'big.ts': long(900, 'new'), 'z.ts': 'two\n' })
+    try {
+      const { files } = view({ repo: big.path, before: 'HEAD~1', after: 'HEAD', source: ['big.ts', 'z.ts'], example: 'c.spec.ts', exampleAt: 'HEAD~1' })
+      // The test of the fix did not exist yet, so the example is its neighbour.
+      expect(files.map((f) => [f.path, f.why])).toEqual([['b.spec.ts', 'test'], ['z.ts', 'changed'], ['big.ts', 'part']])
+      const { text } = files[2]!
+      expect(text).toContain('\nnew\n')
+      expect(text).toContain('line 800 ')
+      expect(text).not.toContain('line 799 ')
+      expect(text).toMatch(/^\/\/ … 800 lines\n/)
+      expect(text).toMatch(/\n\/\/ … 800 lines$/)
+    } finally { big.remove() }
+  })
   it('cannot close the marks around it', () => expect(prompt(seen())).toContain('\n~~~~~\n'))
   it('follows the ways of importing a file', () => {
     const has = (p: string) => ['src/x.ts', 'src/y/index.ts', 'z.js'].includes(p)

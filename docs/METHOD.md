@@ -54,7 +54,7 @@ Part 3 needs bugs whose origin is known. `study/trace.ts` asks git who wrote the
 
 Old versions of a library used other tools, and many cannot be installed today. So the tools, the settings and the test stay as they are in the fix, and only the source code goes back in time. If the test file does not run like that, it is tried once more with the test file of that day and only the new lines on top.
 
-When neither of the two runs, there is a second round: the whole old version, installed with its own lock file and its own tools.
+When neither of the two runs, there is a second round: the whole old version, installed with its own lock file and its own tools. It was tried with 190 bugs of 9 libraries and proved none, so it stopped there: the ones that were left (70 of them in Vue, 24 in Query and 9 in Vite) did not have it.
 
 If the test fails in the same way before the suspect, the bug is older and the suspect is innocent. Only changes of up to 5 files and 200 lines count, which somebody could review. The two kinds are always counted apart.
 
@@ -68,7 +68,7 @@ The pool is every fix of the window that meets the conditions of part 1, up to 1
 
 **Bugs.** `study/cases.ts` takes them from part 2 in the order of their identifiers: at most 5 of each library, one for each change that brought them. The first 10 are a pilot, used only to settle the limits and the shape of the answer, and never counted. The next 30 are the exam. If fewer than 25 remain, there is no exam: the cases are told one by one, without totals.
 
-**What the model sees** (`study/view.ts`). The change, the files that it touches as they are after it, the files of the project that those import, and one test file as an example. The example is the same in all the forms: the test file that the fix touched, as it was just before, because the tests run with the tools of that day. No title, no description, no date, no name of the library beyond what the code says. The question does not say that there is a bug.
+**What the model sees** (`study/view.ts`). The change, the files that it touches as they are after it, the files of the project that those import, and one test file as an example, up to 80,000 characters. When a file does not fit, only the 100 lines on each side of the changes are shown. The example is the same in all the forms: the test file that noticed the bug, as it was just before the fix, because the tests run with the tools of that day. If the fix created that file, the first one next to it. No title, no description, no date, no name of the library beyond what the code says. The question does not say that there is a bug.
 
 | Form | The change that it reviews |
 |---|---|
@@ -109,3 +109,4 @@ Everything below was decided on 31 December 2026, during trials with a few libra
 - In the first runs of part 2, going back in time also took away files that the tests share and that live among the source code. In cheerio 66 of 93 attempts did not run, most of them for that reason. Now those files stay as they are in the fix, and part 2 ran again from the start.
 - Part 1 called these fixes *of people*, until the commits were read: at least one in eight says that an AI helped.
 - Part 2 stops in a library after proving 8 origins, because part 3 takes at most 5 from each. The bugs are looked at in the order of their identifiers.
+- With the list of cases ready and before asking the model anything, all the questions were built and checked. Two of 40 left out the only file of the change, because it was too long, and in a few the example was missing or belonged to another package. That is why there is a rule for each of those now.

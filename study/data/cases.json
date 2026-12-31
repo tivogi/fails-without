@@ -1,0 +1,852 @@
+[
+ {
+  "id": "cheerio-0b43d30",
+  "library": "cheeriojs/cheerio",
+  "fix": "0b43d30ffc0949497637ad974a71dc13263efaac",
+  "origin": "adc5aa5941491f5fd0f61aaeae8ad9481441d1b5",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": true,
+  "clean": false,
+  "originSource": [
+   "src/index.ts"
+  ],
+  "fixSource": [
+   "src/index.ts"
+  ],
+  "example": "src/index.spec.ts"
+ },
+ {
+  "id": "router-101f579",
+  "library": "vuejs/router",
+  "fix": "101f5797c55a6c5a778d8d9a34dea4bc3dbd1a00",
+  "origin": "3ffae5c203f82d23bb0da88ab9acf62bef61fdb5",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": true,
+  "clean": false,
+  "originSource": [
+   "packages/router/src/experimental/router.ts",
+   "packages/router/src/router.ts",
+   "packages/router/src/scrollBehavior.ts"
+  ],
+  "fixSource": [
+   "packages/router/src/scrollBehavior.ts"
+  ],
+  "example": "packages/router/__tests__/scroll-history.spec.ts"
+ },
+ {
+  "id": "unocss-15219ab",
+  "library": "unocss/unocss",
+  "fix": "15219ab519f155d68f94d5f40bcc37ce9fd92c7c",
+  "origin": "672200fabdbfb4a8c7d1f30f15acf70c35573a90",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "new lines"
+  },
+  "pilot": true,
+  "clean": false,
+  "originSource": [
+   "packages-presets/transformer-directives/src/apply.ts"
+  ],
+  "fixSource": [
+   "packages-presets/transformer-directives/src/apply.ts"
+  ],
+  "example": "test/transformer-directives.test.ts"
+ },
+ {
+  "id": "vite-1b6ed05",
+  "library": "vitejs/vite",
+  "fix": "1b6ed05397c0670e6114e3e1380188f0313ae590",
+  "origin": "b28db28e9e62d9866a9a0f1b22e74589cc180577",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": true,
+  "clean": false,
+  "originSource": [
+   "packages/vite/src/node/server/middlewares/static.ts"
+  ],
+  "fixSource": [
+   "packages/vite/src/node/server/middlewares/static.ts"
+  ],
+  "example": "packages/vite/src/node/server/middlewares/__tests__/static.spec.ts"
+ },
+ {
+  "id": "virtual-1bfac0b",
+  "library": "TanStack/virtual",
+  "fix": "1bfac0b57964ebe4b20623b2cfac6d5c88a06740",
+  "origin": "ce57b78ddf7c2c3384067c528ef59f18d3199a46",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": true,
+  "clean": false,
+  "originSource": [
+   "packages/react-virtual/src/index.tsx"
+  ],
+  "fixSource": [
+   "packages/react-virtual/src/index.tsx"
+  ],
+  "example": "packages/react-virtual/tests/index.test.tsx"
+ },
+ {
+  "id": "redux-toolkit-1c0e72b",
+  "library": "reduxjs/redux-toolkit",
+  "fix": "1c0e72b8e69950c5b4fe5a954cbf12cf37b37d45",
+  "origin": "7bc9f693308130caaf51d1b3c169718b736f1db6",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": true,
+  "clean": false,
+  "originSource": [
+   "packages/toolkit/src/query/core/buildThunks.ts",
+   "packages/toolkit/src/query/core/module.ts"
+  ],
+  "fixSource": [
+   "packages/toolkit/src/query/core/buildThunks.ts"
+  ],
+  "example": "packages/toolkit/src/query/tests/optimisticUndo.test.ts"
+ },
+ {
+  "id": "query-1cf6eb4",
+  "library": "TanStack/query",
+  "fix": "1cf6eb4e9e3f5ce8937d6f0313c8b822812c7a00",
+  "origin": "f65ebe70cb86e5ea484fc916cf4a7e71bb435f1b",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": true,
+  "clean": false,
+  "originSource": [
+   "packages/eslint-plugin-query/src/index.ts",
+   "packages/eslint-plugin-query/src/rules.ts",
+   "packages/eslint-plugin-query/src/rules/no-unstable-deps/no-unstable-deps.rule.ts"
+  ],
+  "fixSource": [
+   "packages/eslint-plugin-query/src/rules/no-unstable-deps/no-unstable-deps.rule.ts"
+  ],
+  "example": "packages/eslint-plugin-query/src/__tests__/no-unstable-deps.test.ts"
+ },
+ {
+  "id": "recharts-1cf8373",
+  "library": "recharts/recharts",
+  "fix": "1cf837346ec72986c9ba3332bd95959845f95771",
+  "origin": "9096866f181cfca004a2c077d3682cc11b80c1b7",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": true,
+  "clean": false,
+  "originSource": [
+   "src/component/Text.tsx"
+  ],
+  "fixSource": [
+   "src/component/Text.tsx"
+  ],
+  "example": "test/component/Text.grapheme.spec.tsx"
+ },
+ {
+  "id": "virtual-260c14b",
+  "library": "TanStack/virtual",
+  "fix": "260c14ba188ad9b1c3134b3cc869f6beda701cc6",
+  "origin": "95ef53b7fdfe79b0fc190a83ef63a15fa40e50bc",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": true,
+  "clean": false,
+  "originSource": [
+   "packages/solid-virtual/src/index.tsx"
+  ],
+  "fixSource": [
+   "packages/solid-virtual/src/index.tsx"
+  ],
+  "example": "packages/solid-virtual/tests/held-correction.test.ts"
+ },
+ {
+  "id": "hono-2b07503",
+  "library": "honojs/hono",
+  "fix": "2b07503c885c7741014fce6a5f7de91edae417ca",
+  "origin": "3d536ff38d5c24ca584866a7f01cf5691b96e983",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": true,
+  "clean": false,
+  "originSource": [
+   "src/jsx/dom/render.ts"
+  ],
+  "fixSource": [
+   "src/jsx/dom/render.ts"
+  ],
+  "example": "src/jsx/dom/index.test.tsx"
+ },
+ {
+  "id": "axios-2b8e022",
+  "library": "axios/axios",
+  "fix": "2b8e022e4d8f3148ce9faa9641f270f4a1e83886",
+  "origin": "d0b4227ce75fd93ff069aecda4b45361db4371cb",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": true,
+  "originSource": [
+   "lib/core/AxiosError.js",
+   "lib/utils.js"
+  ],
+  "fixSource": [
+   "lib/utils.js"
+  ],
+  "example": "tests/unit/utils.test.js"
+ },
+ {
+  "id": "virtual-38ca5d9",
+  "library": "TanStack/virtual",
+  "fix": "38ca5d9cf968f4d9581509bd553c4aee2fdafc78",
+  "origin": "92c697f7b9c5189137b14f0b0fb41a29eddedbc6",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": true,
+  "originSource": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "fixSource": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "example": "packages/virtual-core/tests/adjustment.test.ts"
+ },
+ {
+  "id": "router-3ffae5c",
+  "library": "vuejs/router",
+  "fix": "3ffae5c203f82d23bb0da88ab9acf62bef61fdb5",
+  "origin": "baa5f6f880af525dafca008cdc399e709b8791d2",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": true,
+  "originSource": [
+   "packages/router/src/experimental/router.ts",
+   "packages/router/src/history/html5.ts",
+   "packages/router/src/router.ts",
+   "packages/router/src/scrollBehavior.ts"
+  ],
+  "fixSource": [
+   "packages/router/src/experimental/router.ts",
+   "packages/router/src/router.ts",
+   "packages/router/src/scrollBehavior.ts"
+  ],
+  "example": "packages/router/__tests__/scroll-history.spec.ts"
+ },
+ {
+  "id": "hono-43379d9",
+  "library": "honojs/hono",
+  "fix": "43379d93e23abaaa54ff85f2ce64a149f50d4295",
+  "origin": "09a81e4f01375f3b37c671d7e213893879474778",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": true,
+  "originSource": [
+   "src/jsx/base.ts"
+  ],
+  "fixSource": [
+   "src/jsx/base.ts"
+  ],
+  "example": "src/jsx/base.test.tsx"
+ },
+ {
+  "id": "axios-4417c7e",
+  "library": "axios/axios",
+  "fix": "4417c7e2e485375905f028ed642b8cad86a39d38",
+  "origin": "e5195ecf405cf791b7ad2715156d6bc98b5f3928",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": true,
+  "originSource": [
+   "index.d.cts",
+   "index.d.ts",
+   "lib/core/dispatchRequest.js"
+  ],
+  "fixSource": [
+   "lib/core/dispatchRequest.js"
+  ],
+  "example": "tests/unit/adapters/responseDuration.test.js"
+ },
+ {
+  "id": "router-457fabe",
+  "library": "vuejs/router",
+  "fix": "457fabe2f2546d4b58c542a5d0628323aff0cc7f",
+  "origin": "753a0d9cf144eab2ef7acb5fdde2c3a73bf58036",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": true,
+  "originSource": [
+   "packages/router/src/diagnostics.ts",
+   "packages/router/src/experimental/route-resolver/resolver-fixed.ts",
+   "packages/router/src/experimental/router.ts"
+  ],
+  "fixSource": [
+   "packages/router/src/diagnostics.ts",
+   "packages/router/src/errors.ts",
+   "packages/router/src/experimental/route-resolver/resolver-fixed.ts"
+  ],
+  "example": "packages/router/src/experimental/router.spec.ts"
+ },
+ {
+  "id": "recharts-48e1125",
+  "library": "recharts/recharts",
+  "fix": "48e112513bb7c9103641e218ac3e900bcdf75a66",
+  "origin": "c95af3de7720fd8d00369ea31d7b6553a0c9d61d",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": true,
+  "originSource": [
+   "src/component/DefaultTooltipContent.tsx"
+  ],
+  "fixSource": [
+   "src/component/DefaultTooltipContent.tsx"
+  ],
+  "example": "test/component/DefaultTooltipContent.spec.tsx"
+ },
+ {
+  "id": "router-4c1f1fb",
+  "library": "vuejs/router",
+  "fix": "4c1f1fbd5bc9dd82cbdbf473e770450f1a7de234",
+  "origin": "432107d3508164a22814cedb955976f4f18adc56",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": true,
+  "originSource": [
+   "packages/router/src/volar/utils/typed-router.ts"
+  ],
+  "fixSource": [
+   "packages/router/src/volar/utils/typed-router.ts"
+  ],
+  "example": "packages/router/src/volar/entries/sfc-typed-router.spec.ts"
+ },
+ {
+  "id": "zod-4fb18a3",
+  "library": "colinhacks/zod",
+  "fix": "4fb18a3eef81c50d77194607bcbc1e76a9a48487",
+  "origin": "3dc310b60c12cd45003d4379a4c6807ddb55f57f",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": true,
+  "originSource": [
+   "packages/zod/src/v4/locales/hy.ts",
+   "packages/zod/src/v4/locales/index.ts"
+  ],
+  "fixSource": [
+   "packages/zod/src/v4/locales/hy.ts",
+   "packages/zod/src/v4/locales/lt.ts"
+  ],
+  "example": "packages/zod/src/v4/core/tests/locales/hy.test.ts"
+ },
+ {
+  "id": "axios-530adb0",
+  "library": "axios/axios",
+  "fix": "530adb0aa507a927a8c7efc1e129c9561e546bf5",
+  "origin": "bd3401f1c5f9a9922c68f1d42f7ebdc03a4b9533",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": true,
+  "originSource": [
+   "lib/adapters/adapters.js",
+   "lib/adapters/fetch.js",
+   "lib/core/dispatchRequest.js"
+  ],
+  "fixSource": [
+   "lib/core/Axios.js",
+   "lib/core/assertValidRequestUrl.js",
+   "lib/core/dispatchRequest.js"
+  ],
+  "example": "tests/unit/core/dispatchRequest.test.js"
+ },
+ {
+  "id": "virtual-54a3f7d",
+  "library": "TanStack/virtual",
+  "fix": "54a3f7d3cc32b373187b3802d81cb4b24ae08b0b",
+  "origin": "9d7ff6781767f1b9ea30ef69f42d72d8524ab75d",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "fixSource": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "example": "packages/virtual-core/tests/range.test.ts"
+ },
+ {
+  "id": "router-57b2ad6",
+  "library": "vuejs/router",
+  "fix": "57b2ad6168c3129f23fabd882defe572cf5ea097",
+  "origin": "10a8b773eecaa7facfb9291fc01a86d2506479b0",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "packages/router/src/unplugin/core/tree.ts"
+  ],
+  "fixSource": [
+   "packages/router/src/unplugin/core/tree.ts"
+  ],
+  "example": "packages/router/src/unplugin/core/tree.spec.ts"
+ },
+ {
+  "id": "query-67705fd",
+  "library": "TanStack/query",
+  "fix": "67705fd6ad164dc8ca99d44374206f62dd6a03f2",
+  "origin": "ec4214a5dfd8d214b2b9e0212b994809bee28b71",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "packages/vue-query-devtools/src/devtoolsPanel.vue",
+   "packages/vue-query-devtools/src/index.ts",
+   "packages/vue-query-devtools/src/types.ts"
+  ],
+  "fixSource": [
+   "packages/vue-query-devtools/src/devtools.vue",
+   "packages/vue-query-devtools/src/devtoolsPanel.vue"
+  ],
+  "example": "packages/vue-query-devtools/src/__tests__/client.test.ts"
+ },
+ {
+  "id": "valibot-68b75a9",
+  "library": "open-circle/valibot",
+  "fix": "68b75a9b6cec68918ead8c34ae6e95c37d4332d5",
+  "origin": "d19a019d7da111bac069013ae3fb20c441891a7d",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "library/src/regex.ts"
+  ],
+  "fixSource": [
+   "library/src/regex.ts"
+  ],
+  "example": "library/src/actions/base64/base64.test.ts"
+ },
+ {
+  "id": "virtual-6936d2f",
+  "library": "TanStack/virtual",
+  "fix": "6936d2f7503afc6f8aeb2788e6dcc0d20ec0ccdf",
+  "origin": "078fd5805956c0a0c39af2bda56ca18c0e5f5436",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "packages/vue-virtual/src/index.ts",
+   "rollup.config.ts",
+   "scripts/config.ts"
+  ],
+  "fixSource": [
+   "packages/vue-virtual/src/index.ts"
+  ],
+  "example": "packages/vue-virtual/tests/index.test.ts"
+ },
+ {
+  "id": "core-7824fe4",
+  "library": "vuejs/core",
+  "fix": "7824fe4af3b44f5942968ef771fb19ffd80547ac",
+  "origin": "64accc752febe08295efabf061fa1a92a8279109",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "packages/compiler-ssr/src/transforms/ssrTransformElement.ts",
+   "packages/compiler-ssr/src/transforms/ssrVModel.ts"
+  ],
+  "fixSource": [
+   "packages/compiler-ssr/src/transforms/ssrTransformElement.ts"
+  ],
+  "example": "packages/compiler-ssr/__tests__/ssrVModel.spec.ts"
+ },
+ {
+  "id": "zod-81e6314",
+  "library": "colinhacks/zod",
+  "fix": "81e631457e191330e2d8e7d1960202a7244a4de6",
+  "origin": "6be58242b67316ff4ea8848f11f41559e13d2bd1",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "packages/treeshake/_h.ts",
+   "packages/treeshake/_hb.ts",
+   "packages/zod/src/v4/classic/from-json-schema.ts",
+   "packages/zod/src/v4/classic/schemas.ts",
+   "packages/zod/src/v4/mini/schemas.ts"
+  ],
+  "fixSource": [
+   "packages/zod/src/v4/classic/schemas.ts",
+   "packages/zod/src/v4/mini/schemas.ts"
+  ],
+  "example": "packages/zod/src/v4/classic/tests/hash.test.ts"
+ },
+ {
+  "id": "valibot-81f2fce",
+  "library": "open-circle/valibot",
+  "fix": "81f2fce223ecd51e0898ab6cf7d18d118d1111a6",
+  "origin": "4bef9a78ded2a628b16b65273137ff55a3d4ade3",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "library/src/methods/cache/_LruCache.ts",
+   "library/src/methods/cache/cache.ts",
+   "library/src/methods/cache/cacheAsync.ts",
+   "library/src/methods/cache/types.ts",
+   "website/src/routes/api/(types)/Cache/properties.ts"
+  ],
+  "fixSource": [
+   "library/src/methods/cache/_LruCache.ts"
+  ],
+  "example": "library/src/methods/cache/cache.test.ts"
+ },
+ {
+  "id": "axios-85ffbaf",
+  "library": "axios/axios",
+  "fix": "85ffbafab1a3f4385b6a4118692a6995ce71d9d8",
+  "origin": "38ba1b3d2b0aa5ada0463a37a548feb83a84dfa1",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "lib/adapters/fetch.js",
+   "lib/adapters/http.js"
+  ],
+  "fixSource": [
+   "lib/adapters/fetch.js"
+  ],
+  "example": "tests/unit/adapters/fetch.test.js"
+ },
+ {
+  "id": "redux-toolkit-87f9aa7",
+  "library": "reduxjs/redux-toolkit",
+  "fix": "87f9aa7d4aaa3b2ef76822a0f42234ca6b2f2427",
+  "origin": "c86d948bd8d6a000b5cf192278213abab85682ce",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "packages/toolkit/src/query/core/buildMiddleware/cacheCollection.ts",
+   "packages/toolkit/src/query/retry.ts"
+  ],
+  "fixSource": [
+   "packages/toolkit/src/query/retry.ts"
+  ],
+  "example": "packages/toolkit/src/query/tests/retry.node.test.ts"
+ },
+ {
+  "id": "recharts-8c8ebc7",
+  "library": "recharts/recharts",
+  "fix": "8c8ebc789b3e77b06328bab4d80f1b843ba68f84",
+  "origin": "2eaa09a993fe4ffdaeafdceb05d31fddaed3db85",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "src/cartesian/Funnel.tsx"
+  ],
+  "fixSource": [
+   "src/cartesian/Funnel.tsx",
+   "src/polar/RadialBar.tsx",
+   "src/state/selectors/pieSelectors.ts"
+  ],
+  "example": "test/cartesian/Funnel.spec.tsx"
+ },
+ {
+  "id": "valibot-8d2b5c2",
+  "library": "open-circle/valibot",
+  "fix": "8d2b5c2659fdde84d93ec3ecdad8c70e4c186886",
+  "origin": "f42b8c429143ddb40fc77011169c39f5884d6150",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "library/eslint.config.js",
+   "library/src/regex.ts",
+   "packages/to-json-schema/src/convertAction.ts"
+  ],
+  "fixSource": [
+   "library/src/regex.ts"
+  ],
+  "example": "library/src/actions/hexadecimal/hexadecimal.test.ts"
+ },
+ {
+  "id": "valibot-8d7bd75",
+  "library": "open-circle/valibot",
+  "fix": "8d7bd756046babf29ca825d66f855bc522b5cadc",
+  "origin": "f86b8611d92bd68042f24d9413b7c353d5c1a3c1",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "library/src/actions/creditCard/creditCard.ts",
+   "library/src/actions/creditCard/index.ts",
+   "library/src/actions/index.ts"
+  ],
+  "fixSource": [
+   "library/src/actions/creditCard/creditCard.ts"
+  ],
+  "example": "library/src/actions/creditCard/creditCard.test.ts"
+ },
+ {
+  "id": "axios-a07c81a",
+  "library": "axios/axios",
+  "fix": "a07c81a53c18684f72c5a47a5fc970c11797314f",
+  "origin": "712e02373f1c5ac72fdf5da16f04838338ba817e",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "lib/core/InterceptorManager.js"
+  ],
+  "fixSource": [
+   "lib/core/InterceptorManager.js"
+  ],
+  "example": "tests/unit/core/Axios.test.js"
+ },
+ {
+  "id": "solid-aa9ad1e",
+  "library": "solidjs/solid",
+  "fix": "aa9ad1e4bd6bcc302ce958b8357f72031e3c5e1d",
+  "origin": "08490a96c233d4b77ef3716cc81ebf56c4b0e880",
+  "kind": "broke",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "packages/signals/src/core/lanes.ts",
+   "packages/signals/src/core/scheduler.ts"
+  ],
+  "fixSource": [
+   "packages/signals/src/core/scheduler.ts",
+   "packages/signals/src/core/verdict.ts"
+  ],
+  "example": "packages/signals/tests/pick-in-action-beside-pending-5789.test.ts"
+ },
+ {
+  "id": "cheerio-b101cb7",
+  "library": "cheeriojs/cheerio",
+  "fix": "b101cb7961914178c35bb45eb804ed462e6d803e",
+  "origin": "8eaa0ebc1e690ae2dc37de4a74bf6c12aeabe947",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "src/api/manipulation.ts"
+  ],
+  "fixSource": [
+   "src/api/manipulation.ts"
+  ],
+  "example": "src/api/manipulation.spec.ts"
+ },
+ {
+  "id": "zod-b539e16",
+  "library": "colinhacks/zod",
+  "fix": "b539e16671e0aa7aa1739a2b1102cc26ed5267ee",
+  "origin": "97edd70a8f0d34ec6f50e8255713d3d49a106e2c",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "packages/zod/src/v4/core/json-schema-processors.ts"
+  ],
+  "fixSource": [
+   "packages/zod/src/v4/core/json-schema-processors.ts"
+  ],
+  "example": "packages/zod/src/v4/classic/tests/to-json-schema.test.ts"
+ },
+ {
+  "id": "recharts-b65a04e",
+  "library": "recharts/recharts",
+  "fix": "b65a04e6fd609241f4d66c31f2df66ec3914f6ee",
+  "origin": "1aa6dee43e974d61be1c717bd2342afbce013364",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "src/cartesian/ReferenceArea.tsx"
+  ],
+  "fixSource": [
+   "src/cartesian/ReferenceArea.tsx"
+  ],
+  "example": "test/cartesian/ReferenceArea.spec.tsx"
+ },
+ {
+  "id": "hono-c0fd46e",
+  "library": "honojs/hono",
+  "fix": "c0fd46eb6f9f3330f0763913b0b74548a966718d",
+  "origin": "cd9629d45cbd43733f7fb71d5b592d35855d86ac",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "src/client/fetch-result-please.ts",
+   "src/client/index.ts",
+   "src/client/utils.ts"
+  ],
+  "fixSource": [
+   "src/client/fetch-result-please.ts"
+  ],
+  "example": "src/client/utils.test.ts"
+ },
+ {
+  "id": "zod-c2f7775",
+  "library": "colinhacks/zod",
+  "fix": "c2f7775808bd38e051850ec347005529f786f5d5",
+  "origin": "43f0ef43ff7ce8042f02ed92f21a6420ebe47aaa",
+  "kind": "arrived-broken",
+  "setup": {
+   "tools": "now",
+   "tests": "whole"
+  },
+  "pilot": false,
+  "clean": false,
+  "originSource": [
+   "packages/zod/src/v4/core/schemas.ts"
+  ],
+  "fixSource": [
+   "packages/zod/src/v4/core/schemas.ts"
+  ],
+  "example": "packages/zod/src/v4/classic/tests/intersection.test.ts"
+ }
+]
