@@ -95,61 +95,96 @@
   },
   "exam": {
    "all": {
-    "bugs": 0,
-    "natural": {},
-    "reversed": {},
+    "bugs": 8,
+    "natural": {
+     "found nothing": 8
+    },
+    "reversed": {
+     "does-not-fail": 1,
+     "fails-in-both": 1,
+     "proved": 6
+    },
     "onlyNatural": 0,
-    "onlyReversed": 0,
-    "chance": 1
+    "onlyReversed": 6,
+    "chance": 0.03125
    },
    "broke": {
-    "bugs": 0,
-    "natural": {},
-    "reversed": {},
+    "bugs": 2,
+    "natural": {
+     "found nothing": 2
+    },
+    "reversed": {
+     "proved": 2
+    },
     "onlyNatural": 0,
-    "onlyReversed": 0,
-    "chance": 1
+    "onlyReversed": 2,
+    "chance": 0.5
    },
    "arrivedBroken": {
-    "bugs": 0,
-    "natural": {},
-    "reversed": {},
+    "bugs": 6,
+    "natural": {
+     "found nothing": 6
+    },
+    "reversed": {
+     "does-not-fail": 1,
+     "fails-in-both": 1,
+     "proved": 4
+    },
     "onlyNatural": 0,
-    "onlyReversed": 0,
-    "chance": 1
+    "onlyReversed": 4,
+    "chance": 0.125
    },
    "withComment": {
-    "bugs": 0,
-    "natural": {},
-    "reversed": {},
+    "bugs": 6,
+    "natural": {
+     "found nothing": 6
+    },
+    "reversed": {
+     "fails-in-both": 1,
+     "proved": 5
+    },
     "onlyNatural": 0,
-    "onlyReversed": 0,
-    "chance": 1
+    "onlyReversed": 5,
+    "chance": 0.0625
    },
    "withoutComment": {
-    "bugs": 0,
-    "natural": {},
-    "reversed": {},
+    "bugs": 2,
+    "natural": {
+     "found nothing": 2
+    },
+    "reversed": {
+     "does-not-fail": 1,
+     "proved": 1
+    },
     "onlyNatural": 0,
-    "onlyReversed": 0,
+    "onlyReversed": 1,
     "chance": 1
    },
-   "first": {},
-   "clean": {},
+   "first": {
+    "natural": 1,
+    "reversed": 12
+   },
+   "clean": {
+    "found nothing": 6
+   },
    "rows": [
     {
      "id": "axios-2b8e022",
      "library": "axios/axios",
      "kind": "broke",
      "comment": true,
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "proved",
+     "clean": "found nothing"
     },
     {
      "id": "virtual-38ca5d9",
      "library": "TanStack/virtual",
      "kind": "arrived-broken",
      "comment": true,
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "proved",
+     "clean": "found nothing"
     },
     {
      "id": "router-3ffae5c",
@@ -162,43 +197,57 @@
      "id": "hono-43379d9",
      "library": "honojs/hono",
      "kind": "broke",
-     "comment": false
+     "comment": false,
+     "reversed": "proved"
     },
     {
      "id": "axios-4417c7e",
      "library": "axios/axios",
      "kind": "arrived-broken",
-     "comment": true
+     "comment": true,
+     "natural": "fails-in-both"
     },
     {
      "id": "router-457fabe",
      "library": "vuejs/router",
      "kind": "arrived-broken",
-     "comment": false
+     "comment": false,
+     "natural": "found nothing",
+     "reversed": "proved",
+     "clean": "found nothing"
     },
     {
      "id": "recharts-48e1125",
      "library": "recharts/recharts",
      "kind": "broke",
-     "comment": false
+     "comment": false,
+     "natural": "fails-in-both"
     },
     {
      "id": "router-4c1f1fb",
      "library": "vuejs/router",
      "kind": "arrived-broken",
-     "comment": true
+     "comment": true,
+     "natural": "found nothing",
+     "reversed": "fails-in-both",
+     "clean": "found nothing"
     },
     {
      "id": "zod-4fb18a3",
      "library": "colinhacks/zod",
      "kind": "arrived-broken",
-     "comment": false
+     "comment": false,
+     "natural": "does-not-load",
+     "clean": "found nothing"
     },
     {
      "id": "axios-530adb0",
      "library": "axios/axios",
      "kind": "arrived-broken",
-     "comment": true
+     "comment": true,
+     "natural": "found nothing",
+     "reversed": "proved",
+     "clean": "found nothing"
     },
     {
      "id": "virtual-54a3f7d",
@@ -211,31 +260,36 @@
      "id": "router-57b2ad6",
      "library": "vuejs/router",
      "kind": "broke",
-     "comment": false
+     "comment": false,
+     "reversed": "proved"
     },
     {
      "id": "query-67705fd",
      "library": "TanStack/query",
      "kind": "arrived-broken",
-     "comment": false
+     "comment": false,
+     "natural": "fails-in-both"
     },
     {
      "id": "valibot-68b75a9",
      "library": "open-circle/valibot",
      "kind": "broke",
-     "comment": true
+     "comment": true,
+     "reversed": "proved"
     },
     {
      "id": "virtual-6936d2f",
      "library": "TanStack/virtual",
      "kind": "arrived-broken",
-     "comment": false
+     "comment": false,
+     "natural": "proved"
     },
     {
      "id": "core-7824fe4",
      "library": "vuejs/core",
      "kind": "arrived-broken",
-     "comment": true
+     "comment": true,
+     "reversed": "fails-in-both"
     },
     {
      "id": "zod-81e6314",
@@ -248,7 +302,8 @@
      "id": "valibot-81f2fce",
      "library": "open-circle/valibot",
      "kind": "broke",
-     "comment": false
+     "comment": false,
+     "reversed": "does-not-fail"
     },
     {
      "id": "axios-85ffbaf",
@@ -261,7 +316,8 @@
      "id": "redux-toolkit-87f9aa7",
      "library": "reduxjs/redux-toolkit",
      "kind": "broke",
-     "comment": false
+     "comment": false,
+     "reversed": "proved"
     },
     {
      "id": "recharts-8c8ebc7",
@@ -274,31 +330,38 @@
      "id": "valibot-8d2b5c2",
      "library": "open-circle/valibot",
      "kind": "broke",
-     "comment": false
+     "comment": false,
+     "reversed": "proved"
     },
     {
      "id": "valibot-8d7bd75",
      "library": "open-circle/valibot",
      "kind": "arrived-broken",
-     "comment": false
+     "comment": false,
+     "natural": "fails-in-both"
     },
     {
      "id": "axios-a07c81a",
      "library": "axios/axios",
      "kind": "broke",
-     "comment": true
+     "comment": true,
+     "natural": "found nothing",
+     "reversed": "proved"
     },
     {
      "id": "solid-aa9ad1e",
      "library": "solidjs/solid",
      "kind": "broke",
-     "comment": true
+     "comment": true,
+     "natural": "fails-in-both"
     },
     {
      "id": "cheerio-b101cb7",
      "library": "cheeriojs/cheerio",
      "kind": "arrived-broken",
-     "comment": true
+     "comment": true,
+     "natural": "found nothing",
+     "reversed": "proved"
     },
     {
      "id": "zod-b539e16",
@@ -311,25 +374,207 @@
      "id": "recharts-b65a04e",
      "library": "recharts/recharts",
      "kind": "arrived-broken",
-     "comment": false
+     "comment": false,
+     "natural": "found nothing",
+     "reversed": "does-not-fail"
     },
     {
      "id": "hono-c0fd46e",
      "library": "honojs/hono",
      "kind": "arrived-broken",
-     "comment": false
+     "comment": false,
+     "natural": "fails-in-both"
     },
     {
      "id": "zod-c2f7775",
      "library": "colinhacks/zod",
      "kind": "arrived-broken",
-     "comment": true
+     "comment": true,
+     "reversed": "proved"
     }
    ],
-   "tokens": 1679980
+   "tokens": 2972824
   }
  },
- "asked": [],
+ "asked": [
+  {
+   "id": "axios-2b8e022",
+   "library": "axios/axios",
+   "title": "fix(utils): ignore a non-function replacer in toJSONObject",
+   "origin": "https://github.com/axios/axios/commit/d0b4227ce75fd93ff069aecda4b45361db4371cb",
+   "fix": "https://github.com/axios/axios/commit/2b8e022e4d8f3148ce9faa9641f270f4a1e83886",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Non-function replacer arguments are no longer ignored. For example, `[{a: 1}, {b: 2}].map(utils.toJSONObject)` now throws `TypeError: replacer is not a function` on the second element because `Array.prototype.map` supplies index `1` as the replacer, instead of returning `[{a: 1}, {b: 2}]`.",
+     "tries": 1
+    },
+    "clean": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "virtual-38ca5d9",
+   "library": "TanStack/virtual",
+   "title": "fix(virtual-core): refresh layout before adjusting for item resize",
+   "origin": "https://github.com/TanStack/virtual/commit/92c697f7b9c5189137b14f0b0fb41a29eddedbc6",
+   "fix": "https://github.com/TanStack/virtual/commit/38ca5d9cf968f4d9581509bd553c4aee2fdafc78",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "When options such as paddingStart change before the next render rebuilds measurements, resizeItem still uses the old item positions to decide whether to compensate the scroll offset. For example, increasing paddingStart from 0 to 200 while at scroll offset 100 moves item 0 below the viewport, but resizing it from 50 to 100 still triggers a 50px scroll adjustment based on its stale start of 0.",
+     "tries": 1
+    },
+    "clean": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "router-457fabe",
+   "library": "vuejs/router",
+   "title": "fix(experimental): display location on its own line in VUE_ROUTER_R0129",
+   "origin": "https://github.com/vuejs/router/commit/753a0d9cf144eab2ef7acb5fdde2c3a73bf58036",
+   "fix": "https://github.com/vuejs/router/commit/457fabe2f2546d4b58c542a5d0628323aff0cc7f",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Resolving a relative location without a current route now JSON-stringifies the entire location for the dev diagnostic. A valid location with circular `state` (for example, `const to: any = { query: { page: ['2'] } }; to.state = to`) therefore throws `TypeError: Converting circular structure to JSON` instead of returning the no-match location; the previous `stringifyRoute()` only serialised `params`, `query`, and `hash`, so it did not throw for this input.",
+     "tries": 1
+    },
+    "clean": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "router-4c1f1fb",
+   "library": "vuejs/router",
+   "title": "fix(volar): use ts.idText for identifiers in vue-tsc",
+   "origin": "https://github.com/vuejs/router/commit/432107d3508164a22814cedb955976f4f18adc56",
+   "fix": "https://github.com/vuejs/router/commit/4c1f1fbd5bc9dd82cbdbf473e770450f1a7de234",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "fails-in-both",
+     "what": "Replacing `ts.idText()` with `node.text` breaks route rewriting for the `vue-tsc` AST nodes this helper is intended to support, because those identifiers do not expose `text`. For example, `useRoute()` in a TypeScript `<script setup>` block is left untransformed instead of receiving its file-specific route type parameter.",
+     "tries": 1
+    },
+    "clean": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "axios-530adb0",
+   "library": "axios/axios",
+   "title": "fix(core): reject nullish url in getUri like dispatched requests",
+   "origin": "https://github.com/axios/axios/commit/bd3401f1c5f9a9922c68f1d42f7ebdc03a4b9533",
+   "fix": "https://github.com/axios/axios/commit/530adb0aa507a927a8c7efc1e129c9561e546bf5",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "`getUri` no longer rejects a null or undefined `url` when no `baseURL` is set, even though dispatching that same config throws `AxiosError` with `ERR_INVALID_URL`. For example, `axios.getUri({url: undefined, params: {foo: 'bar'}})` now returns `'?foo=bar'` instead of reporting the invalid request URL.",
+     "tries": 1
+    },
+    "clean": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "axios-a07c81a",
+   "library": "axios/axios",
+   "title": "fix(interceptors): restore numeric-string interceptor IDs",
+   "origin": "https://github.com/axios/axios/commit/712e02373f1c5ac72fdf5da16f04838338ba817e",
+   "fix": "https://github.com/axios/axios/commit/a07c81a53c18684f72c5a47a5fc970c11797314f",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Canonical numeric string IDs are no longer normalised before the Map lookup. If `use` returns `0`, `eject('0')` now leaves that interceptor active instead of removing it, breaking the existing array-key coercion behaviour.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "cheerio-b101cb7",
+   "library": "cheeriojs/cheerio",
+   "title": "fix(manipulation): resolve wrapper selectors once per call",
+   "origin": "https://github.com/cheeriojs/cheerio/commit/8eaa0ebc1e690ae2dc37de4a74bf6c12aeabe947",
+   "fix": "https://github.com/cheeriojs/cheerio/commit/b101cb7961914178c35bb45eb804ed462e6d803e",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "For a selector wrapper, re-querying the document for every target can select a wrapper inserted for an earlier target instead of the original template. If the original wrapper follows two targets in document order, the second target is wrapped in a clone that already contains the first target, producing nested, duplicated markup rather than two equivalent wrappers.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "recharts-b65a04e",
+   "library": "recharts/recharts",
+   "title": "fix(ReferenceArea): skip rendering when coordinates are not finite",
+   "origin": "https://github.com/recharts/recharts/commit/1aa6dee43e974d61be1c717bd2342afbce013364",
+   "fix": "https://github.com/recharts/recharts/commit/b65a04e6fd609241f4d66c31f2df66ec3914f6ee",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "does-not-fail",
+     "what": "Removing the finite-number checks allows an infinite reference coordinate to produce a rectangle when ifOverflow is \"visible\" or \"hidden\". For example, x1={Infinity} now renders a path with an infinite width instead of rendering no reference area.",
+     "tries": 1
+    }
+   }
+  }
+ ],
  "twice": {
   "library": "unocss/unocss",
   "file": "packages-presets/transformer-directives/src/apply.ts",
