@@ -1,28 +1,30 @@
 {
  "people": {
   "sample": {
-   "fixes": 360,
-   "decided": 143,
-   "cannot-tell": 5,
-   "catches": 142,
-   "left-out": 12,
-   "passes-anyway": 1,
+   "fixes": 340,
+   "decided": 287,
+   "cannot-tell": 16,
+   "catches": 284,
+   "left-out": 31,
+   "passes-anyway": 3,
    "leftOut": {
-    "It only changes types or comments.": 9,
-    "Its tests belong to several packages.": 3
+    "It could not be installed.": 1,
+    "It only changes types or comments.": 12,
+    "Its tests belong to several packages.": 18
    }
   },
   "pool": {
-   "fixes": 1191,
-   "decided": 320,
-   "cannot-tell": 58,
-   "catches": 318,
+   "fixes": 1091,
+   "decided": 859,
+   "cannot-tell": 110,
+   "catches": 853,
    "does-not-load": 1,
-   "left-out": 38,
-   "passes-anyway": 1,
+   "left-out": 107,
+   "passes-anyway": 5,
    "leftOut": {
-    "It only changes types or comments.": 25,
-    "Its tests belong to several packages.": 13
+    "It could not be installed.": 2,
+    "It only changes types or comments.": 44,
+    "Its tests belong to several packages.": 61
    }
   },
   "first": {
@@ -35,11 +37,34 @@
     "library": "vuejs/router",
     "sha": "0d48cbfb2cb55c5806fae90b1af1dd859c19ff62",
     "subject": "fix(experimental): warn about non-array query values in resolve() (#3061)"
+   },
+   {
+    "library": "vitejs/vite",
+    "sha": "12bb28c22379c8d2fe90088fa0eefbfa2ab3fb80",
+    "subject": "fix(watcher): normalize file before root check in `ensureWatchedFile` (#23673)"
+   },
+   {
+    "library": "vitejs/vite",
+    "sha": "3567471998e3da315675086f44368e266c9c0e33",
+    "subject": "fix: preserve drive letter case in `safeRealpathSync` on Windows (#24146)"
+   },
+   {
+    "library": "vuejs/core",
+    "sha": "55482292bab0cdc8c30856e6bb8869b441e93a26",
+    "subject": "fix(runtime-core): avoid destructuring directive tuples to work around a Safari JIT bug (#16731)"
+   },
+   {
+    "library": "vitejs/vite",
+    "sha": "b59eb2e6a9d6296c934d781aac9a9b6bc0e7fc22",
+    "subject": "fix(scanner): don't scan a file twice on Windows when it is also an entry (#24481)"
    }
   ]
  },
  "origins": {
-  "proved": 0
+  "looked": 0,
+  "proved": 0,
+  "withoutSuspects": 0,
+  "suspects": {}
  },
  "exam": {
   "all": {

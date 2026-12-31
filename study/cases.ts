@@ -4,7 +4,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import type { Fix } from './collect.ts'
-import type { Origin, Setup } from './origins.ts'
+import type { Looked, Origin } from './origins.ts'
 
 /** The same bug as it really arrived, as many exams make it, and already corrected. */
 export type Form = 'natural' | 'reversed' | 'clean'
@@ -15,7 +15,6 @@ export interface Case {
   fix: string
   origin: string
   kind: Origin['kind']
-  setup: Setup
   /** A pilot case only sets the prompt and the limits. It never counts. */
   pilot: boolean
   /** Also asked in its corrected form, to count false alarms. */
@@ -46,7 +45,7 @@ export function choose(origins: Origin[], fixes: Map<string, Fix>): Case[] {
   return kept.slice(0, PILOT + EXAM).map((o, i) => {
     const fix = fixes.get(o.fix)!
     return {
-      id: `${o.library.split('/')[1]!.toLowerCase()}-${o.fix.slice(0, 7)}`, library: o.library, fix: o.fix, origin: o.origin, kind: o.kind, setup: o.setup,
+      id: `${o.library.split('/')[1]!.toLowerCase()}-${o.fix.slice(0, 7)}`, library: o.library, fix: o.fix, origin: o.origin, kind: o.kind,
       pilot: i < PILOT, clean: i >= PILOT && i < PILOT + CLEAN, originSource: o.source, fixSource: fix.source, example: fix.tests[0]!,
     }
   })
@@ -57,7 +56,7 @@ if (import.meta.main) {
   if (existsSync(out)) throw new Error('The list of cases is closed.')
   const read = (name: string) => readFileSync(new URL(`./data/${name}`, import.meta.url), 'utf8')
   const fixes = new Map((JSON.parse(read('fixes.json')) as Fix[]).map((f) => [f.sha, f]))
-  const cases = choose(read('origins.jsonl').trim().split('\n').map((l) => JSON.parse(l) as Origin), fixes)
+  const cases = choose(read('origins.jsonl').trim().split('\n').flatMap((l) => (JSON.parse(l) as Looked).origin ?? []), fixes)
   writeFileSync(out, JSON.stringify(cases, null, 1) + '\n')
   console.log(`${cases.length} cases, ${cases.filter((c) => !c.pilot).length} of them for the exam`)
 }

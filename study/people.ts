@@ -41,7 +41,10 @@ async function answer(fix: Fix, library: Checkout): Promise<{ said: Omit<Answer,
 if (import.meta.main) {
   onlyInActions()
   const [name = '', work = '', out = ''] = process.argv.slice(2)
-  const all = (JSON.parse(readFileSync(new URL('./data/fixes.json', import.meta.url), 'utf8')) as Fix[]).filter((f) => f.library === name)
+  const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
+  // What was already answered is not run again, so a library that ran out of time continues where it was.
+  const answered = new Set(read('./data/people.jsonl').split('\n').filter(Boolean).map((l) => (JSON.parse(l) as Answer).sha))
+  const all = (JSON.parse(read('./data/fixes.json')) as Fix[]).filter((f) => f.library === name && !answered.has(f.sha))
   mkdirSync(out, { recursive: true })
   const file = `${out}/${name.replace('/', '__')}`
   writeFileSync(`${file}.jsonl`, '')

@@ -28,7 +28,7 @@ describe('what the test of the model proves', () => {
 
 describe('the choice of cases', () => {
   const origin = (library: string, n: number, from = n): Origin => ({
-    library, fix: `${n}`.padStart(40, '0'), origin: `${from}`.padStart(40, 'a'), subject: '', date: '', kind: 'broke', witnesses: [], setup: { tools: 'now', tests: 'whole' }, source: ['src/a.ts'], lines: 1,
+    library, fix: `${n}`.padStart(40, '0'), origin: `${from}`.padStart(40, 'a'), subject: '', date: '', kind: 'broke', witnesses: [], tests: 'whole', source: ['src/a.ts'], lines: 1,
   })
   const all = [...Array(70)].map((_, i) => origin(`x/lib${i % 12}`, i))
   const fixes = new Map(all.map((o) => [o.fix, { sha: o.fix, source: ['src/a.ts'], tests: ['src/a.test.ts'] } as unknown as Fix]))

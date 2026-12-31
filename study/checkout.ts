@@ -49,6 +49,8 @@ export class Checkout {
     const wanted = this.git('ls-tree', '-r', sha).split('\n').filter((row) => row.endsWith(`\t${lock}`) || /[\t/]package\.json$|pnpm-workspace\.yaml$/.test(row)).join('\n')
     if (wanted !== this.#installed) {
       this.#installed = ''
+      // Two versions installed one over the other leave a mix that neither of them can run.
+      this.git('clean', '-q', '-ffdx')
       this.#shell(this.#library.install ?? command, 'It could not be installed.')
       this.#installed = wanted
     }

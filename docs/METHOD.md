@@ -50,7 +50,7 @@ Part 3 needs bugs whose origin is known. `study/trace.ts` asks git who wrote the
 | The suspect | fails | fails |
 | The suspect, with the fix | passes | passes |
 
-Old versions of a library used other tools, and many cannot be installed today. So the tools, the settings and the test stay as they are in the fix, and only the source code goes back in time. If the test does not run like that, the whole old version is tried.
+Old versions of a library used other tools, and many cannot be installed today. So the tools, the settings and the test stay as they are in the fix, and only the source code goes back in time. If the test file does not run like that, it is tried once more with the test file of that day and only the new lines on top.
 
 If the test fails in the same way before the suspect, the bug is older and the suspect is innocent. Only changes of up to 5 files and 200 lines count, which somebody could review. The two kinds are always counted apart.
 
@@ -63,3 +63,5 @@ Everything below was decided on 31 December 2026, during trials with a few libra
 - es-toolkit, shiki, tiptap and nitro left the list: the first could not be installed, and the others need the whole project built before each test. None left because of its results. recharts and Solid took two of the free places. Effect was tried and left out too, because none of its versions could be installed.
 - At first one broken test discarded the whole file. Now tests are compared one by one, because many files hold a test that needs a browser.
 - The first idea of part 2 accepted only changes that broke something that worked. In the first trial that was 5 of 95 bugs: most arrive together with new code. The second kind was added then.
+- Part 2 also tried to install the whole old version when today's tools could not run the test. None of the first 21 origins came from there, and one version installed over another broke the ones that followed. That way was removed and part 2 ran again from the start.
+- Part 2 stops in a library after proving 8 origins, because part 3 takes at most 5 from each. The bugs are looked at in the order of their identifiers.

@@ -8,7 +8,7 @@ import { NEVER_READ } from '../src/check.ts'
 import type { Answered } from './ask.ts'
 import type { Case, Form } from './cases.ts'
 import type { Fix } from './collect.ts'
-import type { Origin } from './origins.ts'
+import type { Looked } from './origins.ts'
 import type { Answer } from './people.ts'
 import type { Proof, Proved } from './prove.ts'
 
@@ -76,11 +76,12 @@ if (import.meta.main) {
   const file = (name: string) => new URL(`./data/${name}`, import.meta.url)
   const lines = <T>(name: string): T[] => (existsSync(file(name)) ? readFileSync(file(name), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T) : [])
   const fixes = JSON.parse(readFileSync(file('fixes.json'), 'utf8')) as Fix[]
-  const origins = lines<Origin>('origins.jsonl')
+  const looked = lines<Looked>('origins.jsonl')
+  const origins = looked.flatMap((l) => l.origin ?? [])
   const cases = existsSync(file('cases.json')) ? (JSON.parse(readFileSync(file('cases.json'), 'utf8')) as Case[]) : []
   const results = {
     people: people(fixes, new Map(lines<Answer>('people.jsonl').map((a) => [a.sha, a]))),
-    origins: { proved: origins.length, ...count(origins, (o) => o.kind) },
+    origins: { looked: looked.length, proved: origins.length, ...count(origins, (o) => o.kind), withoutSuspects: looked.filter((l) => !l.origin && !l.no).length, suspects: count(looked.filter((l) => !l.origin).flatMap((l) => l.no ?? []), (n) => n.why) },
     exam: exam(cases, new Map(lines<Answered>('journal.jsonl').map((a) => [a.key, a])), new Map(lines<Proved>('proofs.jsonl').map((p) => [p.key, p]))),
   }
   writeFileSync(new URL('./results.json', import.meta.url), JSON.stringify(results, null, 1) + '\n')
