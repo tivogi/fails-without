@@ -29,11 +29,20 @@ export interface Origin {
   kind: 'broke' | 'arrived-broken'
   /** The tests that tell the three versions apart. */
   witnesses: string[]
-  /** How the test of the fix got to the old version: only its new lines, or the whole file. */
-  carried: 'lines' | 'file'
+  setup: Setup
   source: string[]
   lines: number
 }
+/**
+ * How an old version was made to run the test of today. Old projects used other tools, so the first try keeps the
+ * tools of the fix and brings only the source code of that day.
+ */
+export interface Setup {
+  tools: 'now' | 'then'
+  /** The test file of the fix as it is, or the one of that day with only the new lines. */
+  tests: 'whole' | 'new lines'
+}
+const SETUPS: Setup[] = [{ tools: 'now', tests: 'whole' }, { tools: 'now', tests: 'new lines' }, { tools: 'then', tests: 'new lines' }, { tools: 'then', tests: 'whole' }]
 type Attempt = { origin: Origin } | { why: string }
 
 const MOST_SUSPECTS = 3
@@ -63,30 +72,34 @@ async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: stri
   const { source, lines } = size(library, sha)
   if (!source.length) return { why: 'it changes no source code' }
   const testFiles = changes(library.path, `${fix.sha}~1`, fix.sha).filter((c) => looksLikeTest(c.path)).map((c) => c.path)
-  const at = (version: string, how: Origin['carried']): boolean => {
-    library.goTo(version)
-    if (how === 'lines') return apply(library, fix.sha, testFiles)
-    library.git('checkout', '-q', '-f', fix.sha, '--', ...fix.tests)
-    return true
-  }
 
-  let last = 'the test does not fit in the old version'
-  for (const carried of ['lines', 'file'] as const) {
-    if (!at(sha, carried)) continue
-    const then = (await library.test(fix.tests)).report
-    const bad = outcomes(then, witnesses, 'failed')
-    if (!bad.length) { last = 'the test does not fail there'; continue }
-    if (!apply(library, fix.sha, fix.source)) { last = 'the fix does not fit there'; continue }
-    const mended = outcomes((await library.test(fix.tests)).report, bad, 'passed')
-    if (!mended.length) { last = 'the fix does not fix it there'; continue }
-    if (!at(`${sha}~1`, carried)) continue
-    const before = (await library.test(fix.tests)).report
-    const passed = outcomes(before, mended, 'passed')
-    const other = mended.filter((n) => before?.get(n)?.message !== then?.get(n)?.message)
-    if (!passed.length && !other.length) { last = 'the test already failed before it, in the same way'; continue }
-    const [subject = '', date = ''] = library.git('show', '-s', '--format=%s%x02%cI', sha).trim().split('\x02')
-    const kind = passed.length ? 'broke' as const : 'arrived-broken' as const
-    return { origin: { library: fix.library, fix: fix.sha, origin: sha, subject, date, kind, witnesses: passed.length ? passed : other, carried, source, lines } }
+  let last = 'the tests do not run in that version'
+  for (const setup of SETUPS) {
+    const at = (version: string): boolean => {
+      library.goTo(setup.tools === 'now' ? fix.sha : version)
+      if (setup.tools === 'now') library.bringSource(version)
+      return library.bringTests(fix.sha, testFiles, setup.tests === 'new lines' ? version : undefined)
+    }
+    try {
+      if (!at(sha)) continue
+      const then = (await library.test(fix.tests)).report
+      const bad = outcomes(then, witnesses, 'failed')
+      // They ran and passed: another setup would say the same.
+      if (!bad.length && outcomes(then, witnesses, 'passed').length) return { why: 'the test does not fail there' }
+      if (!bad.length) continue
+      if (!apply(library, fix.sha, fix.source)) return { why: 'the fix does not fit there' }
+      const mended = outcomes((await library.test(fix.tests)).report, bad, 'passed')
+      if (!mended.length) { last = 'the fix does not fix it there'; continue }
+      if (!at(`${sha}~1`)) { last = 'the test does not fit before it'; continue }
+      const before = (await library.test(fix.tests)).report
+      const passed = outcomes(before, mended, 'passed')
+      const other = mended.filter((n) => before?.get(n)?.message !== then?.get(n)?.message)
+      if (!passed.length && !other.length) return { why: 'the test already failed before it, in the same way' }
+      const [subject = '', date = ''] = library.git('show', '-s', '--format=%s%x02%cI', sha).trim().split('\x02')
+      return { origin: { library: fix.library, fix: fix.sha, origin: sha, subject, date, kind: passed.length ? 'broke' : 'arrived-broken', witnesses: passed.length ? passed : other, setup, source, lines } }
+    } catch (error) {
+      if (!(error instanceof LeftOut)) throw error
+    }
   }
   return { why: last }
 }
@@ -106,11 +119,7 @@ if (import.meta.main) {
     const witnesses = answers.get(fix.sha)!.caught.map((c) => c.name)
     const tried: string[] = []
     for (const { sha } of suspects(library.path, fix.sha, fix.source, (sha) => tooBig(size(library, sha))).slice(0, MOST_SUSPECTS)) {
-      let attempt: Attempt
-      try { attempt = await prove(library, fix, witnesses, sha) } catch (error) {
-        if (!(error instanceof LeftOut)) throw error
-        attempt = { why: error.message }
-      }
+      const attempt = await prove(library, fix, witnesses, sha)
       if ('origin' in attempt) {
         console.log(`  ${attempt.origin.kind}: ${sha.slice(0, 9)} ${attempt.origin.subject}`)
         appendFileSync(`${file}.jsonl`, JSON.stringify(attempt.origin) + '\n')

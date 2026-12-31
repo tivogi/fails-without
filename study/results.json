@@ -1,0 +1,67 @@
+{
+ "people": {
+  "sample": {
+   "fixes": 360,
+   "decided": 143,
+   "cannot-tell": 5,
+   "catches": 142,
+   "left-out": 12,
+   "passes-anyway": 1,
+   "leftOut": {
+    "It only changes types or comments.": 9,
+    "Its tests belong to several packages.": 3
+   }
+  },
+  "pool": {
+   "fixes": 1191,
+   "decided": 320,
+   "cannot-tell": 58,
+   "catches": 318,
+   "does-not-load": 1,
+   "left-out": 38,
+   "passes-anyway": 1,
+   "leftOut": {
+    "It only changes types or comments.": 25,
+    "Its tests belong to several packages.": 13
+   }
+  },
+  "first": {
+   "decided": 60,
+   "passesAnyway": 1,
+   "leads": false
+  },
+  "passesAnyway": [
+   {
+    "library": "vuejs/router",
+    "sha": "0d48cbfb2cb55c5806fae90b1af1dd859c19ff62",
+    "subject": "fix(experimental): warn about non-array query values in resolve() (#3061)"
+   }
+  ]
+ },
+ "origins": {
+  "proved": 0
+ },
+ "exam": {
+  "all": {
+   "bugs": 0,
+   "natural": {},
+   "reversed": {},
+   "pairs": {}
+  },
+  "broke": {
+   "bugs": 0,
+   "natural": {},
+   "reversed": {},
+   "pairs": {}
+  },
+  "arrivedBroken": {
+   "bugs": 0,
+   "natural": {},
+   "reversed": {},
+   "pairs": {}
+  },
+  "clean": {},
+  "rows": [],
+  "tokens": 0
+ }
+}

@@ -10,7 +10,7 @@ This page was written before looking at the results of each part. Git keeps the 
 
 **Question.** Somebody fixes a bug in a well-known library and adds a test. How often does that test pass without the fix?
 
-**Fixes.** 18 libraries in JavaScript and TypeScript, all MIT and tested with vitest (`study/libraries.ts`, each with the commit up to where it was read). From each one, the 20 most recent changes of the main branch between 1 October and 30 December 2026 that meet all of this:
+**Fixes.** 17 libraries in JavaScript and TypeScript, all MIT and tested with vitest (`study/libraries.ts`, each with the commit up to where it was read). From each one, the 20 most recent changes of the main branch between 1 October and 30 December 2026 that meet all of this:
 
 - its title says that it is a fix (`fix:`, `Fixed…`), and not of the documentation, the types, the build or the tests;
 - it touches at least one test file and between 1 and 5 files of source code, 200 lines at most.
@@ -50,14 +50,16 @@ Part 3 needs bugs whose origin is known. `study/trace.ts` asks git who wrote the
 | The suspect | fails | fails |
 | The suspect, with the fix | passes | passes |
 
+Old versions of a library used other tools, and many cannot be installed today. So the tools, the settings and the test stay as they are in the fix, and only the source code goes back in time. If the test does not run like that, the whole old version is tried.
+
 If the test fails in the same way before the suspect, the bug is older and the suspect is innocent. Only changes of up to 5 files and 200 lines count, which somebody could review. The two kinds are always counted apart.
 
-The pool is every fix of the window that meets the conditions of part 1, up to 100 per library: 1,191.
+The pool is every fix of the window that meets the conditions of part 1, up to 100 per library: 1,091.
 
 ## What changed, and when
 
 Everything below was decided on 31 December 2026, during trials with a few libraries, before the full run of part 1 and before any run with a model.
 
-- es-toolkit, shiki, tiptap and nitro left the list: the first could not be installed, and the others need the whole project built before each test. None left because of its results. zod stayed, and recharts, Effect and Solid took the free places.
+- es-toolkit, shiki, tiptap and nitro left the list: the first could not be installed, and the others need the whole project built before each test. None left because of its results. recharts and Solid took two of the free places. Effect was tried and left out too, because none of its versions could be installed.
 - At first one broken test discarded the whole file. Now tests are compared one by one, because many files hold a test that needs a browser.
 - The first idea of part 2 accepted only changes that broke something that worked. In the first trial that was 5 of 95 bugs: most arrive together with new code. The second kind was added then.

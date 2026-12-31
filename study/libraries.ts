@@ -40,6 +40,5 @@ export const LIBRARIES: Library[] = [
     // vitest runs on top of the vite that is in this repository. The tests read the source, not this copy.
     build: 'corepack pnpm --filter vite run build-bundle' },
   { repo: 'recharts/recharts', head: '91ce7f48fd71523df5fb6ce11ebe74260b774aa1', source: /^src\//, tests: any },
-  { repo: 'Effect-TS/effect', head: '979c8d24160dbdd64ec33bcb7a384866bbb92bbb', source: packages(), tests: any },
   { repo: 'solidjs/solid', head: '8802fc5d8d9b3d2c98615a536fc663b394714e76', source: packages(), tests: any },
 ]

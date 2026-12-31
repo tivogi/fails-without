@@ -2,7 +2,7 @@
 import { execFileSync, execSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, posix, resolve } from 'node:path'
-import { git } from '../src/git.ts'
+import { git, restore } from '../src/git.ts'
 import { run, type Run } from '../src/run.ts'
 import { LIBRARIES, type Library } from './libraries.ts'
 
@@ -54,6 +54,25 @@ export class Checkout {
     }
     if (this.#library.build) this.#shell(this.#library.build, 'It could not be built.')
     this.git('checkout', '-q', '-f', sha)
+  }
+
+  /** The source code as it was in `sha`, with everything around it, the tools and the settings, as it is now. */
+  bringSource(sha: string): void {
+    const names = (args: string[]) => this.git(...args).split('\0').filter((path) => this.#library.source.test(path))
+    restore(this.path, sha, [...new Set([...names(['ls-tree', '-r', '--name-only', '-z', sha]), ...names(['ls-files', '-z'])])])
+  }
+
+  /** Puts some test files there: as they are in the fix, or as they were in `base` with only the new lines on top. */
+  bringTests(fix: string, tests: string[], base?: string): boolean {
+    if (base) {
+      const old = new Set(this.git('ls-tree', '-r', '--name-only', '-z', base).split('\0'))
+      if (!tests.every((path) => old.has(path))) return false
+      this.git('checkout', '-q', '-f', base, '--', ...tests)
+      return apply(this, fix, tests)
+    }
+    const now = new Set(this.git('ls-tree', '-r', '--name-only', '-z', fix).split('\0'))
+    this.git('checkout', '-q', '-f', fix, '--', ...tests.filter((path) => now.has(path)))
+    return true
   }
 
   #shell(command: string, otherwise: string): void {

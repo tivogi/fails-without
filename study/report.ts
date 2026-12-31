@@ -1,0 +1,88 @@
+/**
+ * Turns the answers into numbers. Every number of the README and of the page comes from the file that this writes,
+ * and running it again changes nothing.
+ *   node study/report.ts        writes study/results.json
+ */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { NEVER_READ } from '../src/check.ts'
+import type { Answered } from './ask.ts'
+import type { Case, Form } from './cases.ts'
+import type { Fix } from './collect.ts'
+import type { Origin } from './origins.ts'
+import type { Answer } from './people.ts'
+import type { Proof, Proved } from './prove.ts'
+
+const FIRST = 60
+/** Written in docs/METHOD.md before the full run: from this share on, part 1 leads the report. */
+const LEADS = 0.03
+
+const count = <T>(all: T[], by: (one: T) => string): Record<string, number> => {
+  const found: Record<string, number> = {}
+  for (const one of all) found[by(one)] = (found[by(one)] ?? 0) + 1
+  return Object.fromEntries(Object.entries(found).sort(([a], [b]) => (a < b ? -1 : 1)))
+}
+
+/** A test that never read the changed files may be looking at a compiled copy, so it is not a finding. */
+const settled = (a: Answer): Answer['verdict'] => (a.verdict === 'passes-anyway' && a.why === NEVER_READ ? 'cannot-tell' : a.verdict)
+const DECIDED = ['catches', 'passes-anyway', 'does-not-load']
+
+export function people(fixes: Fix[], answers: Map<string, Answer>) {
+  const of = (some: Fix[]) => {
+    const said = some.map((f) => answers.get(f.sha)).filter((a) => a !== undefined)
+    const decided = said.filter((a) => DECIDED.includes(settled(a)))
+    return { fixes: some.length, decided: decided.length, ...count(said, settled), leftOut: count(said.filter((a) => a.verdict === 'left-out'), (a) => a.why) }
+  }
+  const sample = fixes.filter((f) => f.sample)
+  const first = sample.map((f) => answers.get(f.sha)).filter((a) => a && DECIDED.includes(settled(a))).slice(0, FIRST)
+  const firstAnyway = first.filter((a) => settled(a!) === 'passes-anyway').length
+  return {
+    sample: of(sample),
+    pool: of(fixes),
+    first: { decided: first.length, passesAnyway: firstAnyway, leads: first.length > 0 && firstAnyway / first.length >= LEADS },
+    passesAnyway: fixes.filter((f) => { const a = answers.get(f.sha); return a && settled(a) === 'passes-anyway' }).map(({ library, sha, subject }) => ({ library, sha, subject })),
+  }
+}
+
+export type Said = 'found nothing' | Proof
+export function exam(cases: Case[], answers: Map<string, Answered>, proofs: Map<string, Proved>) {
+  const last = (id: string, form: Form): { said: Said; attempts: number } | undefined => {
+    for (const attempt of [2, 1]) {
+      const a = answers.get(`${id}|${form}|${attempt}`)
+      if (!a?.answer) continue
+      if (!a.answer.bug) return { said: 'found nothing', attempts: attempt }
+      const proof = proofs.get(a.key)
+      if (proof) return { said: proof.proof, attempts: attempt }
+    }
+    return undefined
+  }
+  const counted = cases.filter((c) => !c.pilot)
+  const rows = counted.map((c) => ({ id: c.id, library: c.library, kind: c.kind, natural: last(c.id, 'natural')?.said, reversed: last(c.id, 'reversed')?.said, ...(c.clean && { clean: last(c.id, 'clean')?.said }) }))
+  const both = rows.filter((r) => r.natural && r.reversed)
+  const table = (some: typeof rows) => ({
+    bugs: some.length,
+    natural: count(some, (r) => r.natural!),
+    reversed: count(some, (r) => r.reversed!),
+    // The same bug in its two forms: only the pairs that differ say anything about the difference.
+    pairs: count(some, (r) => `${r.natural === 'proved' ? 'natural' : ''}${r.reversed === 'proved' ? 'reversed' : ''}` || 'neither'),
+  })
+  return {
+    all: table(both), broke: table(both.filter((r) => r.kind === 'broke')), arrivedBroken: table(both.filter((r) => r.kind === 'arrived-broken')),
+    clean: count(rows.filter((r) => r.clean), (r) => r.clean!), rows,
+    tokens: [...answers.values()].reduce((sum, a) => sum + a.tokens, 0),
+  }
+}
+
+if (import.meta.main) {
+  const file = (name: string) => new URL(`./data/${name}`, import.meta.url)
+  const lines = <T>(name: string): T[] => (existsSync(file(name)) ? readFileSync(file(name), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T) : [])
+  const fixes = JSON.parse(readFileSync(file('fixes.json'), 'utf8')) as Fix[]
+  const origins = lines<Origin>('origins.jsonl')
+  const cases = existsSync(file('cases.json')) ? (JSON.parse(readFileSync(file('cases.json'), 'utf8')) as Case[]) : []
+  const results = {
+    people: people(fixes, new Map(lines<Answer>('people.jsonl').map((a) => [a.sha, a]))),
+    origins: { proved: origins.length, ...count(origins, (o) => o.kind) },
+    exam: exam(cases, new Map(lines<Answered>('journal.jsonl').map((a) => [a.key, a])), new Map(lines<Proved>('proofs.jsonl').map((p) => [p.key, p]))),
+  }
+  writeFileSync(new URL('./results.json', import.meta.url), JSON.stringify(results, null, 1) + '\n')
+  console.log(JSON.stringify({ ...results, exam: { ...results.exam, rows: undefined } }, null, 1))
+}

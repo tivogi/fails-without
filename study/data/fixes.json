@@ -1,19 +1,5 @@
 [
  {
-  "library": "Effect-TS/effect",
-  "sha": "00011b06a9b812c423485fac36c0f24c3e761d0f",
-  "date": "2026-12-22T22:06:12+01:00",
-  "subject": "Fix MCP HTTP responses losing list change notifications (#12165)",
-  "tests": [
-   "packages/effect/test/ai/McpServer/McpServer.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ai/McpServer.ts"
-  ],
-  "lines": 159,
-  "sample": false
- },
- {
   "library": "vuejs/core",
   "sha": "0021d1b99d6367e58d96fec0e77ce76ee6cca58f",
   "date": "2026-12-16T07:58:44+08:00",
@@ -345,20 +331,6 @@
   ],
   "lines": 10,
   "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "03fe6942b01856fe610d7ccff3674863314e7ad2",
-  "date": "2026-12-24T00:26:47+01:00",
-  "subject": "Fix Atom.batch rebuilding remounted atoms with unchanged dependencies (#12276)",
-  "tests": [
-   "packages/effect/test/reactivity/Atom.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/reactivity/AtomRegistry.ts"
-  ],
-  "lines": 16,
-  "sample": true
  },
  {
   "library": "vuejs/router",
@@ -730,20 +702,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "08a496e7e2182c0206712bce8bb843ab256204ea",
-  "date": "2026-12-23T22:57:02+01:00",
-  "subject": "Fix Stream.throttle enforce dropping chunks with a zero duration (#12274)",
-  "tests": [
-   "packages/effect/test/Stream.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Stream.ts"
-  ],
-  "lines": 10,
-  "sample": false
- },
- {
   "library": "unocss/unocss",
   "sha": "08bdcf1c458848c3b7b244034d387410187e15aa",
   "date": "2026-12-07T02:05:46Z",
@@ -974,26 +932,6 @@
   ],
   "lines": 35,
   "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "0c9c66c22faf1350856bd53ed0e84d565cd712f7",
-  "date": "2026-12-26T03:38:43+01:00",
-  "subject": "Fix one outside press closing both a popup and the Dialog around it (#12435)",
-  "tests": [
-   "packages/effect/test/ui/kit/ComboboxDocument.test.ts",
-   "packages/effect/test/ui/kit/DatePickerDocument.test.ts",
-   "packages/effect/test/ui/kit/MenuDocument.test.ts",
-   "packages/effect/test/ui/kit/SelectDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Dialog.ts",
-   "packages/effect/src/ui/kit/Dismissal.ts",
-   "packages/effect/src/ui/kit/internal/layers.ts",
-   "packages/effect/src/ui/kit/internal/outside.ts"
-  ],
-  "lines": 80,
-  "sample": true
  },
  {
   "library": "TanStack/query",
@@ -1238,23 +1176,6 @@
    "packages/vite/src/node/optimizer/rolldownDepPlugin.ts"
   ],
   "lines": 2,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "0ff398d1d4d285af1dd3e20629c2d97956868bcd",
-  "date": "2026-12-02T02:46:57Z",
-  "subject": "Fix it.layer release timeout and nested suites in unnamed blocks (#11308)",
-  "tests": [
-   "packages/sql/mssql/test/Persistence.integration.test.ts",
-   "packages/sql/pg/test/Persistence.integration.test.ts",
-   "packages/vitest/test/index.test.ts",
-   "packages/vitest/test/timeout.test.ts"
-  ],
-  "source": [
-   "packages/vitest/src/internal/internal.ts"
-  ],
-  "lines": 137,
   "sample": false
  },
  {
@@ -1544,20 +1465,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "130f0a74f6a6d912bbe85d0c490ddde589a61322",
-  "date": "2026-12-06T16:21:51+01:00",
-  "subject": "Fix WebKit ResizeObserver loop when a height-capped popup flips (#11523)",
-  "tests": [
-   "packages/effect/test/ui/kit/PositioningDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Positioning.ts"
-  ],
-  "lines": 17,
-  "sample": false
- },
- {
   "library": "vuejs/core",
   "sha": "13251c7408d9fb703eff81198e2e5176fdf2785a",
   "date": "2026-12-24T13:56:52+08:00",
@@ -1628,20 +1535,6 @@
   ],
   "lines": 9,
   "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "146d80b7360a80da46c8de8cf36015cc05c2c33f",
-  "date": "2026-12-06T15:47:26+01:00",
-  "subject": "fix(ui): omit the unused Vite template from SSR assets (#11514)",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlServerVite.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/HtmlServerVite.ts"
-  ],
-  "lines": 58,
-  "sample": false
  },
  {
   "library": "cheeriojs/cheerio",
@@ -1779,25 +1672,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "164baa02105df628823a558778e3b2bbe85b9829",
-  "date": "2026-12-24T04:05:00+01:00",
-  "subject": "Fix catchIf, catchFilter and unwrapReason failing with the wrong errors (#12220)",
-  "tests": [
-   "packages/effect/test/Channel.test.ts",
-   "packages/effect/test/Effect.test.ts",
-   "packages/effect/test/Stream.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Channel.ts",
-   "packages/effect/src/Effect.ts",
-   "packages/effect/src/Stream.ts",
-   "packages/effect/src/internal/effect.ts"
-  ],
-  "lines": 87,
-  "sample": true
- },
- {
   "library": "statelyai/xstate",
   "sha": "168d8aca56b1b3da0924cea72613749cd0d2108f",
   "date": "2026-11-15T05:44:34+01:00",
@@ -1810,20 +1684,6 @@
    "packages/xstate-vue/src/useActorRef.ts"
   ],
   "lines": 13,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "16a1f55499864aed6ee4b1bba9b1ce35cc3816e4",
-  "date": "2026-12-03T04:03:09Z",
-  "subject": "Fix nested dialog counts after a subtree moves under another element (#11431)",
-  "tests": [
-   "packages/effect/test/ui/Shared.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/internal/sharedRun.ts"
-  ],
-  "lines": 7,
   "sample": false
  },
  {
@@ -2038,20 +1898,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "19cb68e11475a0e413dc137f64a1817ac86ccfc0",
-  "date": "2026-12-23T22:59:09+01:00",
-  "subject": "Fix Stream.transduce dropping leftovers after the upstream ends (#12237)",
-  "tests": [
-   "packages/effect/test/Stream.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Stream.ts"
-  ],
-  "lines": 26,
-  "sample": false
- },
- {
   "library": "solidjs/solid",
   "sha": "1a585214c2975172e312e4b861a44e4bb6665ec2",
   "date": "2026-12-25T06:23:16Z",
@@ -2237,25 +2083,6 @@
    "src/api/extract.ts"
   ],
   "lines": 1,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "1ceb7bae2072f5453a14edb4c68fa1f6ef131d48",
-  "date": "2026-12-06T15:22:08Z",
-  "subject": "fix(ui): keep server nodes while hydration waits for a Feature's Layer or a lazy module (#11620)",
-  "tests": [
-   "packages/effect/test/ui/html/HotReload.test.ts",
-   "packages/effect/test/ui/html/HtmlHydrate.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/HtmlHydrate.ts",
-   "packages/effect/src/ui/internal/boundRun.ts",
-   "packages/effect/src/ui/internal/hydrateRun.ts",
-   "packages/effect/src/ui/internal/kernel.ts",
-   "packages/effect/src/ui/internal/stateRestore.ts"
-  ],
-  "lines": 144,
   "sample": false
  },
  {
@@ -2810,21 +2637,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "24a4f6465094d8888d7b74ad5629a8ef1cd7d411",
-  "date": "2026-12-30T08:45:39+01:00",
-  "subject": "Fix fileWeb Content-Length for invalid byte ranges",
-  "tests": [
-   "packages/effect/test/http/HttpPlatform.test.ts",
-   "packages/platform/deno/test/DenoHttpPlatform.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/http/HttpPlatform.ts"
-  ],
-  "lines": 23,
-  "sample": true
- },
- {
   "library": "vitejs/vite",
   "sha": "24bd3316f3b2503d04a49361e365532bdb335e19",
   "date": "2026-10-01T18:34:12+09:00",
@@ -2864,20 +2676,6 @@
    "src/jsx/context.ts"
   ],
   "lines": 45,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "2528d27c55f0184a739872c1df7a4bc465bffa88",
-  "date": "2026-12-14T20:46:44+01:00",
-  "subject": "fix(effect): compare FiberDiagnostics by identity (#11678)",
-  "tests": [
-   "packages/effect/test/FiberDiagnostics.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/FiberDiagnostics.ts"
-  ],
-  "lines": 10,
   "sample": false
  },
  {
@@ -3236,22 +3034,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "2a7f125077df05781269b1fa5486ad9fce03dfe9",
-  "date": "2026-12-06T15:03:27Z",
-  "subject": "Fix the ui/kit hover area inside a shadow root (#11591)",
-  "tests": [
-   "packages/effect/test/ui/kit/PreviewCardDocument.test.ts",
-   "packages/effect/test/ui/kit/TooltipDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/PreviewCard.ts",
-   "packages/effect/src/ui/kit/internal/hoverArea.ts"
-  ],
-  "lines": 34,
-  "sample": false
- },
- {
   "library": "vuejs/router",
   "sha": "2abbb9c9d9022c88d28d7d7298755cc25bebd60b",
   "date": "2026-12-04T14:13:54Z",
@@ -3342,24 +3124,6 @@
    "lib/helpers/fromDataURI.js"
   ],
   "lines": 36,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "2b256515ada53ad6a2b504c763f760b354eb0b18",
-  "date": "2026-12-20T22:54:09+01:00",
-  "subject": "Fix JSON-RPC request ID handling in MCP servers (#11991)",
-  "tests": [
-   "packages/effect/test/ai/McpServer/McpConformance/BaseProtocolTest.ts",
-   "packages/effect/test/ai/McpServer/McpConformance/TransportsTest.ts",
-   "packages/effect/test/ai/McpServer/v2025_03_26.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ai/McpServer.ts",
-   "packages/effect/src/ai/internal/mcpRuntime.ts",
-   "packages/effect/src/rpc/RpcSerialization.ts"
-  ],
-  "lines": 170,
   "sample": false
  },
  {
@@ -3741,20 +3505,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "2f90e2073981a043f2fd8d651cde1f0555be740d",
-  "date": "2026-12-23T07:35:11+01:00",
-  "subject": "Fix HtmlLocator duplicating labels referenced by aria-labelledby (#12212)",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlLocator.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/testing/HtmlLocator.ts"
-  ],
-  "lines": 132,
-  "sample": false
- },
- {
   "library": "recharts/recharts",
   "sha": "2fd7b8642c852e7db8cc2223e51275928b2c5a21",
   "date": "2026-12-31T04:22:47+09:00",
@@ -3888,20 +3638,6 @@
    "packages/core/src/types.ts"
   ],
   "lines": 8,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "32ee528690aafe2101c42b5802c83fbc7a54a19d",
-  "date": "2026-12-02T12:28:10+13:00",
-  "subject": "fix(ai): share McpServer state with wrapped services (#11274)",
-  "tests": [
-   "packages/effect/test/ai/McpServer/McpServer.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ai/McpServer.ts"
-  ],
-  "lines": 104,
   "sample": false
  },
  {
@@ -4057,20 +3793,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "34d63acf82d51b81dad30db507b6a0fd1c879b88",
-  "date": "2026-12-22T21:48:25+01:00",
-  "subject": "Fix RcRef.get races while acquire is starting (#12088)",
-  "tests": [
-   "packages/effect/test/RcRef.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/internal/rcRef.ts"
-  ],
-  "lines": 22,
-  "sample": false
- },
- {
   "library": "honojs/hono",
   "sha": "354836132e32d87637b30e8c3a60fd2d997ba2a8",
   "date": "2026-11-16T19:54:15+09:00",
@@ -4131,20 +3853,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "35f29b6d5d2ae7a9ee3852c30f66f0bf4b4de2d3",
-  "date": "2026-11-27T14:38:21+13:00",
-  "subject": "Fix Cron.next and Cron.prev drifting by an hour across host DST changes (#10936)",
-  "tests": [
-   "packages/effect/test/Cron.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Cron.ts"
-  ],
-  "lines": 21,
-  "sample": false
- },
- {
   "library": "statelyai/xstate",
   "sha": "36ae907b4ed9344af378abe7692e9ee15d04c6d9",
   "date": "2026-11-28T22:08:21-05:00",
@@ -4171,20 +3879,6 @@
    "src/plugins/arrayMethods.ts"
   ],
   "lines": 5,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "3727adf73757ee02df1c19b7c36753d5dcf43ca1",
-  "date": "2026-11-29T21:08:40Z",
-  "subject": "fix(effect): stop a queued Pool resize from retrying after the last waiter fails (#11038)",
-  "tests": [
-   "packages/effect/test/Pool.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Pool.ts"
-  ],
-  "lines": 39,
   "sample": false
  },
  {
@@ -4265,25 +3959,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "38289943fcb52cab9f9e97bd4a8b77b1b57fd46a",
-  "date": "2026-12-22T21:39:32+01:00",
-  "subject": "Fix CLI parsing of leading-dash values and unknown short clusters (#12152)",
-  "tests": [
-   "packages/effect/test/cli/Command.test.ts",
-   "packages/effect/test/cli/Lexer.test.ts",
-   "packages/effect/test/cli/completions/completions.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cli/Command.ts",
-   "packages/effect/src/cli/internal/completions/powershell.ts",
-   "packages/effect/src/cli/internal/lexer.ts",
-   "packages/effect/src/cli/internal/parser.ts"
-  ],
-  "lines": 194,
-  "sample": false
- },
- {
   "library": "statelyai/xstate",
   "sha": "3893cf07d14d49bd5c5c90fbec162d191028b4cd",
   "date": "2026-11-21T02:24:46+01:00",
@@ -4323,22 +3998,6 @@
    "packages/virtual-core/src/index.ts"
   ],
   "lines": 7,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "38f2c7193a36d0ba24b3c5181c6ba0cff718abae",
-  "date": "2026-12-03T14:23:06+13:00",
-  "subject": "fix(ui): match SVG URL attribute names case-insensitively (#11347)",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlServer.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/internal/elements.ts",
-   "packages/effect/src/ui/html/internal/url.ts",
-   "packages/effect/src/ui/internal/attributeName.ts"
-  ],
-  "lines": 32,
   "sample": false
  },
  {
@@ -4563,20 +4222,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "3b50fb3a42a33c8165c320a8983e47953e68cfe8",
-  "date": "2026-11-30T14:12:40+13:00",
-  "subject": "Fix Metric frequency snapshots changing after they are taken (#11012)",
-  "tests": [
-   "packages/effect/test/Metric.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Metric.ts"
-  ],
-  "lines": 2,
-  "sample": false
- },
- {
   "library": "vitejs/vite",
   "sha": "3b79358d5d659fa7195ef7a5e992925849f5beeb",
   "date": "2026-12-14T18:10:15+09:00",
@@ -4589,20 +4234,6 @@
   ],
   "lines": 2,
   "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "3b9ce24059b38f164e0014c9b1575747abd998f9",
-  "date": "2026-11-30T11:09:54+13:00",
-  "subject": "Fix ChildProcess pipelines hanging on unforwarded output (#11009)",
-  "tests": [
-   "packages/effect/test/process/ChildProcessSpawnerTest.ts"
-  ],
-  "source": [
-   "packages/effect/src/process/ChildProcess.ts"
-  ],
-  "lines": 12,
-  "sample": false
  },
  {
   "library": "h3js/h3",
@@ -4937,36 +4568,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "40a1c943fba9c5860d192abfe2ff59e18eb78c0a",
-  "date": "2026-12-30T06:46:37+01:00",
-  "subject": "Fix Pool borrower waiting forever when a reservation outlives its lease (#12614)",
-  "tests": [
-   "packages/effect/test/Pool.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Pool.ts"
-  ],
-  "lines": 39,
-  "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "40a4493d2eeff5919052d946d0f107da66c70991",
-  "date": "2026-12-10T09:54:13+01:00",
-  "subject": "fix(effect): honor captureStackTrace in data-last withSpan and preserve fiber context cache (#11719)",
-  "tests": [
-   "packages/effect/test/Fiber.test.ts",
-   "packages/effect/test/StackCapture.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Effect.ts",
-   "packages/effect/src/internal/effect.ts"
-  ],
-  "lines": 28,
-  "sample": false
- },
- {
   "library": "colinhacks/zod",
   "sha": "40a5dba080b065cc430e5b0e64a8058d68c1660d",
   "date": "2026-10-13T11:15:57-07:00",
@@ -5027,21 +4628,6 @@
    "packages/signals/src/core/lanes.ts"
   ],
   "lines": 21,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "4228c3b231d5bd93860ca027b83f44c9703907c2",
-  "date": "2026-12-23T04:33:10+01:00",
-  "subject": "Fix overlapping sqlite-do transactions hanging Durable Objects (#12210)",
-  "tests": [
-   "packages/effect/test/Semaphore.test.ts",
-   "packages/sql/sqlite-do/test/Miniflare.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Semaphore.ts"
-  ],
-  "lines": 4,
   "sample": false
  },
  {
@@ -5298,34 +4884,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "45cbe18edc5df1bc86a69f6088f619ad1dc9c320",
-  "date": "2026-12-02T16:05:47+13:00",
-  "subject": "Fix SchemaBinary type projection accepting invalid values on encode (#11291)",
-  "tests": [
-   "packages/effect/test/encoding/SchemaBinary.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/encoding/SchemaBinary.ts"
-  ],
-  "lines": 14,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "45d1d5cd6891f4f03db92b9946854c21c9e85a5b",
-  "date": "2026-12-24T00:33:21+01:00",
-  "subject": "Fix MySQL prepared statement cleanup",
-  "tests": [
-   "packages/platform/node/test/cluster/SqlMessageStorage.integration.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cluster/SqlMessageStorage.ts"
-  ],
-  "lines": 24,
-  "sample": true
- },
- {
   "library": "solidjs/solid",
   "sha": "46286ec03fe795aa5707bcc2c10606af5c2e815b",
   "date": "2026-12-26T09:33:42Z",
@@ -5412,20 +4970,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "486dbf284289c7bca170e2d6c3af58448bd68fef",
-  "date": "2026-12-09T14:36:33+01:00",
-  "subject": "fix(ui): keep VirtualList following end across delayed events and clamps (#11769)",
-  "tests": [
-   "packages/effect/test/ui/kit/VirtualListDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/VirtualList.ts"
-  ],
-  "lines": 79,
-  "sample": false
- },
- {
   "library": "unocss/unocss",
   "sha": "488ab26370e98948d1e1b694d1d44d0b4d7027f2",
   "date": "2026-12-16T10:07:05Z",
@@ -5468,22 +5012,6 @@
   ],
   "lines": 6,
   "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "498815289a5779abde7b3607452957eae2333360",
-  "date": "2026-12-27T01:45:26+01:00",
-  "subject": "Fix reads and writes in Atom.batch missing earlier updates through derived atoms (#12324)",
-  "tests": [
-   "packages/effect/test/reactivity/Atom.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/reactivity/Atom.ts",
-   "packages/effect/src/reactivity/AtomRegistry.ts",
-   "packages/effect/src/reactivity/Hydration.ts"
-  ],
-  "lines": 66,
-  "sample": true
  },
  {
   "library": "vuejs/router",
@@ -5803,21 +5331,6 @@
    "packages/virtual-core/src/index.ts"
   ],
   "lines": 48,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "4ea4818769c4e5824fbbe92b1b8f275dcbea1493",
-  "date": "2026-12-10T09:45:49+01:00",
-  "subject": "Fix Bash and Zsh completions for renamed executables (#11599)",
-  "tests": [
-   "packages/effect/test/cli/completions/completions.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cli/internal/completions/bash.ts",
-   "packages/effect/src/cli/internal/completions/zsh.ts"
-  ],
-  "lines": 38,
   "sample": false
  },
  {
@@ -6444,20 +5957,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "58966128ad18bd7c298438852c8f142c54ec17b4",
-  "date": "2026-11-27T20:17:05+13:00",
-  "subject": "fix(cluster): do not store a reply for a request deleteProcessed removed (#10985)",
-  "tests": [
-   "packages/platform/node/test/cluster/SqlMessageStorage.integration.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cluster/SqlMessageStorage.ts"
-  ],
-  "lines": 9,
-  "sample": false
- },
- {
   "library": "open-circle/valibot",
   "sha": "58a926464f0d6bb7a41b1215fbffee49326d0608",
   "date": "2026-11-20T11:24:47-05:00",
@@ -6471,21 +5970,6 @@
    "library/src/actions/checkItems/checkItemsAsync.ts"
   ],
   "lines": 6,
-  "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "58fffc1754e78d93f8e3d88a6d83137b0345287c",
-  "date": "2026-12-27T01:21:18+01:00",
-  "subject": "Fix closing a scope from another fiber copying every service (#12491)",
-  "tests": [
-   "packages/effect/test/Context.test.ts",
-   "packages/effect/test/Scope.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Context.ts"
-  ],
-  "lines": 37,
   "sample": true
  },
  {
@@ -6748,40 +6232,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "5d0d6083b897502043b3f79d05dcfe136c4866e4",
-  "date": "2026-12-10T09:48:15+01:00",
-  "subject": "fix(ui): keep ToastProvider timers running while focus is in an iframe (#11751)",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlSubscription.test.ts",
-   "packages/effect/test/ui/kit/Toast.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/HtmlSubscription.ts",
-   "packages/effect/src/ui/html/internal/documentServices.ts",
-   "packages/effect/src/ui/html/internal/fireGlobal.ts",
-   "packages/effect/src/ui/html/testing/HtmlScene.ts",
-   "packages/effect/src/ui/kit/Toast.ts"
-  ],
-  "lines": 44,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "5d34875b896ff71b77fca8281a3937431ec4e9c2",
-  "date": "2026-12-23T23:43:28+01:00",
-  "subject": "Fix controlled fields losing the Model's value after a reset or removal during composition (#12282)",
-  "tests": [
-   "packages/effect/test/ui/html/BrowserHost.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/BrowserHost.ts",
-   "packages/effect/src/ui/html/internal/dom.ts"
-  ],
-  "lines": 87,
-  "sample": false
- },
- {
   "library": "unocss/unocss",
   "sha": "5d467004151fd529f1ec5c4bd466d1b557a769d7",
   "date": "2026-10-12T03:08:03Z",
@@ -6824,20 +6274,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "5dc6219ffa2c0c52f53270679b0e898faa6f741b",
-  "date": "2026-12-27T01:07:19+01:00",
-  "subject": "Fix Stream.changesWithEffect retaining skipped elements (#12487)",
-  "tests": [
-   "packages/effect/test/Stream.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Stream.ts"
-  ],
-  "lines": 19,
-  "sample": true
- },
- {
   "library": "vitejs/vite",
   "sha": "5e50bae4bdfa123c25c4f5afcbb27efd96fcf681",
   "date": "2026-11-10T19:52:20+09:00",
@@ -6847,20 +6283,6 @@
   ],
   "source": [
    "packages/vite/src/node/plugins/worker.ts"
-  ],
-  "lines": 6,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "5f67e3fc02de3ff52cc1542a216a6200ebc819b0",
-  "date": "2026-12-07T10:17:23+01:00",
-  "subject": "Fix HtmlServerVite dev page failures when another plugin runs ssr, like Cloudflare Workers (#11679)",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlServerVite.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/HtmlServerVite.ts"
   ],
   "lines": 6,
   "sample": false
@@ -6998,21 +6420,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "621b46f4035e8f9ffca9d49c82dfca2f3cfaa7c3",
-  "date": "2026-12-06T16:33:07+01:00",
-  "subject": "Fix RouterStack retaining popped screens after a reload (#11568)",
-  "tests": [
-   "packages/effect/test/ui/RouterStack.test.ts",
-   "packages/ui/opentui/test/RouterStack.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/RouterStack.ts"
-  ],
-  "lines": 24,
-  "sample": false
- },
- {
   "library": "solidjs/solid",
   "sha": "6276fca9f2ac25a9c3175709e4d013d652154c5d",
   "date": "2026-12-28T09:46:56Z",
@@ -7075,20 +6482,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "63db1874268b63297cba0a34e4a9a7d85cfd6250",
-  "date": "2026-12-10T09:52:45+01:00",
-  "subject": "fix(ui): close hoverable popups when pointer enters an outside iframe (#11737)",
-  "tests": [
-   "packages/effect/test/ui/kit/TooltipDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/internal/hoverArea.ts"
-  ],
-  "lines": 16,
-  "sample": false
- },
- {
   "library": "vuejs/core",
   "sha": "64162077e12dc544608c80c1f7810c3c89b84be5",
   "date": "2026-11-04T09:59:23+08:00",
@@ -7101,20 +6494,6 @@
    "packages/runtime-core/src/directives.ts"
   ],
   "lines": 40,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "6419b35c338c71511692471a9d55ff2818ab582d",
-  "date": "2026-12-10T09:47:33+01:00",
-  "subject": "fix(reactivity): unref AtomRegistry idle sweep timers (#11775)",
-  "tests": [
-   "packages/effect/test/reactivity/Atom.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/reactivity/AtomRegistry.ts"
-  ],
-  "lines": 7,
   "sample": false
  },
  {
@@ -7253,20 +6632,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "6708dbeff68cb2aa2b92024c92cf7199cb7c8b01",
-  "date": "2026-12-23T03:48:36+01:00",
-  "subject": "Fix SQL Server message poll deadlocking with saveReply (#12211)",
-  "tests": [
-   "packages/platform/node/test/cluster/SqlMessageStorage.integration.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cluster/SqlMessageStorage.ts"
-  ],
-  "lines": 16,
-  "sample": false
- },
- {
   "library": "cheeriojs/cheerio",
   "sha": "6710eecdab95135b2f924409bd35466f49062b07",
   "date": "2026-10-17T08:22:32+01:00",
@@ -7380,20 +6745,6 @@
    "src/container/RootSurface.tsx"
   ],
   "lines": 14,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "684c691bbe21a772a72797433c95cbc9572029fa",
-  "date": "2026-12-02T01:52:17Z",
-  "subject": "Fix SchemaBinary decoded bytes sharing a Node Buffer input (#11006)",
-  "tests": [
-   "packages/effect/test/encoding/SchemaBinary.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/encoding/SchemaBinary.ts"
-  ],
-  "lines": 10,
   "sample": false
  },
  {
@@ -7574,20 +6925,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "6c261ba19b1e9bda4fd5c0e371419e4908d14117",
-  "date": "2026-12-21T03:05:00+01:00",
-  "subject": "Fix SqlRunnerStorage advisory locks on PlanetScale Neki (#12074)",
-  "tests": [
-   "packages/platform/node/test/cluster/SqlRunnerStorage.integration.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cluster/SqlRunnerStorage.ts"
-  ],
-  "lines": 19,
-  "sample": false
- },
- {
   "library": "vuejs/router",
   "sha": "6c775782b3ffaff194b60c1ef3477271adb5b574",
   "date": "2026-11-26T08:57:14Z",
@@ -7745,23 +7082,6 @@
    "packages/runtime-core/src/components/BaseTransition.ts"
   ],
   "lines": 8,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "6e2d8a4e91a51642ca222eeeb1c201a1d64e4978",
-  "date": "2026-12-02T01:37:18Z",
-  "subject": "fix(ui): ignore swipes that start on controls in open shadow roots (#11296)",
-  "tests": [
-   "packages/effect/test/ui/kit/DrawerDocument.test.ts",
-   "packages/effect/test/ui/kit/Toast.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Drawer.ts",
-   "packages/effect/src/ui/kit/internal/dom.ts",
-   "packages/effect/src/ui/kit/internal/swipe.ts"
-  ],
-  "lines": 88,
   "sample": false
  },
  {
@@ -7974,20 +7294,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "71235c009c5f04b266f6a80e1d9d33aaa02340d9",
-  "date": "2026-11-27T15:04:51+13:00",
-  "subject": "fix(effect): only record registered targets in McpServer request spans (#10962)",
-  "tests": [
-   "packages/effect/test/ai/McpServer/McpServer.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ai/McpServer.ts"
-  ],
-  "lines": 36,
-  "sample": false
- },
- {
   "library": "vitejs/vite",
   "sha": "7139ef35cf6c9c0979385a467e8499fc19dfd099",
   "date": "2026-11-05T12:41:21+09:00",
@@ -8045,23 +7351,6 @@
    "packages-presets/preset-wind4/src/rules/spacing.ts"
   ],
   "lines": 24,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "72179d2333140db9e6d007089929c2fc51818ab7",
-  "date": "2026-12-11T12:08:23+01:00",
-  "subject": "Fix Equal and Hash for web form values, headers, and sparse arrays (#11742)",
-  "tests": [
-   "packages/effect/test/Equal.test.ts",
-   "packages/effect/test/schema/SchemaGetter.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Equal.ts",
-   "packages/effect/src/Hash.ts",
-   "packages/effect/src/internal/equal.ts"
-  ],
-  "lines": 58,
   "sample": false
  },
  {
@@ -8337,34 +7626,6 @@
    "packages/core/src/fsm.ts"
   ],
   "lines": 4,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "758e0c262deb3be90db536e6d40978a4009b2a0c",
-  "date": "2026-12-22T07:11:07+01:00",
-  "subject": "Fix lost wakeup for smaller Semaphore waiters after non-blocking acquire (#12089)",
-  "tests": [
-   "packages/effect/test/Semaphore.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Semaphore.ts"
-  ],
-  "lines": 7,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "75af3c15de454b17a79fa5bac76ad85723ae0d05",
-  "date": "2026-12-22T21:55:57+01:00",
-  "subject": "Fix HtmlLocator names of checkboxes and radios referenced by aria-labelledby",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlLocator.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/testing/HtmlLocator.ts"
-  ],
-  "lines": 21,
   "sample": false
  },
  {
@@ -8654,20 +7915,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "7a090651bf8731243fbfbb985ba7666cce4f573b",
-  "date": "2026-12-08T11:03:15+01:00",
-  "subject": "Fix VirtualList scroll drift as offscreen rows grow (#11739)",
-  "tests": [
-   "packages/effect/test/ui/kit/VirtualListDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/VirtualList.ts"
-  ],
-  "lines": 41,
-  "sample": false
- },
- {
   "library": "vitejs/vite",
   "sha": "7a9c074fb4904d3da95be163f2fa3415350c2782",
   "date": "2026-12-16T13:58:15+09:00",
@@ -8840,20 +8087,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "7c1bea36a5df493bd3b0547193645443bb05fe30",
-  "date": "2026-12-06T16:04:57+01:00",
-  "subject": "fix(effect): keep BigDecimal normalization cache non-enumerable (#11616)",
-  "tests": [
-   "packages/effect/test/BigDecimal.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/BigDecimal.ts"
-  ],
-  "lines": 25,
-  "sample": false
- },
- {
   "library": "unocss/unocss",
   "sha": "7c3c23300630b3d550abf0e33e635dcd87ee89c4",
   "date": "2026-12-21T05:34:19Z",
@@ -8954,20 +8187,6 @@
    "packages/vite/src/node/server/middlewares/indexHtml.ts"
   ],
   "lines": 16,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "7dc82f571411e4f8a1cafc2e0a1feb35933d4594",
-  "date": "2026-11-30T09:48:46+13:00",
-  "subject": "fix(ai): don't reply to stdio MCP requests interrupted by server shutdown (#11078)",
-  "tests": [
-   "packages/effect/test/ai/McpServer/McpServer.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ai/McpServer.ts"
-  ],
-  "lines": 17,
   "sample": false
  },
  {
@@ -9845,20 +9064,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "8b7dc2b74249e97bfe1a71bea38def73920b39ef",
-  "date": "2026-12-21T00:41:17+01:00",
-  "subject": "Fix Menu auto-highlighting on mount and after parent filtering (#11980)",
-  "tests": [
-   "packages/effect/test/ui/kit/Menu.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Menu.ts"
-  ],
-  "lines": 110,
-  "sample": false
- },
- {
   "library": "honojs/hono",
   "sha": "8b7f9e97d661dbc8e933cf81dc36fec8d35b9146",
   "date": "2026-11-04T19:36:11+09:00",
@@ -9993,20 +9198,6 @@
   ],
   "lines": 2,
   "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "8dfec63ce1fc8d82a5bc667f0ab175a7b5db82b1",
-  "date": "2026-11-27T23:31:45+13:00",
-  "subject": "fix(cluster): wait for child result before resuming parent workflow (#10991)",
-  "tests": [
-   "packages/effect/test/cluster/ClusterWorkflowEngine.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cluster/ClusterWorkflowEngine.ts"
-  ],
-  "lines": 111,
-  "sample": false
  },
  {
   "library": "TanStack/virtual",
@@ -10462,20 +9653,6 @@
    "packages/virtual-core/src/scroll-classifier.ts"
   ],
   "lines": 99,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "970aefab5605e12574a70a2acf3ee62c1ae37e6a",
-  "date": "2026-12-02T21:35:42Z",
-  "subject": "fix(ui/kit): avoid VirtualList ResizeObserver loop errors on mount (#11374)",
-  "tests": [
-   "packages/effect/test/ui/kit/VirtualListDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/VirtualList.ts"
-  ],
-  "lines": 34,
   "sample": false
  },
  {
@@ -10951,36 +10128,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "9ec43357aaa1f9350665bf9b17584be641c8dba5",
-  "date": "2026-12-03T16:42:07+13:00",
-  "subject": "fix(ui): nest Dialog and Drawer only under an open parent (#11380)",
-  "tests": [
-   "packages/effect/test/ui/kit/Dialog.test.ts",
-   "packages/effect/test/ui/kit/Drawer.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Dialog.ts",
-   "packages/effect/src/ui/kit/Drawer.ts"
-  ],
-  "lines": 47,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "9fa80ad5fe17776201fab7289e4c883633f19aa3",
-  "date": "2026-12-22T10:30:06+01:00",
-  "subject": "Fix SqlRunnerStorage shard locks on SQL Server (#12174)",
-  "tests": [
-   "packages/platform/node/test/cluster/SqlRunnerStorage.integration.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cluster/SqlRunnerStorage.ts"
-  ],
-  "lines": 2,
-  "sample": false
- },
- {
   "library": "unocss/unocss",
   "sha": "9ff9f3972944872fee3c836eb5578bba0da829df",
   "date": "2026-11-23T13:05:47Z",
@@ -11393,25 +10540,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "a40d81281105b4436896318d73cadd8f1ed3160f",
-  "date": "2026-12-30T08:47:34+01:00",
-  "subject": "Fix Yaml.parse accepting invalid plain scalars and empty flow entries (#12414)",
-  "tests": [
-   "packages/effect/test/ai/Skill.test.ts",
-   "packages/effect/test/encoding/Yaml.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ai/McpClient.ts",
-   "packages/effect/src/ai/Skill.ts",
-   "packages/effect/src/ai/internal/mcpSkills.ts",
-   "packages/effect/src/ai/internal/skillMarkdown.ts",
-   "packages/effect/src/encoding/Yaml.ts"
-  ],
-  "lines": 126,
-  "sample": true
- },
- {
   "library": "honojs/hono",
   "sha": "a46d6025e4f59218ced85331029ba3be9ad487f0",
   "date": "2026-11-18T18:08:24+09:00",
@@ -11469,21 +10597,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "a4d93d9a6394080011796a8441c6af0e595f1538",
-  "date": "2026-12-24T07:31:05+01:00",
-  "subject": "Fix Drawer skipping its transition when layout is read as a swipe is released (#12308)",
-  "tests": [
-   "packages/effect/test/ui/kit/DrawerDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/internal/refs.ts",
-   "packages/effect/src/ui/kit/Drawer.ts"
-  ],
-  "lines": 42,
-  "sample": true
- },
- {
   "library": "honojs/hono",
   "sha": "a512ba4feeca157090dfd894dbaf1380f214ccf4",
   "date": "2026-11-04T15:35:20+09:00",
@@ -11497,22 +10610,6 @@
    "src/middleware/pretty-json/index.ts"
   ],
   "lines": 2,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "a5486beb5de0096abdc8833dc5ca8a65632d5a0b",
-  "date": "2026-12-22T06:46:38+01:00",
-  "subject": "Fix BrowserRouter navigations not settling during view transitions (#12157)",
-  "tests": [
-   "packages/effect/test/ui/html/ViewTransition.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/internal/kernel.ts",
-   "packages/effect/src/ui/internal/layerRun.ts",
-   "packages/effect/src/ui/internal/runtime.ts"
-  ],
-  "lines": 35,
   "sample": false
  },
  {
@@ -11571,20 +10668,6 @@
   ],
   "lines": 4,
   "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "a6b60c625ac9b17ba4b8a52e2f037054c996b5e0",
-  "date": "2026-12-23T16:29:56+13:00",
-  "subject": "Fix trace headers for DisablePropagation spans (#12215)",
-  "tests": [
-   "packages/effect/test/http/HttpTraceContext.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/http/HttpTraceContext.ts"
-  ],
-  "lines": 22,
-  "sample": false
  },
  {
   "library": "vitejs/vite",
@@ -11700,20 +10783,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "aa0be5afc1774deeebe11c2b41f38aa342c44271",
-  "date": "2026-12-02T12:26:34+13:00",
-  "subject": "fix(ui): only give HTML forms submit handling when hydrating (#11203)",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlHydrate.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/HtmlHydrate.ts"
-  ],
-  "lines": 5,
-  "sample": false
- },
- {
   "library": "unocss/unocss",
   "sha": "aa161c0224d0e6f3589724e024a5ec5a4e8ec842",
   "date": "2026-12-23T18:19:11+08:00",
@@ -11755,20 +10824,6 @@
   ],
   "lines": 15,
   "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "aacfa7631aa74c62b85757df8ab58d2c73bd10d1",
-  "date": "2026-12-09T14:35:47+01:00",
-  "subject": "Fix HttpApi payload errors for a single payload schema (#11757)",
-  "tests": [
-   "packages/effect/test/httpapi/HttpApiBuilder.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/http-api/HttpApiBuilder.ts"
-  ],
-  "lines": 2,
-  "sample": false
  },
  {
   "library": "colinhacks/zod",
@@ -12207,35 +11262,6 @@
   ],
   "lines": 95,
   "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "b3c3f8e9e90d0b7b53c48af815aee167535c5915",
-  "date": "2026-12-21T04:13:57+01:00",
-  "subject": "fix(jose): surface unsupported public-key imports as CryptoFailed (#11832)",
-  "tests": [
-   "packages/effect/test/jose/Jwk.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/jose/Jwk.ts",
-   "packages/effect/src/jose/internal/compact.ts"
-  ],
-  "lines": 13,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "b3e45cca8e91106a4cc7d41a858136e0a9fa49ea",
-  "date": "2026-12-23T22:45:41+01:00",
-  "subject": "Fix Stream.timeout leaking an internal defect when interrupted (#12273)",
-  "tests": [
-   "packages/effect/test/Stream.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Stream.ts"
-  ],
-  "lines": 27,
-  "sample": false
  },
  {
   "library": "honojs/hono",
@@ -12693,20 +11719,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "b7bddb398495905c2e8cea2b0e4d03d9a0ca6ae9",
-  "date": "2026-12-21T03:00:34+01:00",
-  "subject": "fix(HashRing): add at least one virtual point for low-weight nodes (#11900)",
-  "tests": [
-   "packages/effect/test/HashRing.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/HashRing.ts"
-  ],
-  "lines": 22,
-  "sample": false
- },
- {
   "library": "unocss/unocss",
   "sha": "b7f69bcab3d9b18cd4917e2fdd429421758da4df",
   "date": "2026-11-25T06:19:43Z",
@@ -12763,35 +11775,6 @@
   ],
   "lines": 24,
   "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "b9675edf024b2255371cf67b95b53a3351927b29",
-  "date": "2026-12-24T00:06:48+01:00",
-  "subject": "Fix SQL Server deadlocks between message writes and polling (#12232)",
-  "tests": [
-   "packages/platform/node/test/cluster/SqlMessageStorage.integration.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cluster/SqlMessageStorage.ts"
-  ],
-  "lines": 63,
-  "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "b9effc9b2cadf0ffc9cdeb454d1bc064e5471b5c",
-  "date": "2026-12-23T02:02:48+01:00",
-  "subject": "Fix grouped env config under prefixes containing underscores (#12203)",
-  "tests": [
-   "packages/effect/test/Config.test.ts",
-   "packages/effect/test/ConfigProvider.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ConfigProvider.ts"
-  ],
-  "lines": 26,
-  "sample": false
  },
  {
   "library": "TanStack/query",
@@ -12946,20 +11929,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "bb5a19f4b3e6e2a66cae911036d0d4fd5baed228",
-  "date": "2026-12-22T21:42:52+01:00",
-  "subject": "Fix hydration losing edits when a parent patches a child waiting for its Layer (#12168)",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlHydrate.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/HtmlHydrate.ts"
-  ],
-  "lines": 4,
-  "sample": false
- },
- {
   "library": "vuejs/core",
   "sha": "bbadb238d9f5bc1f2fbe3412bf2c53df95ead63e",
   "date": "2026-11-26T09:21:10+08:00",
@@ -12987,20 +11956,6 @@
   ],
   "lines": 34,
   "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "bc800ccbf3b5720ec5ecd7559d48a38daa81f8ba",
-  "date": "2026-12-30T04:09:01+01:00",
-  "subject": "Fix Array.take reading the whole source iterable (#12605)",
-  "tests": [
-   "packages/effect/test/Array.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Array.ts"
-  ],
-  "lines": 17,
-  "sample": true
  },
  {
   "library": "h3js/h3",
@@ -13096,22 +12051,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "bd6da3db61cda3b17b30b2e63e356c7f4459a73b",
-  "date": "2026-12-24T07:31:20+01:00",
-  "subject": "Fix Sortable drags scrolling where there is nowhere to drop (#12306)",
-  "tests": [
-   "packages/effect/test/ui/kit/SortableDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Sortable.ts",
-   "packages/effect/src/ui/kit/SortableList.ts",
-   "packages/effect/src/ui/kit/internal/sortableDrag.ts"
-  ],
-  "lines": 43,
-  "sample": true
- },
- {
   "library": "solidjs/solid",
   "sha": "bd73eb89b6c2d583b65dd5b8db44bbb6be615b66",
   "date": "2026-12-25T05:09:47Z",
@@ -13198,20 +12137,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "bfbc04838a3ba0ec541acc723c437c4914c6d68e",
-  "date": "2026-11-27T20:53:27+13:00",
-  "subject": "fix(effect): stop Pool.get hanging after a failed acquisition (#10988)",
-  "tests": [
-   "packages/effect/test/Pool.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Pool.ts"
-  ],
-  "lines": 95,
-  "sample": false
- },
- {
   "library": "honojs/hono",
   "sha": "bfdc9723c347d938be1e5ccdcf80e68388acd1b8",
   "date": "2026-11-16T20:17:12+09:00",
@@ -13266,20 +12191,6 @@
    "src/client/fetch-result-please.ts"
   ],
   "lines": 7,
-  "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "c026b9d4fd5d09367f2b1e0d940683abe1e4957a",
-  "date": "2026-12-30T06:47:10+01:00",
-  "subject": "Fix Prompt.Date skipping a month when the day does not exist in it (#12448)",
-  "tests": [
-   "packages/effect/test/cli/Prompt.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cli/Prompt.ts"
-  ],
-  "lines": 59,
   "sample": true
  },
  {
@@ -13421,38 +12332,6 @@
   ],
   "lines": 1,
   "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "c1821214e0d6d73e6554071bb4b707af8cb77c2a",
-  "date": "2026-12-23T02:03:51+01:00",
-  "subject": "Fix CLI hint for negated flags given an inline value (#12207)",
-  "tests": [
-   "packages/effect/test/cli/Command.test.ts",
-   "packages/effect/test/cli/Lexer.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cli/internal/lexer.ts"
-  ],
-  "lines": 10,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "c1943c09d808c3975dcaf71ff93750c345aa5a8a",
-  "date": "2026-12-25T04:45:11+01:00",
-  "subject": "Fix Stream finalizer defect recovery",
-  "tests": [
-   "packages/effect/test/Channel.test.ts",
-   "packages/effect/test/Sink.test.ts",
-   "packages/effect/test/Stream.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Channel.ts",
-   "packages/effect/src/Stream.ts"
-  ],
-  "lines": 56,
-  "sample": true
  },
  {
   "library": "solidjs/solid",
@@ -13689,21 +12568,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "c4116b57baa159173190b36ea640934a255457ac",
-  "date": "2026-12-24T00:22:38+01:00",
-  "subject": "Fix addEqualityTesters registering no equality testers (#12283)",
-  "tests": [
-   "packages/vitest/test/index.test.ts"
-  ],
-  "source": [
-   "packages/vitest/src/index.ts",
-   "packages/vitest/src/internal/internal.ts"
-  ],
-  "lines": 56,
-  "sample": true
- },
- {
   "library": "axios/axios",
   "sha": "c4303eeb601d3d5914a0f425cc7539616fdc7ea7",
   "date": "2026-10-03T11:51:36+02:00",
@@ -13777,20 +12641,6 @@
    "packages/zod/src/v4/core/util.ts"
   ],
   "lines": 34,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "c532102342b84fbb60e3430532789734d32dcd2a",
-  "date": "2026-12-21T03:55:48+01:00",
-  "subject": "fix(cluster): avoid leaking requestIdRewrites on discarded duplicate requests (#11876)",
-  "tests": [
-   "packages/effect/test/cluster/Runners.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cluster/Runners.ts"
-  ],
-  "lines": 14,
   "sample": false
  },
  {
@@ -13932,22 +12782,6 @@
    "src/cartesian/LineDrawShape.tsx"
   ],
   "lines": 24,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "c803000d0a007d5c680d913b81ea6e52e9a4d65b",
-  "date": "2026-12-22T11:00:19+01:00",
-  "subject": "Fix horizontal Sortable drops in wrapped lists (#12161)",
-  "tests": [
-   "packages/effect/test/ui/kit/SortableDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Sortable.ts",
-   "packages/effect/src/ui/kit/SortableList.ts",
-   "packages/effect/src/ui/kit/internal/sortableDrag.ts"
-  ],
-  "lines": 130,
   "sample": false
  },
  {
@@ -14148,34 +12982,6 @@
    "packages/router/src/experimental/scroll-restoration.ts"
   ],
   "lines": 84,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "cb8409d7eb2f22bd21d5e18de4ef4bed0111bf1b",
-  "date": "2026-12-23T04:33:30+01:00",
-  "subject": "Fix Pool.reserve stranding queued borrowers",
-  "tests": [
-   "packages/effect/test/Pool.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Pool.ts"
-  ],
-  "lines": 34,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "cc0db8b9c9534ebeb685db561db881b4dcf43b1f",
-  "date": "2026-12-02T01:24:41Z",
-  "subject": "fix(ui): expand a toast stack on tap (#11286)",
-  "tests": [
-   "packages/effect/test/ui/kit/Toast.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Toast.ts"
-  ],
-  "lines": 106,
   "sample": false
  },
  {
@@ -15039,20 +13845,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "d9ff07178d58bad149fe9e662cf66fd730c80bba",
-  "date": "2026-12-06T14:53:55Z",
-  "subject": "Fix Stream throttle enforcement after wall-clock rollback (#11600)",
-  "tests": [
-   "packages/effect/test/Stream.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/Stream.ts"
-  ],
-  "lines": 6,
-  "sample": false
- },
- {
   "library": "vuejs/router",
   "sha": "d9ffcf0f4ba21afa34e13b9b8136e165b8a76009",
   "date": "2026-11-16T15:37:10+01:00",
@@ -15078,20 +13870,6 @@
    "packages/runtime-core/src/components/Suspense.ts"
   ],
   "lines": 8,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "da11bcfaf8329ef21cb74b34dcff60925c81ac94",
-  "date": "2026-12-03T14:43:17+13:00",
-  "subject": "Fix DateTime calendar ends across time zone gaps (#11345)",
-  "tests": [
-   "packages/effect/test/DateTime.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/internal/dateTime.ts"
-  ],
-  "lines": 88,
   "sample": false
  },
  {
@@ -15166,20 +13944,6 @@
   ],
   "lines": 31,
   "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "dc36808c0821c6895d1c38501a3a5ec006476d53",
-  "date": "2026-12-22T05:46:35+01:00",
-  "subject": "Fix hidden text in HtmlLocator names from visible aria-labelledby targets (#12155)",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlLocator.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/testing/HtmlLocator.ts"
-  ],
-  "lines": 14,
-  "sample": false
  },
  {
   "library": "honojs/hono",
@@ -15296,21 +14060,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "df99cfbf76c2e53002b0693a27a004a2fec99a2d",
-  "date": "2026-12-02T10:11:24+13:00",
-  "subject": "fix(ui): route malformed path escapes to catch-all (#11215)",
-  "tests": [
-   "packages/effect/test/ui/Route.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/Route.ts",
-   "packages/effect/src/ui/Router.ts"
-  ],
-  "lines": 23,
-  "sample": false
- },
- {
   "library": "solidjs/solid",
   "sha": "e04212f902e65f36338592bc663e3d05bdfab83b",
   "date": "2026-12-30T15:13:09Z",
@@ -15408,20 +14157,6 @@
    "src/state/selectors/combiners/combineTooltipPayload.ts"
   ],
   "lines": 6,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "e307b4b8a7c803fb68d264140191528a343169c4",
-  "date": "2026-12-02T11:08:33+13:00",
-  "subject": "fix(rpc): isolate synchronous throws in RpcServer.applyMiddleware (#11130)",
-  "tests": [
-   "packages/effect/test/rpc/RpcServer.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/rpc/RpcServer.ts"
-  ],
-  "lines": 8,
   "sample": false
  },
  {
@@ -15715,37 +14450,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "e6cc03703699a798fc024a5ca0036fc46a14a01f",
-  "date": "2026-12-02T19:59:44Z",
-  "subject": "fix(ui): hold toasts open after any tap in the viewport (#11327)",
-  "tests": [
-   "packages/effect/test/ui/kit/Toast.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Toast.ts",
-   "packages/effect/src/ui/kit/internal/interaction.ts"
-  ],
-  "lines": 92,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "e6eaeb68533537b1f7b7c2aa0b1a95348ebdcd74",
-  "date": "2026-12-26T03:40:59+01:00",
-  "subject": "Fix iterating a closed FiberSet or FiberMap (#12431)",
-  "tests": [
-   "packages/effect/test/FiberMap.test.ts",
-   "packages/effect/test/FiberSet.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/FiberMap.ts",
-   "packages/effect/src/FiberSet.ts"
-  ],
-  "lines": 8,
-  "sample": true
- },
- {
   "library": "unocss/unocss",
   "sha": "e6ed5506605a21d855362f2c53cd43505f178060",
   "date": "2026-12-07T02:19:01Z",
@@ -16003,34 +14707,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "ea61d0c6791dfde3b3e5865884aa5b768b757e66",
-  "date": "2026-12-25T01:13:56+01:00",
-  "subject": "Fix cookies with a very large Max-Age never being sent (#12319)",
-  "tests": [
-   "packages/effect/test/http/Cookies.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/http/Cookies.ts"
-  ],
-  "lines": 9,
-  "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "ea90fdcf95c27941dbb6c8f032b73f53cd61f5d3",
-  "date": "2026-12-21T03:54:57+01:00",
-  "subject": "fix(String): strip Unicode margin markers (#11579)",
-  "tests": [
-   "packages/effect/test/String.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/String.ts"
-  ],
-  "lines": 8,
-  "sample": false
- },
- {
   "library": "vitejs/vite",
   "sha": "eab1dc2752fcccf7f06427afc9915794e256e3bc",
   "date": "2026-11-05T14:24:23+09:00",
@@ -16040,35 +14716,6 @@
   ],
   "source": [
    "packages/vite/src/node/plugins/html.ts"
-  ],
-  "lines": 12,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "eabd7021b07a60092de239c7ccd3d131e93963b7",
-  "date": "2026-12-23T04:59:52+01:00",
-  "subject": "Fix TrackPosition triggering Firefox's scroll-linked positioning warning (#12218)",
-  "tests": [
-   "packages/effect/test/ui/kit/PositioningDocument.test.ts",
-   "packages/effect/test/ui/kit/TooltipDocument.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Positioning.ts"
-  ],
-  "lines": 20,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "eb3844506d88956cab670a0260cb3862ade65b55",
-  "date": "2026-12-01T21:07:46Z",
-  "subject": "Fix Ini.parse sections that follow matching scalar keys (#11249)",
-  "tests": [
-   "packages/effect/test/encoding/Ini.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/encoding/Ini.ts"
   ],
   "lines": 12,
   "sample": false
@@ -16275,21 +14922,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "ed9ffa53ea79482df96cab2e0a5ff1c1c8faf3b1",
-  "date": "2026-12-23T01:42:50+01:00",
-  "subject": "Fix HtmlKeyboard Option+letter shortcuts on macOS (#11958)",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlKeyboard.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/HtmlKeyboard.ts",
-   "packages/effect/src/ui/html/internal/keys.ts"
-  ],
-  "lines": 16,
-  "sample": false
- },
- {
   "library": "unocss/unocss",
   "sha": "eda8a60f0e8aacd23eaff827a74e447bddf7b938",
   "date": "2026-12-16T09:20:22Z",
@@ -16347,37 +14979,6 @@
    "src/rules/types.ts"
   ],
   "lines": 6,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "ede7357b4975c455bc9631551391854cba07c691",
-  "date": "2026-12-29T07:07:30+01:00",
-  "subject": "Fix Combobox autoHighlight when new items drop the highlighted one",
-  "tests": [
-   "packages/effect/test/ui/kit/Autocomplete.test.ts",
-   "packages/effect/test/ui/kit/Combobox.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Autocomplete.ts",
-   "packages/effect/src/ui/kit/Combobox.ts",
-   "packages/effect/src/ui/kit/internal/combobox.ts"
-  ],
-  "lines": 50,
-  "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "ede8affb6c5d9507e1596af15daff77bc4f9e63f",
-  "date": "2026-12-03T14:41:12+13:00",
-  "subject": "Fix DateField round trips for localized digits (#11354)",
-  "tests": [
-   "packages/effect/test/ui/kit/DateField.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/DateField.ts"
-  ],
-  "lines": 7,
   "sample": false
  },
  {
@@ -16791,25 +15392,6 @@
   "sample": true
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "f387c41d9c347e34b091de4ab0ef66dfe3a6313e",
-  "date": "2026-12-09T14:34:41+01:00",
-  "subject": "fix(ui): skip unavailable days for Calendar unfocused tab stop (#11768)",
-  "tests": [
-   "packages/effect/test/ui/kit/Calendar.test.ts",
-   "packages/effect/test/ui/kit/DatePicker.test.ts",
-   "packages/effect/test/ui/kit/RangeCalendar.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Calendar.ts",
-   "packages/effect/src/ui/kit/DatePicker.ts",
-   "packages/effect/src/ui/kit/RangeCalendar.ts",
-   "packages/effect/src/ui/kit/internal/calendar.ts"
-  ],
-  "lines": 120,
-  "sample": false
- },
- {
   "library": "solidjs/solid",
   "sha": "f3aaac80340f7b7910601ef47d7314751dbfded8",
   "date": "2026-12-25T08:03:34Z",
@@ -16821,20 +15403,6 @@
    "packages/signals/src/core/scheduler.ts"
   ],
   "lines": 2,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "f3d65607816c519eb8ffb986421d59ce2ee03176",
-  "date": "2026-12-06T15:51:14Z",
-  "subject": "Fix HtmlLocator role queries inside closed details (#11451)",
-  "tests": [
-   "packages/effect/test/ui/html/HtmlLocator.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/html/testing/HtmlLocator.ts"
-  ],
-  "lines": 34,
   "sample": false
  },
  {
@@ -17132,20 +15700,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "fa296104cec9f84dd92ea6cba84faaaab07b8010",
-  "date": "2026-12-21T03:10:11+01:00",
-  "subject": "Fix ToastProvider tap expansion during outside scrolls and after dismissal (#12003)",
-  "tests": [
-   "packages/effect/test/ui/kit/Toast.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Toast.ts"
-  ],
-  "lines": 126,
-  "sample": false
- },
- {
   "library": "vitejs/vite",
   "sha": "fa7146938b0ca703653c90c20907191a01c032ba",
   "date": "2026-10-08T19:15:46+09:00",
@@ -17302,20 +15856,6 @@
    "packages/runtime-core/src/hydration.ts"
   ],
   "lines": 31,
-  "sample": false
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "fc8c54436e6cc7ceb7dfa7ff44de81100c2953c5",
-  "date": "2026-12-07T20:36:04+01:00",
-  "subject": "fix(ui): avoid Stream.switchMap in TrackToast and use settling tick in Toast tests (#11711)",
-  "tests": [
-   "packages/effect/test/ui/kit/Toast.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/kit/Toast.ts"
-  ],
-  "lines": 81,
   "sample": false
  },
  {
@@ -17538,22 +16078,6 @@
   "sample": false
  },
  {
-  "library": "Effect-TS/effect",
-  "sha": "ff0b99eec262df3a23f144733a3366f4f878a5bf",
-  "date": "2026-12-06T15:22:33Z",
-  "subject": "fix(ui): prevent protocol-relative open redirects in Route and canonical (#11450)",
-  "tests": [
-   "packages/effect/test/ui/Route.test.ts",
-   "packages/effect/test/ui/html/HtmlServerHttp.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/ui/Route.ts",
-   "packages/effect/src/ui/internal/url.ts"
-  ],
-  "lines": 138,
-  "sample": false
- },
- {
   "library": "vuejs/core",
   "sha": "ff3fca47ec364d2b381a9f0c4bc3cef95bdf08f9",
   "date": "2026-12-24T13:43:31+08:00",
@@ -17679,19 +16203,5 @@
   ],
   "lines": 15,
   "sample": true
- },
- {
-  "library": "Effect-TS/effect",
-  "sha": "fff554df4db611661500c456f9b0f86273df5b68",
-  "date": "2026-12-02T10:37:07+13:00",
-  "subject": "fix(cli): preserve empty string delimiter in Prompt.List (#11108)",
-  "tests": [
-   "packages/effect/test/cli/Prompt.test.ts"
-  ],
-  "source": [
-   "packages/effect/src/cli/Prompt.ts"
-  ],
-  "lines": 2,
-  "sample": false
  }
 ]
