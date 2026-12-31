@@ -26,8 +26,8 @@ export interface Proved { key: string; proof: Proof; failed: string[]; output: s
 
 const RUNS = 2
 
-// vitest reports a file that does not load as one failed test with the name of the file.
-const wholeFile = (name: string) => /^(\S+) > \1$/.test(name)
+// vitest reports a file that does not load as one failed test with the name of the file, sometimes from the folder of its package.
+const wholeFile = (name: string) => /^(?:\S+\/)?(\S+) > \1$/.test(name)
 const names = (run: Run, outcome: string) => [...(run.report ?? [])].filter(([name, c]) => c.outcome === outcome && !wholeFile(name)).map(([name]) => name)
 const started = (run: Run) => names(run, 'passed').length + names(run, 'failed').length > 0
 /** Some projects run each file twice, in two ways, and one of them may not start in an old version. The tests that ran decide. */

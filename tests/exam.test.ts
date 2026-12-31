@@ -20,6 +20,7 @@ describe('what the test of the model proves', () => {
     ['does-not-fail', good, good],
     ['fails-in-both', bad, bad],
     ['does-not-load', twice({ 'f.test.ts > f.test.ts': 'failed' }), good],
+    ['does-not-load', twice({ 'packages/a/f.test.ts > f.test.ts': 'failed' }), good],
     ['does-not-load', twice({}), good],
     ['changes-its-mind', [bad[0]!, good[0]!], good],
     ['changes-its-mind', bad, [bad[0]!, good[0]!]],

@@ -48,6 +48,22 @@ const checks: Record<string, () => Promise<unknown>> = {
     assert.deepEqual(await dark(), [data.twice.line, data.twice.line])
   }),
 
+  'every bug of the exam tells what the model said, and the table adds up': () => both(async (language) => {
+    const { page, strange } = await visit(language)
+    const columns = page.locator('.both')
+    assert.equal(await columns.count(), data.asked.length)
+    const seen = new Set<string>()
+    for (let i = 0; i < data.asked.length; i++) {
+      await columns.nth(i).click()
+      assert.equal(await page.locator('.both[aria-pressed=true]').count(), 1)
+      seen.add(await page.locator('.detail .bug a').getAttribute('href') ?? '')
+    }
+    assert.deepEqual([...seen].sort(), data.asked.map((a) => a.fix).sort())
+    const sums = await page.locator('.exam tbody tr').evaluateAll((rows) => rows.map((r) => [...r.querySelectorAll('td')].map((c) => Number(c.textContent))).reduce((a, b) => a.map((x, i) => x + b[i]!)))
+    assert.deepEqual(sums, [data.asked.length, data.asked.length, data.asked.filter((a) => 'clean' in a.forms).length])
+    assert.deepEqual(strange, [])
+  }),
+
   'somebody who always answers right ends with all of them, from the keyboard': () => both(async (language) => {
     const { page, strange } = await visit(language)
     const rounds = data.examples.slice(1)
