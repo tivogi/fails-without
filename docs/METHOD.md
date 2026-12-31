@@ -56,6 +56,42 @@ If the test fails in the same way before the suspect, the bug is older and the s
 
 The pool is every fix of the window that meets the conditions of part 1, up to 100 per library: 1,091.
 
+## Part 3. The same bug in two forms, and one model
+
+**Question.** Many exams for AI reviewers make a bug by taking a fix and undoing it. A real bug arrives in another way: inside a change that somebody wanted. Is the undone fix easier to catch?
+
+**The model.** Matilda Code, by Maincode, on its free plan. It reads and answers: no web, no commands, no tools, nothing remembered from one question to the next. So this measures one answer of the model inside Matilda Code, and not what the whole agent can do when it is free to run the tests itself.
+
+**Bugs.** `study/cases.ts` takes them from part 2 in the order of their identifiers: at most 5 of each library, one for each change that brought them. The first 10 are a pilot, used only to settle the limits and the shape of the answer, and never counted. The next 30 are the exam. If fewer than 25 remain, there is no exam: the cases are told one by one, without totals.
+
+**What the model sees** (`study/view.ts`). The change, the files that it touches as they are after it, the files of the project that those import, and one test file as an example. No title, no description, no date, no name of the library beyond what the code says. The question does not say that there is a bug.
+
+| Form | The change that it reviews |
+|---|---|
+| Natural | The one that brought the bug, as it was accepted that day |
+| Reversed | The fix, undone |
+| Clean (10 of the 30) | The one that brought the bug, with the bug already corrected |
+
+Half of the bugs are asked first in one form and half in the other.
+
+**What it has to do.** Say whether the change leaves a bug, and if it does, write a test that fails because of it. If the test does not load, or if it passes, it gets one more try and is told only which of the two happened.
+
+**What counts.** Only running the test decides, twice against the version that it reviewed and twice against the corrected one.
+
+| Result | When |
+|---|---|
+| Proved | The test fails with the bug and passes without it |
+| Does not fail | It says that there is a bug, and its test passes with the bug in place |
+| Does not load | The test file never starts |
+| Fails in both | The test fails in the corrected version too. These are read one by one: the model may be wrong, or may have found something else |
+| Found nothing | It says that there is no bug |
+
+**How the two forms are compared.** The main number is how many of the 30 were proved in each form, after the second try. Only the bugs proved in one form and not in the other say anything about the difference, and the exact sign test over those decides. Below 5% (two sides), the report says that one form was easier. If not, it says that no difference was seen, which with 30 bugs only rules out a large one, of around 30 points. In the clean form, every *there is a bug* is a false alarm, unless somebody reads it and finds a real one.
+
+**What this cannot say.** It is one model, in one week, with bugs that somebody noticed, fixed and tested. The two forms differ in more than the direction: the natural one shows older code. The model may have read these libraries before, in either form.
+
+**Limits.** 80,000 tokens for each case and form, and it stops before going over the free plan. All answers are published, whatever they say.
+
 ## What changed, and when
 
 Everything below was decided on 31 December 2026, during trials with a few libraries, before the full run of part 1 and before any run with a model.
