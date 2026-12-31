@@ -63,6 +63,15 @@ describe.concurrent('what the test of a fix is worth', () => {
     expect(await ask(r)).toMatchObject({ verdict: 'cannot-tell', why: 'The tests fail with the fix in place too.' })
   })
 
+  it('is not confused by another test that is broken for its own reasons', async () => {
+    const other = "\ntest('needs a browser', () => { throw new Error('no window') })"
+    const r = repo({ 'src/add.mjs': WRONG }, { 'src/add.mjs': RIGHT, 'test/add.test.mjs': GOOD + other })
+    expect((await ask(r)).caught.map((c) => c.name)).toEqual(['test > adds'])
+    r.commit({ 'src/add.mjs': WRONG })
+    r.commit({ 'src/add.mjs': RIGHT, 'test/add.test.mjs': test("test('adds', () => assert.equal(add(2, 0), 2))") + other })
+    expect(await ask(r)).toMatchObject({ verdict: 'cannot-tell', output: expect.stringContaining('needs a browser') })
+  })
+
   it('says when there is no test', async () => {
     const r = repo({ 'src/add.mjs': WRONG }, { 'src/add.mjs': RIGHT })
     expect((await ask(r)).verdict).toBe('no-test')

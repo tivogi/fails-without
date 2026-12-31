@@ -49,8 +49,8 @@ function ask(repo, args, input) {
   try {
     return execFileSync("git", args, { cwd: repo, encoding: "utf8", maxBuffer: 1 << 28, input, stdio: ["pipe", "pipe", "pipe"] });
   } catch (error) {
-    const said = String(error.stderr ?? error).trim();
-    throw new GitError(`git ${args[0]}: ${said}`);
+    const said2 = String(error.stderr ?? error).trim();
+    throw new GitError(`git ${args[0]}: ${said2}`);
   }
 }
 function changes(repo, before, after) {
@@ -153,29 +153,26 @@ function split(all, isTest = looksLikeTest) {
   const tests = all.filter((c) => isTest(c.path) && c.kind !== "deleted" && !SUPPORT.test(c.path)).map((c) => c.path);
   return { tests, fix: all.filter((c) => !isTest(c.path) && !NOT_A_FIX.test(c.path)) };
 }
+var said = (run2, name) => run2.report?.get(name)?.outcome;
+var steady = (runs) => [...runs[0]?.report?.keys() ?? []].filter((name) => runs.every((r) => said(r, name) === "passed"));
 function judge(withFix, without) {
-  const none = { caught: [] };
-  if (withFix.some((r) => !r.ok)) {
-    const always = withFix.every((r) => !r.ok);
-    return { verdict: "cannot-tell", why: always ? "The tests fail with the fix in place too." : "With the fix in place, the tests pass on some runs and fail on others.", ...none };
+  const answer = (verdict, why, caught2 = []) => ({ verdict, why, caught: caught2 });
+  const fine = withFix.every((r) => r.ok);
+  const good = steady(withFix);
+  if (!fine && !good.length) {
+    return answer("cannot-tell", withFix.some((r) => r.ok) ? "With the fix in place, the tests pass on some runs and fail on others." : "The tests fail with the fix in place too.");
   }
-  if (without.every((r) => r.ok)) return { verdict: "passes-anyway", why: "The tests pass without the fix.", ...none };
-  if (without.some((r) => r.ok)) return { verdict: "cannot-tell", why: "Without the fix, the tests pass on some runs and fail on others.", ...none };
-  if (without.every((r) => r.timedOut)) return { verdict: "catches", why: "Without the fix, the tests never end.", ...none };
-  const reports = without.map((r) => r.report);
-  if (reports.some((r) => !r) || withFix.some((r) => !r.report)) {
-    return { verdict: "catches", why: "The tests fail without the fix. There was no report, so this could also be a test that does not load.", ...none };
-  }
-  const passes = (name) => withFix.every((r) => r.report.get(name)?.outcome === "passed");
-  const fails = (report, name) => report.get(name)?.outcome === "failed";
-  const suspects = [...reports[0]].filter(([name]) => passes(name));
-  const caught = suspects.filter(([name]) => reports.every((r) => fails(r, name))).map(([name, { type }]) => ({ name, type }));
-  if (caught.length) return { verdict: "catches", why: "The tests fail without the fix, and pass with it.", caught };
-  if (suspects.some(([name]) => reports.some((r) => fails(r, name)))) {
-    return { verdict: "cannot-tell", why: "Something fails without the fix, but not the same test every time.", ...none };
-  }
-  return { verdict: "does-not-load", why: "Without the fix, the test file does not load, so no test ran.", ...none };
+  const caught = good.filter((name) => without.every((r) => said(r, name) === "failed"));
+  if (caught.length) return answer("catches", "The tests fail without the fix, and pass with it.", caught.map((name) => ({ name, type: without[0].report.get(name).type })));
+  if (!fine) return answer("cannot-tell", "Some tests fail with the fix in place too, and the others pass without it.");
+  if (without.every((r) => r.timedOut)) return answer("catches", "Without the fix, the tests never end.");
+  if (without.every((r) => r.ok)) return answer("passes-anyway", "The tests pass without the fix.");
+  if (without.some((r) => r.ok)) return answer("cannot-tell", "Without the fix, the tests pass on some runs and fail on others.");
+  if (!good.length || without.some((r) => !r.report)) return answer("catches", "The tests fail without the fix. There was no report, so this could also be a test that does not load.");
+  if (good.some((name) => without.some((r) => said(r, name) === "failed"))) return answer("cannot-tell", "Something fails without the fix, but not the same test every time.");
+  return answer("does-not-load", "Without the fix, the test file does not load, so no test ran.");
 }
+var explain = (run2) => [...[...run2.report ?? []].filter(([, c]) => c.outcome === "failed" || c.outcome === "error").slice(0, 5).map(([name, c]) => `${name}${c.type && ` (${c.type})`}`), run2.tail].join("\n");
 async function check(options) {
   const { cwd, test, build, runs = 2, timeoutMs = 6e5, onStep = () => {
   } } = options;
@@ -216,7 +213,7 @@ async function check(options) {
   const withFix = await attempt("With the fix");
   if (!withFix.built) return { verdict: "cannot-tell", why: "The build fails with the fix in place too.", tests, undone, caught: [], output: withFix.done[0].tail };
   const broken = withFix.done.find((r) => !r.ok);
-  if (broken) return { ...judge(withFix.done, []), tests, undone, output: broken.tail };
+  if (broken && !steady(withFix.done).length) return { ...judge(withFix.done, []), tests, undone, output: explain(broken) };
   const putBack = () => restore(root, after, undone);
   const interrupted = () => {
     putBack();
@@ -227,13 +224,14 @@ async function check(options) {
     restore(root, before, undone);
     const without = await attempt("Without the fix");
     if (!without.built) return { verdict: "does-not-load", why: "Without the fix, the tests do not build.", tests, undone, caught: [], output: without.done[0].tail };
-    const said = judge(withFix.done, without.done);
-    if (said.verdict === "does-not-load") return { ...said, tests, undone, output: without.done[0].tail };
-    if (said.verdict !== "passes-anyway") return { ...said, tests, undone };
+    const answer = judge(withFix.done, without.done);
+    if (answer.verdict === "does-not-load") return { ...answer, tests, undone, output: explain(without.done[0]) };
+    if (answer.verdict === "cannot-tell" && broken) return { ...answer, tests, undone, output: explain(broken) };
+    if (answer.verdict !== "passes-anyway") return { ...answer, tests, undone };
     for (const { path, kind } of fix) if (kind !== "added") writeFileSync(`${root}/${path}`, NONSENSE);
     const nonsense = await attempt("With nonsense instead", 1);
     const read = !nonsense.built || nonsense.done.some((r) => !r.ok);
-    return { ...said, why: read ? said.why : NEVER_READ, tests, undone };
+    return { ...answer, why: read ? answer.why : NEVER_READ, tests, undone };
   } finally {
     process.off("SIGINT", interrupted).off("SIGTERM", interrupted);
     putBack();

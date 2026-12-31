@@ -1,0 +1,83 @@
+/** A copy of a library that can be taken to any of its commits, installed there and tested. Only for GitHub Actions. */
+import { execSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { dirname, posix, resolve } from 'node:path'
+import { git } from '../src/git.ts'
+import { run, type Run } from '../src/run.ts'
+import { LIBRARIES, type Library } from './libraries.ts'
+
+export const TIMEOUT = 180_000
+
+const INSTALL: [lock: string, command: string][] = [
+  ['pnpm-lock.yaml', 'corepack pnpm install --frozen-lockfile --ignore-scripts --prefer-offline'],
+  ['yarn.lock', 'corepack yarn install --immutable --mode=skip-build'],
+  ['package-lock.json', 'npm ci --ignore-scripts --no-audit --no-fund --prefer-offline'],
+]
+
+/** Why something could not be measured. It is written down and is not a failure of the program. */
+export class LeftOut extends Error {
+  readonly output: string
+  constructor(why: string, output = '') { super(why); this.output = output }
+}
+
+export function onlyInActions(): void {
+  if (!process.env.GITHUB_ACTIONS) throw new Error('This runs the code of other people. It belongs in GitHub Actions, not in your computer.')
+}
+
+export class Checkout {
+  readonly path: string
+  readonly command: string
+  readonly #library: Library
+  #installed = ''
+  constructor(repo: string, path: string) {
+    this.#library = LIBRARIES.find((l) => l.repo === repo)!
+    this.command = `npx --no-install ${this.#library.runner ?? 'vitest run'} --reporter=junit --outputFile={report} {tests}`
+    this.path = path
+    git('.', 'clone', '-q', '--no-checkout', `https://github.com/${repo}.git`, path)
+  }
+
+  git(...args: string[]): string { return git(this.path, ...args) }
+  show(sha: string, path: string): string { try { return this.git('show', `${sha}:${path}`) } catch { return '' } }
+
+  /** Leaves the files exactly as in that commit, with what it needs to run installed. */
+  goTo(sha: string): void {
+    this.git('checkout', '-q', '-f', sha)
+    this.git('clean', '-q', '-ffdx', '-e', 'node_modules')
+    const found = INSTALL.find(([lock]) => existsSync(`${this.path}/${lock}`))
+    if (!found) throw new LeftOut('It has no lock file that says what to install.')
+    const [lock, command] = found
+    // The same lock file and the same manifests install the same things.
+    const wanted = this.git('ls-tree', '-r', sha).split('\n').filter((row) => row.endsWith(`\t${lock}`) || /[\t/]package\.json$|pnpm-workspace\.yaml$/.test(row)).join('\n')
+    if (wanted !== this.#installed) {
+      this.#installed = ''
+      this.#shell(command, 'It could not be installed.')
+      this.#installed = wanted
+    }
+    if (this.#library.build) this.#shell(this.#library.build, 'It could not be built.')
+    this.git('checkout', '-q', '-f', sha)
+  }
+
+  #shell(command: string, otherwise: string): void {
+    try { execSync(command, { cwd: this.path, stdio: 'pipe', timeout: 600_000, env: { ...process.env, CI: '1', ...this.#library.env } }) } catch (error) {
+      const { stdout, stderr } = error as { stdout?: Buffer; stderr?: Buffer }
+      throw new LeftOut(otherwise, `${stdout}${stderr}`.slice(-2000))
+    }
+  }
+
+  /** The closest folder above the tests that has its own settings for vitest. */
+  home(tests: string[]): string {
+    const homes = new Set(tests.map((test) => {
+      for (let folder = dirname(test); folder !== '.'; folder = dirname(folder)) {
+        if (['vitest.config', 'vite.config'].some((name) => ['ts', 'mts', 'js', 'mjs'].some((ext) => existsSync(`${this.path}/${folder}/${name}.${ext}`)))) return folder
+      }
+      return '.'
+    }))
+    if (homes.size > 1) throw new LeftOut('Its tests belong to several packages.')
+    return [...homes][0]!
+  }
+
+  test(tests: string[]): Promise<Run> {
+    const home = this.home(tests)
+    return run(this.command, resolve(this.path, home), tests.map((t) => posix.relative(home, t)), TIMEOUT)
+  }
+}
