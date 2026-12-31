@@ -7,10 +7,15 @@ on:
       libraries:
         description: Libraries to run, as a JSON list
         default: '["honojs/hono"]'
+      step:
+        description: What to run
+        type: choice
+        options: [people, origins]
 permissions:
   contents: read
 jobs:
-  people:
+  study:
+    name: ${{ inputs.step }} ${{ matrix.library }}
     strategy:
       fail-fast: false
       matrix:
@@ -23,9 +28,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24 }
       - run: npm ci --ignore-scripts
-      - run: node study/people.ts "$LIBRARY" "$RUNNER_TEMP/work" "$RUNNER_TEMP/out"
+      - run: node "study/$STEP.ts" "$LIBRARY" "$RUNNER_TEMP/work" "$RUNNER_TEMP/out"
         env:
           LIBRARY: ${{ matrix.library }}
+          STEP: ${{ inputs.step }}
           COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
       - if: always()
         env: { LIBRARY: '${{ matrix.library }}' }
@@ -33,4 +39,4 @@ jobs:
         run: echo "name=${LIBRARY/\//__}" >> "$GITHUB_OUTPUT"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: 'people-${{ steps.name.outputs.name }}', path: '${{ runner.temp }}/out' }
+        with: { name: '${{ inputs.step }}-${{ steps.name.outputs.name }}', path: '${{ runner.temp }}/out' }
