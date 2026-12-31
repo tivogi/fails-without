@@ -45,9 +45,9 @@ export function prove(reviewed: Run[], corrected: Run[]): Pick<Proved, 'proof' |
 /** Leaves on disk the version that was reviewed, or the corrected one. */
 export function place(library: Checkout, one: Case, form: Form, version: 'reviewed' | 'corrected'): void {
   if (form === 'reversed') return library.goTo(version === 'reviewed' ? `${one.fix}~1` : one.fix)
-  // The tools of the fix and the source code of that day, as when its origin was proved.
-  library.goTo(one.fix)
-  library.bringSource(one.origin)
+  // As when its origin was proved.
+  library.goTo(one.setup.tools === 'now' ? one.fix : one.origin)
+  if (one.setup.tools === 'now') library.bringSource(one.origin)
   // In the clean form the model already reviewed the corrected version, and there is no other.
   if ((version === 'corrected' || form === 'clean') && !apply(library, one.fix, one.fixSource)) throw new Error(`The fix of ${one.id} does not fit`)
 }

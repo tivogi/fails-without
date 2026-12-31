@@ -3,9 +3,9 @@
   "people": {
    "sample": {
     "fixes": 340,
-    "decided": 287,
+    "decided": 293,
     "cannot-tell": 16,
-    "catches": 284,
+    "catches": 290,
     "left-out": 31,
     "passes-anyway": 3,
     "leftOut": {
@@ -16,9 +16,9 @@
    },
    "pool": {
     "fixes": 1091,
-    "decided": 859,
+    "decided": 874,
     "cannot-tell": 110,
-    "catches": 853,
+    "catches": 868,
     "does-not-load": 1,
     "left-out": 107,
     "passes-anyway": 5,
@@ -30,9 +30,9 @@
    },
    "ai": {
     "fixes": 145,
-    "decided": 99,
+    "decided": 104,
     "cannot-tell": 29,
-    "catches": 99,
+    "catches": 104,
     "left-out": 12,
     "leftOut": {
      "It only changes types or comments.": 6,
@@ -73,10 +73,19 @@
    ]
   },
   "origins": {
-   "looked": 0,
-   "proved": 0,
-   "withoutSuspects": 0,
-   "suspects": {}
+   "looked": 481,
+   "proved": 32,
+   "arrived-broken": 17,
+   "broke": 15,
+   "withoutSuspects": 67,
+   "suspects": {
+    "it changes no source code": 4,
+    "the fix does not fit there": 239,
+    "the fix does not fix it there": 19,
+    "the test already failed before it, in the same way": 106,
+    "the test does not fail there": 15,
+    "the tests do not run in that version": 399
+   }
   },
   "exam": {
    "all": {

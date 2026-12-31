@@ -1,6 +1,6 @@
 /** A copy of a library that can be taken to any of its commits, installed there and tested. Only for GitHub Actions. */
 import { execFileSync, execSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, statfsSync } from 'node:fs'
 import { dirname, posix, resolve } from 'node:path'
 import { looksLikeTest } from '../src/check.ts'
 import { git, restore } from '../src/git.ts'
@@ -9,6 +9,8 @@ import { LIBRARIES, type Library } from './libraries.ts'
 
 export const VITEST = 'npx --no-install vitest run --reporter=junit --outputFile={report} {tests}'
 export const TIMEOUT = 180_000
+/** 10 GB, in bytes. */
+const ROOM = 10 * 2 ** 30
 
 const INSTALL: [lock: string, command: string][] = [
   ['pnpm-lock.yaml', 'corepack pnpm install --frozen-lockfile --ignore-scripts --prefer-offline'],
@@ -52,6 +54,9 @@ export class Checkout {
       this.#installed = ''
       // Two versions installed one over the other leave a mix that neither of them can run.
       this.git('clean', '-q', '-ffdx')
+      const { bavail, bsize } = statfsSync(this.path)
+      // Each old version downloads its own packages, and some libraries fill the disk of the machine with them.
+      if (bavail * bsize < ROOM) this.#shell('corepack pnpm store prune; corepack yarn cache clean; npm cache clean --force; true', 'The disk is full.')
       this.#shell(this.#library.install ?? command, 'It could not be installed.')
       this.#installed = wanted
     }

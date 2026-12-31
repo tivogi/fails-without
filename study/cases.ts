@@ -2,9 +2,12 @@
  * Chooses the bugs of part 3 from the ones whose origin was proved, and closes the list.
  *   node study/cases.ts        writes study/data/cases.json, once
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import type { Fix } from './collect.ts'
-import type { Looked, Origin } from './origins.ts'
+import type { Looked, Origin, Setup } from './origins.ts'
 
 /** The same bug as it really arrived, as many exams make it, and already corrected. */
 export type Form = 'natural' | 'reversed' | 'clean'
@@ -15,6 +18,7 @@ export interface Case {
   fix: string
   origin: string
   kind: Origin['kind']
+  setup: Setup
   /** A pilot case only sets the prompt and the limits. It never counts. */
   pilot: boolean
   /** Also asked in its corrected form, to count false alarms. */
@@ -45,10 +49,21 @@ export function choose(origins: Origin[], fixes: Map<string, Fix>): Case[] {
   return kept.slice(0, PILOT + EXAM).map((o, i) => {
     const fix = fixes.get(o.fix)!
     return {
-      id: `${o.library.split('/')[1]!.toLowerCase()}-${o.fix.slice(0, 7)}`, library: o.library, fix: o.fix, origin: o.origin, kind: o.kind,
+      id: `${o.library.split('/')[1]!.toLowerCase()}-${o.fix.slice(0, 7)}`, library: o.library, fix: o.fix, origin: o.origin, kind: o.kind, setup: o.setup,
       pilot: i < PILOT, clean: i >= PILOT && i < PILOT + CLEAN, originSource: o.source, fixSource: fix.source, example: fix.tests[0]!,
     }
   })
+}
+
+/** The files of the change with the bug already corrected. No commit has them, so git makes them without touching the disk. */
+export function corrected(repo: string, one: Pick<Case, 'fix' | 'origin' | 'fixSource'>): string {
+  const folder = mkdtempSync(join(tmpdir(), 'fails-without-'))
+  const git = (args: string[], input = '') => execFileSync('git', args, { cwd: repo, encoding: 'utf8', input, maxBuffer: 1 << 28, env: { ...process.env, GIT_INDEX_FILE: join(folder, 'index') } })
+  try {
+    git(['read-tree', one.origin])
+    git(['apply', '--cached', '--3way', '--whitespace=nowarn', '-'], git(['diff', '--binary', '--no-renames', '--no-ext-diff', '--no-color', `${one.fix}~1`, one.fix, '--', ...one.fixSource]))
+    return git(['write-tree']).trim()
+  } finally { rmSync(folder, { recursive: true, force: true }) }
 }
 
 if (import.meta.main) {

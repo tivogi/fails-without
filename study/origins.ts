@@ -29,18 +29,32 @@ export interface Origin {
   kind: 'broke' | 'arrived-broken'
   /** The tests that tell the three versions apart. */
   witnesses: string[]
-  tests: Tests
+  setup: Setup
   source: string[]
   lines: number
 }
-/**
- * How an old version runs the test of today: with the test file of the fix as it is, or with the one of that day and
- * only the new lines. The tools are always the ones of the fix, and only the source code is of that day.
- */
-type Tests = 'whole' | 'new lines'
+/** How an old version was made to run the test of today. */
+export interface Setup {
+  /** With the tools of the fix, and only the source code of that day. Or with everything as it was that day. */
+  tools: 'now' | 'then'
+  /** The test file of the fix as it is, or the one of that day with only the new lines. */
+  tests: 'whole' | 'new lines'
+}
+const SETUPS: Record<Setup['tools'], Setup[]> = {
+  now: [{ tools: 'now', tests: 'whole' }, { tools: 'now', tests: 'new lines' }],
+  then: [{ tools: 'then', tests: 'new lines' }, { tools: 'then', tests: 'whole' }],
+}
+const NO_RUN = 'the tests do not run in that version'
 type Attempt = { origin: Origin } | { why: string; clue?: string }
 /** Every bug that was looked at leaves a line, also when nothing could be proved. */
-export interface Looked { library: string; fix: string; origin?: Origin; no?: { suspect: string; why: string }[] }
+export interface Looked {
+  library: string
+  fix: string
+  origin?: Origin
+  no?: { suspect: string; why: string }[]
+  /** Installing a whole old version is slow, so it is left for a second round, and only if the first one could not say. */
+  round: 1 | 2
+}
 
 const MOST_SUSPECTS = 3
 const MOST_FILES = 5
@@ -67,18 +81,18 @@ function size(library: Checkout, sha: string): Size {
 /** Nobody can review one of these as a whole, and most of them only move or format code. */
 const tooBig = ({ source, lines }: Size) => source.length > MOST_FILES || lines > MOST_LINES
 
-async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: string): Promise<Attempt> {
+async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: string, setups: Setup[]): Promise<Attempt> {
   const { source, lines } = size(library, sha)
   if (!source.length) return { why: 'it changes no source code' }
   const testFiles = changes(library.path, `${fix.sha}~1`, fix.sha).filter((c) => looksLikeTest(c.path)).map((c) => c.path)
 
-  let last = 'the tests do not run in that version'
+  let last = NO_RUN
   let clue: string | undefined
-  for (const tests of ['whole', 'new lines'] as Tests[]) {
+  for (const setup of setups) {
     const at = (version: string): boolean => {
-      library.goTo(fix.sha)
-      library.bringSource(version)
-      return library.bringTests(fix.sha, testFiles, tests === 'new lines' ? version : undefined)
+      library.goTo(setup.tools === 'now' ? fix.sha : version)
+      if (setup.tools === 'now') library.bringSource(version)
+      return library.bringTests(fix.sha, testFiles, setup.tests === 'new lines' ? version : undefined)
     }
     try {
       if (!at(sha)) continue
@@ -97,7 +111,7 @@ async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: stri
       const other = mended.filter((n) => before?.get(n)?.message !== then?.get(n)?.message)
       if (!passed.length && !other.length) return { why: 'the test already failed before it, in the same way' }
       const [subject = '', date = ''] = library.git('show', '-s', '--format=%s%x02%cI', sha).trim().split('\x02')
-      return { origin: { library: fix.library, fix: fix.sha, origin: sha, subject, date, kind: passed.length ? 'broke' : 'arrived-broken', witnesses: passed.length ? passed : other, tests, source, lines } }
+      return { origin: { library: fix.library, fix: fix.sha, origin: sha, subject, date, kind: passed.length ? 'broke' : 'arrived-broken', witnesses: passed.length ? passed : other, setup, source, lines } }
     } catch (error) {
       if (!(error instanceof LeftOut)) throw error
       clue ??= error.message
@@ -116,14 +130,20 @@ if (import.meta.main) {
   const file = `${out}/${name.replace('/', '__')}`
   writeFileSync(`${file}.jsonl`, '')
   const library = new Checkout(name, work)
-  const proved = new Set<string>()
+  const before = new Map(read('./data/origins.jsonl').split('\n').filter(Boolean).map((l) => JSON.parse(l) as Looked).map((l) => [l.fix, l]))
+  const proved = new Set(fixes.flatMap((f) => before.get(f.sha)?.origin?.origin ?? []))
   for (const fix of fixes) {
-    if (proved.size === ENOUGH) break
+    if (proved.size >= ENOUGH) break
+    const first = before.get(fix.sha)
+    // In the second round, only the suspects that the first one could not judge.
+    const pending = first && new Set(first.no?.filter((n) => n.why === NO_RUN).map((n) => n.suspect))
+    if (first && (first.origin || first.round === 2 || !pending?.size)) continue
     console.log(`${fix.sha.slice(0, 9)} ${fix.subject}`)
     const witnesses = answers.get(fix.sha)!.caught.map((c) => c.name)
-    const line: Looked = { library: name, fix: fix.sha, no: [] }
-    for (const { sha } of suspects(library.path, fix.sha, fix.source, (sha) => tooBig(size(library, sha))).slice(0, MOST_SUSPECTS)) {
-      const attempt = await prove(library, fix, witnesses, sha)
+    const line: Looked = { library: name, fix: fix.sha, no: first?.no?.filter((n) => !pending!.has(n.suspect)) ?? [], round: first ? 2 : 1 }
+    const who = pending ? [...pending] : suspects(library.path, fix.sha, fix.source, (sha) => tooBig(size(library, sha))).slice(0, MOST_SUSPECTS).map((s) => s.sha)
+    for (const sha of who) {
+      const attempt = await prove(library, fix, witnesses, sha, SETUPS[first ? 'then' : 'now'])
       if ('origin' in attempt) {
         console.log(`  ${attempt.origin.kind}: ${sha.slice(0, 9)} ${attempt.origin.subject}`)
         line.origin = attempt.origin
