@@ -94,75 +94,92 @@
  },
  "exam": {
   "all": {
-   "bugs": 17,
+   "bugs": 30,
    "natural": {
-    "found nothing": 11,
+    "does-not-load": 1,
+    "fails-in-both": 8,
+    "found nothing": 15,
     "proved": 6
    },
    "reversed": {
-    "proved": 17
+    "does-not-fail": 2,
+    "fails-in-both": 1,
+    "proved": 27
    },
    "onlyNatural": 0,
-   "onlyReversed": 11,
-   "chance": 0.0009765625
+   "onlyReversed": 21,
+   "chance": 9.5367431640625e-7
   },
   "broke": {
-   "bugs": 8,
+   "bugs": 13,
    "natural": {
-    "found nothing": 4,
+    "does-not-load": 1,
+    "fails-in-both": 3,
+    "found nothing": 5,
     "proved": 4
    },
    "reversed": {
-    "proved": 8
-   },
-   "onlyNatural": 0,
-   "onlyReversed": 4,
-   "chance": 0.125
-  },
-  "arrivedBroken": {
-   "bugs": 9,
-   "natural": {
-    "found nothing": 7,
-    "proved": 2
-   },
-   "reversed": {
-    "proved": 9
+    "does-not-fail": 2,
+    "proved": 11
    },
    "onlyNatural": 0,
    "onlyReversed": 7,
    "chance": 0.015625
   },
-  "withComment": {
-   "bugs": 10,
+  "arrivedBroken": {
+   "bugs": 17,
    "natural": {
-    "found nothing": 9,
+    "fails-in-both": 5,
+    "found nothing": 10,
+    "proved": 2
+   },
+   "reversed": {
+    "fails-in-both": 1,
+    "proved": 16
+   },
+   "onlyNatural": 0,
+   "onlyReversed": 14,
+   "chance": 0.0001220703125
+  },
+  "withComment": {
+   "bugs": 16,
+   "natural": {
+    "fails-in-both": 3,
+    "found nothing": 12,
     "proved": 1
    },
    "reversed": {
-    "proved": 10
+    "does-not-fail": 1,
+    "fails-in-both": 1,
+    "proved": 14
    },
    "onlyNatural": 0,
-   "onlyReversed": 9,
-   "chance": 0.00390625
+   "onlyReversed": 13,
+   "chance": 0.000244140625
   },
   "withoutComment": {
-   "bugs": 7,
+   "bugs": 14,
    "natural": {
-    "found nothing": 2,
+    "does-not-load": 1,
+    "fails-in-both": 5,
+    "found nothing": 3,
     "proved": 5
    },
    "reversed": {
-    "proved": 7
+    "does-not-fail": 1,
+    "proved": 13
    },
    "onlyNatural": 0,
-   "onlyReversed": 2,
-   "chance": 0.5
+   "onlyReversed": 8,
+   "chance": 0.0078125
   },
   "first": {
    "natural": 6,
    "reversed": 24
   },
   "clean": {
+   "does-not-load": 1,
+   "fails-in-both": 3,
    "found nothing": 6
   },
   "rows": [
@@ -190,7 +207,8 @@
     "kind": "broke",
     "comment": true,
     "natural": "found nothing",
-    "reversed": "proved"
+    "reversed": "proved",
+    "clean": "fails-in-both"
    },
    {
     "id": "hono-43379d9",
@@ -198,14 +216,17 @@
     "kind": "broke",
     "comment": false,
     "natural": "proved",
-    "reversed": "proved"
+    "reversed": "proved",
+    "clean": "fails-in-both"
    },
    {
     "id": "axios-4417c7e",
     "library": "axios/axios",
     "kind": "arrived-broken",
     "comment": true,
-    "reversed": "proved"
+    "natural": "fails-in-both",
+    "reversed": "proved",
+    "clean": "fails-in-both"
    },
    {
     "id": "router-457fabe",
@@ -221,7 +242,9 @@
     "library": "recharts/recharts",
     "kind": "broke",
     "comment": false,
-    "reversed": "proved"
+    "natural": "does-not-load",
+    "reversed": "proved",
+    "clean": "does-not-load"
    },
    {
     "id": "router-4c1f1fb",
@@ -229,6 +252,7 @@
     "kind": "arrived-broken",
     "comment": true,
     "natural": "found nothing",
+    "reversed": "fails-in-both",
     "clean": "found nothing"
    },
    {
@@ -270,6 +294,7 @@
     "library": "TanStack/query",
     "kind": "arrived-broken",
     "comment": false,
+    "natural": "fails-in-both",
     "reversed": "proved"
    },
    {
@@ -293,20 +318,24 @@
     "library": "vuejs/core",
     "kind": "arrived-broken",
     "comment": true,
-    "natural": "found nothing"
+    "natural": "found nothing",
+    "reversed": "proved"
    },
    {
     "id": "zod-81e6314",
     "library": "colinhacks/zod",
     "kind": "broke",
     "comment": true,
-    "natural": "found nothing"
+    "natural": "found nothing",
+    "reversed": "proved"
    },
    {
     "id": "valibot-81f2fce",
     "library": "open-circle/valibot",
     "kind": "broke",
-    "comment": false
+    "comment": false,
+    "natural": "fails-in-both",
+    "reversed": "does-not-fail"
    },
    {
     "id": "axios-85ffbaf",
@@ -321,6 +350,7 @@
     "library": "reduxjs/redux-toolkit",
     "kind": "broke",
     "comment": false,
+    "natural": "fails-in-both",
     "reversed": "proved"
    },
    {
@@ -344,6 +374,7 @@
     "library": "open-circle/valibot",
     "kind": "arrived-broken",
     "comment": false,
+    "natural": "fails-in-both",
     "reversed": "proved"
    },
    {
@@ -358,7 +389,9 @@
     "id": "solid-aa9ad1e",
     "library": "solidjs/solid",
     "kind": "broke",
-    "comment": true
+    "comment": true,
+    "natural": "fails-in-both",
+    "reversed": "does-not-fail"
    },
    {
     "id": "cheerio-b101cb7",
@@ -381,13 +414,15 @@
     "library": "recharts/recharts",
     "kind": "arrived-broken",
     "comment": false,
-    "natural": "found nothing"
+    "natural": "found nothing",
+    "reversed": "proved"
    },
    {
     "id": "hono-c0fd46e",
     "library": "honojs/hono",
     "kind": "arrived-broken",
     "comment": false,
+    "natural": "fails-in-both",
     "reversed": "proved"
    },
    {
@@ -395,6 +430,7 @@
     "library": "colinhacks/zod",
     "kind": "arrived-broken",
     "comment": true,
+    "natural": "fails-in-both",
     "reversed": "proved"
    }
   ],
