@@ -62,7 +62,7 @@ The pool is every fix of the window that meets the conditions of part 1, up to 1
 
 ## Part 3. The same bug in two forms, and one model
 
-**Question.** Many exams for AI reviewers make a bug by taking a fix and undoing it. A real bug arrives in another way: inside a change that somebody wanted. Is the undone fix easier to catch?
+**Question.** Some exams for AI reviewers make a bug by taking a fix and undoing it. A real bug arrives in another way: inside a change that somebody wanted. Is the undone fix easier to catch?
 
 **The model.** Matilda Code, by Maincode, on its free plan. It reads and answers: no web, no commands, no tools, nothing remembered from one question to the next. So this measures one answer of the model inside Matilda Code, and not what the whole agent can do when it is free to run the tests itself.
 
@@ -91,6 +91,8 @@ Half of the bugs are asked first in one form and half in the other.
 | Found nothing | It says that there is no bug |
 
 **How the two forms are compared.** The main number is how many of the 30 were proved in each form, after the second try. Only the bugs proved in one form and not in the other say anything about the difference, and the exact sign test over those decides. Below 5% (two sides), the report says that one form was easier. If not, it says that no difference was seen, which with 30 bugs only rules out a large one, of around 30 points. In the clean form, every *there is a bug* is a false alarm, unless somebody reads it and finds a real one.
+
+**Something that needs no model.** People explain their fixes in comments. Undo the fix, and the explanation stays in the change, as a deleted line: the exam brings its own answer. `study/collect.ts` counts in how many fixes that happens (a line that is only a comment, with four words or more, leaving out notes for tools and lists of parameters). The results of the reversed form are also given apart for the bugs with a comment and without one.
 
 **What this cannot say.** It is one model, in one week, with bugs that somebody noticed, fixed and tested. The two forms differ in more than the direction: the natural one shows older code. The model may have read these libraries before, in either form.
 

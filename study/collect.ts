@@ -23,6 +23,8 @@ export interface Fix {
   sample: boolean
   /** The commit says that an AI helped to write it. Many others may not say it. */
   ai: boolean
+  /** The fix adds a comment to the code that it changes. Whoever undoes the fix leaves it in sight, as a deleted line. */
+  comment: boolean
 }
 
 const CACHE = fileURLToPath(new URL('../.cache/', import.meta.url))
@@ -68,7 +70,7 @@ export function candidates(library: Library): Fix[] {
     const { tests, fix }: Split = split(files)
     const source = fix.filter((c) => CODE.test(c.path) && library.source.test(c.path)).map((c) => c.path)
     const ours = tests.filter((t) => CODE.test(t) && library.tests.test(t))
-    if (ours.length && source.length && source.length <= MOST_FILES) found.push({ library: library.repo, sha, date, subject, tests: ours, source, lines: 0, sample: false, ai: AI.test(body) })
+    if (ours.length && source.length && source.length <= MOST_FILES) found.push({ library: library.repo, sha, date, subject, tests: ours, source, lines: 0, sample: false, ai: AI.test(body), comment: false })
   }
   return found
 }
@@ -80,9 +82,16 @@ function download(folder: string, fixes: Fix[]): void {
   ask(folder, ['-c', 'fetch.negotiationAlgorithm=noop', 'fetch', 'origin', '--no-tags', '--no-write-fetch-head', '--filter=blob:none', '--stdin'], [...wanted].join('\n') + '\n')
 }
 
+/** A line that is only a comment, with some words. Notes for tools and the list of parameters explain nothing. */
+export function explains(added: string): boolean {
+  const comment = /^\s*(\/\/|\/\*|\*(?!\/)|<!--)(?!\s*@)(.*)$/.exec(added)?.[2]
+  return !!comment && !/eslint|oxlint|prettier|biome|istanbul|v8 ignore|@ts-|#(end)?region/i.test(comment) && (comment.match(/[a-z]{2,}/gi)?.length ?? 0) >= 4
+}
+
 function withSize(fix: Fix, folder: string): Fix {
+  const added = git(folder, 'diff', '-U0', '--no-renames', '--no-ext-diff', '--no-color', `${fix.sha}~1`, fix.sha, '--', ...fix.source).split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++'))
   const rows = git(folder, 'diff', '--numstat', '--no-renames', `${fix.sha}~1`, fix.sha, '--', ...fix.source).trim().split('\n')
-  return { ...fix, lines: rows.reduce((sum, row) => sum + row.split('\t').slice(0, 2).reduce((a, n) => a + (Number(n) || 0), 0), 0) }
+  return { ...fix, comment: added.some((l) => explains(l.slice(1))), lines: rows.reduce((sum, row) => sum + row.split('\t').slice(0, 2).reduce((a, n) => a + (Number(n) || 0), 0), 0) }
 }
 
 /** Always the same order for the same commits, and an order that has nothing to do with date or library. */

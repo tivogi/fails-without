@@ -1,62 +1,69 @@
-[
- {
-  "id": "photo",
-  "library": "h3js/h3",
-  "fix": "0835b7da1348ce02c736dc0c1d6f195ecba4d32c",
-  "file": "src/utils/internal/mime.ts",
-  "context": 1,
-  "test": {
-   "file": "test/static.test.ts",
-   "from": "resolves the MIME type of an uppercase extension",
-   "lines": 4
-  },
-  "bug": {
-   "en": "A photo called IMG_0001.JPG was sent without saying that it was a photo.",
-   "es": "Una foto llamada IMG_0001.JPG se enviaba sin decir que era una foto."
-  },
-  "why": {
-   "en": "",
-   "es": ""
-  }
+{
+ "twice": {
+  "fix": "15219ab519f155d68f94d5f40bcc37ce9fd92c7c",
+  "file": "packages-presets/transformer-directives/src/apply.ts",
+  "line": "if (!target[2].includes(item[2]))"
  },
- {
-  "id": "card",
-  "library": "open-circle/valibot",
-  "fix": "8d7bd756046babf29ca825d66f855bc522b5cadc",
-  "file": "library/src/actions/creditCard/creditCard.ts",
-  "context": 1,
-  "test": {
-   "file": "library/src/actions/creditCard/creditCard.test.ts",
-   "from": "for Discover",
-   "lines": 9
+ "examples": [
+  {
+   "id": "photo",
+   "library": "h3js/h3",
+   "fix": "0835b7da1348ce02c736dc0c1d6f195ecba4d32c",
+   "file": "src/utils/internal/mime.ts",
+   "context": 1,
+   "test": {
+    "file": "test/static.test.ts",
+    "from": "resolves the MIME type of an uppercase extension",
+    "lines": 4
+   },
+   "bug": {
+    "en": "A photo called IMG_0001.JPG was sent without saying that it was a photo.",
+    "es": "Una foto llamada IMG_0001.JPG se enviaba sin decir que era una foto."
+   },
+   "why": {
+    "en": "",
+    "es": ""
+   }
   },
-  "bug": {
-   "en": "Discover cards that start with 644 to 649 were rejected.",
-   "es": "Las tarjetas Discover que empiezan con 644 a 649 se rechazaban."
+  {
+   "id": "card",
+   "library": "open-circle/valibot",
+   "fix": "8d7bd756046babf29ca825d66f855bc522b5cadc",
+   "file": "library/src/actions/creditCard/creditCard.ts",
+   "context": 1,
+   "test": {
+    "file": "library/src/actions/creditCard/creditCard.test.ts",
+    "from": "for Discover",
+    "lines": 9
+   },
+   "bug": {
+    "en": "Discover cards that start with 644 to 649 were rejected.",
+    "es": "Las tarjetas Discover que empiezan con 644 a 649 se rechazaban."
+   },
+   "why": {
+    "en": "The list has two cards that start with 644 and 649, and those are the ones that the old line rejects.",
+    "es": "La lista tiene dos tarjetas que empiezan con 644 y 649, que son las que la línea vieja rechaza."
+   }
   },
-  "why": {
-   "en": "The list has two cards that start with 644 and 649, and those are the ones that the old line rejects.",
-   "es": "La lista tiene dos tarjetas que empiezan con 644 y 649, que son las que la línea vieja rechaza."
+  {
+   "id": "origin",
+   "library": "h3js/h3",
+   "fix": "badc762899af14ec024ee18dd2cc930bfb97e160",
+   "file": "src/utils/internal/cors.ts",
+   "context": 1,
+   "test": {
+    "file": "test/unit/cors.test.ts",
+    "from": "checks stateful origin regexes consistently",
+    "lines": 9
+   },
+   "bug": {
+    "en": "With some patterns, a site that was allowed got rejected every second time.",
+    "es": "Con algunos patrones, un sitio permitido se rechazaba una vez de cada dos."
+   },
+   "why": {
+    "en": "A pattern with the g flag remembers where it stopped. The test asks twice in a row, so the second answer gives it away.",
+    "es": "Un patrón con la opción g recuerda dónde se quedó. El test pregunta dos veces seguidas, y la segunda respuesta lo delata."
+   }
   }
- },
- {
-  "id": "origin",
-  "library": "h3js/h3",
-  "fix": "badc762899af14ec024ee18dd2cc930bfb97e160",
-  "file": "src/utils/internal/cors.ts",
-  "context": 1,
-  "test": {
-   "file": "test/unit/cors.test.ts",
-   "from": "checks stateful origin regexes consistently",
-   "lines": 9
-  },
-  "bug": {
-   "en": "With some patterns, a site that was allowed got rejected every second time.",
-   "es": "Con algunos patrones, un sitio permitido se rechazaba una vez de cada dos."
-  },
-  "why": {
-   "en": "A pattern with the g flag remembers where it stopped. The test asks twice in a row, so the second answer gives it away.",
-   "es": "Un patrón con la opción g recuerda dónde se quedó. El test pregunta dos veces seguidas, y la segunda respuesta lo delata."
-  }
- }
-]
+ ]
+}

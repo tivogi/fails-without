@@ -19,8 +19,8 @@ export interface Change {
   exampleAt: string
 }
 
-/** Around 30,000 tokens. */
-const MOST_CHARS = 120_000
+/** Around 20,000 tokens. */
+const MOST_CHARS = 80_000
 const EXAMPLE_LINES = 150
 
 /** The files of the project that a file imports. */

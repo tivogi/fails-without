@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import type { Fix } from './collect.ts'
 import type { Looked, Origin, Setup } from './origins.ts'
 
-/** The same bug as it really arrived, as many exams make it, and already corrected. */
+/** The same bug as it really arrived, as some exams make it, and already corrected. */
 export type Form = 'natural' | 'reversed' | 'clean'
 
 export interface Case {
@@ -58,7 +58,7 @@ export function choose(origins: Origin[], fixes: Map<string, Fix>): Case[] {
 /** The files of the change with the bug already corrected. No commit has them, so git makes them without touching the disk. */
 export function corrected(repo: string, one: Pick<Case, 'fix' | 'origin' | 'fixSource'>): string {
   const folder = mkdtempSync(join(tmpdir(), 'fails-without-'))
-  const git = (args: string[], input = '') => execFileSync('git', args, { cwd: repo, encoding: 'utf8', input, maxBuffer: 1 << 28, env: { ...process.env, GIT_INDEX_FILE: join(folder, 'index') } })
+  const git = (args: string[], input = '') => execFileSync('git', args, { cwd: repo, encoding: 'utf8', input, maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, GIT_INDEX_FILE: join(folder, 'index') } })
   try {
     git(['read-tree', one.origin])
     git(['apply', '--cached', '--3way', '--whitespace=nowarn', '-'], git(['diff', '--binary', '--no-renames', '--no-ext-diff', '--no-color', `${one.fix}~1`, one.fix, '--', ...one.fixSource]))

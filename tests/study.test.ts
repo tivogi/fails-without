@@ -5,6 +5,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { sameWhenRun } from '../study/people.ts'
 import { Budget } from '../study/lib/budget.ts'
 import { Journal } from '../study/lib/journal.ts'
+import { explains } from '../study/collect.ts'
 import { imported, prompt, view } from '../study/view.ts'
 import { Repo } from './repo.ts'
 
@@ -70,3 +71,12 @@ describe('what the model sees', () => {
     expect(imported('src/a.ts', "import './x'; export * from './y'; const z = require('../z.js'); import q from 'q'", has)).toEqual(['src/x.ts', 'src/y/index.ts', 'z.js'])
   })
 })
+
+it.each([
+  ['  // a plain check drops `width:100%;` when it is inside another', true],
+  [' * Each copy is made from the previous one', true],
+  ['  // eslint-disable-next-line no-unsafe-regex -- it is a false positive', false],
+  [' * @param max - The maximum number of items to keep', false],
+  ['  // TODO', false],
+  ['  const a = 1 // and why it is one and not two', false],
+])('a comment that explains: %s', (line, yes) => expect(explains(line)).toBe(yes))

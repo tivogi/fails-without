@@ -7,9 +7,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { git } from '../src/git.ts'
 import type { Answered } from './ask.ts'
+import type { Looked, Origin } from './origins.ts'
 import type { Answer } from './people.ts'
 import type { Proved } from './prove.ts'
-import type { Example } from '../web/src/example.ts'
+import type { Example, Rows, Twice } from '../web/src/example.ts'
 
 interface Chosen extends Pick<Example, 'bug' | 'why'> {
   id: string
@@ -42,13 +43,27 @@ function cut(text: string, from: string, count: number): string {
   return flush(all.slice(start, start + count)).join('\n')
 }
 
+/** One file of a change, as rows. `hunk` is for when the change has several pieces and only one matters. */
+function rows(repo: string, before: string, after: string, file: string, context: number, hunk?: number): Rows {
+  const hunks = git(repo, 'diff', `-U${context}`, '--no-ext-diff', '--no-color', before, after, '--', file).split(/^@@.*\n/m).slice(1)
+  const raw = (hunk === undefined ? hunks.join('') : hunks[hunk]!).trimEnd().split('\n').filter((l) => !l.startsWith('\\'))
+  const plain = flush(raw.map((l) => l.slice(1)))
+  return raw.map((l, i) => [l[0] === '+' ? '+' : l[0] === '-' ? '-' : '=', plain[i]!])
+}
+
+function twice({ fix, file, line }: { fix: string; file: string; line: string }, origins: Origin[]): Twice {
+  const o = origins.find((o) => o.fix === fix)!
+  const repo = history(o.library)
+  const side = (sha: string, before: string, after: string) => ({ url: `https://github.com/${o.library}/commit/${sha}`, date: git(repo, 'show', '-s', '--format=%cs', sha).trim(), rows: rows(repo, before, after, file, 3) })
+  const made = { library: o.library, file, line, natural: side(o.origin, `${o.origin}~1`, o.origin), reversed: side(fix, fix, `${fix}~1`) }
+  for (const form of [made.natural, made.reversed]) if (form.rows.filter(([what, text]) => what === '+' && text.trim() === line).length !== 1) throw new Error(`"${line}" is not once in each form`)
+  return made
+}
+
 function example(chosen: Chosen, people: Map<string, Answer>, model: Map<string, Answered>, proofs: Map<string, Proved>): Example {
   const { id, library, fix, file, context, hunk = 0, test, bug, why } = chosen
   const repo = history(library)
-  const hunks = git(repo, 'diff', `-U${context}`, '--no-ext-diff', '--no-color', `${fix}~1`, fix, '--', file).split(/^@@.*\n/m).slice(1)
-  const rows = hunks[hunk]!.trimEnd().split('\n').filter((l) => !l.startsWith('\\'))
-  const plain = flush(rows.map((l) => l.slice(1)))
-  const code = rows.map((l, i): Example['code'][number] => [l[0] === '+' ? '+' : l[0] === '-' ? '-' : '=', plain[i]!])
+  const code = rows(repo, `${fix}~1`, fix, file, context, hunk)
   const shown = { id, library, url: `https://github.com/${library}/commit/${fix}`, file, code, bug, why }
   if ('key' in test) {
     const answered = model.get(test.key)!
@@ -63,7 +78,8 @@ if (import.meta.main) {
   const people = new Map(lines<Answer>('people.jsonl').map((a) => [a.sha, a]))
   const model = new Map(lines<Answered>('journal.jsonl').map((a) => [a.key, a]))
   const proofs = new Map(lines<Proved>('proofs.jsonl').map((p) => [p.key, p]))
-  const chosen = JSON.parse(readFileSync(at('./examples.json'), 'utf8')) as Chosen[]
+  const origins = lines<Looked>('origins.jsonl').flatMap((l) => l.origin ?? [])
+  const chosen = JSON.parse(readFileSync(at('./examples.json'), 'utf8')) as { twice: Parameters<typeof twice>[0]; examples: Chosen[] }
   const results = JSON.parse(readFileSync(at('./results.json'), 'utf8')) as object
-  writeFileSync(at('../web/src/data.json'), JSON.stringify({ results, examples: chosen.map((c) => example(c, people, model, proofs)) }, null, 1) + '\n')
+  writeFileSync(at('../web/src/data.json'), JSON.stringify({ results, twice: twice(chosen.twice, origins), examples: chosen.examples.map((c) => example(c, people, model, proofs)) }, null, 1) + '\n')
 }

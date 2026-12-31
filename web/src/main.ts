@@ -2,13 +2,14 @@ import '@fontsource-variable/red-hat-display/wght.css'
 import '@fontsource-variable/red-hat-text/wght.css'
 import '@fontsource-variable/red-hat-mono/wght.css'
 import './styles.css'
-import type { Example } from './example.ts'
+import type { Example, Twice } from './example.ts'
 import { bench } from './bench.ts'
 import { COPY, type Language } from './copy.ts'
 import data from './data.json'
 import { h } from './html.ts'
 import { rounds } from './rounds.ts'
 import { people, use } from './sections.ts'
+import { twice } from './twice.ts'
 
 const REPO = 'https://github.com/tivogi/fails-without'
 const asked = new URLSearchParams(location.search).get('l')
@@ -40,6 +41,7 @@ function render(): void {
           h('p', { class: 'lead' }, t.lead(n(data.results.people.pool.fixes), 17)),
           h('p', {}, t.hero)),
         first.element),
+      twice(data.twice as Twice, data.results.people.comments, t, language, n),
       people(data.results.people.pool, t, n),
       rounds(examples.slice(1), t, language, n),
       use(t)),

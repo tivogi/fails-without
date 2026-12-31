@@ -55,6 +55,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 section + section { padding-block: clamp(2.5rem, 7vh, 4.5rem); border-top: 1px solid var(--line); }
 .measure { max-width: 42rem; }
+.twice, .pair, .made { display: grid; gap: 1.5rem; min-width: 0; }
+.pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem clamp(1rem, 3vw, 2.5rem); }
+.made { align-self: start; position: sticky; top: 1rem; gap: 1rem; }
+.made h3 { margin-top: 1.5rem; }
+.note { display: block; }
+.diff .code { padding-inline: 0; font-size: 0.75rem; line-height: 1.5; }
+.line { display: block; padding: 0 1.1rem 0 2.3rem; text-indent: -1.2rem; }
+.added { background: #dcefe5; }
+.gone { background: #f8dfe2; }
+.culprit { transition: background-color 0.2s, color 0.2s; }
+[data-shown='yes'] .culprit { background: var(--ink); color: #fff; }
+
 .people { display: grid; gap: 1.25rem; }
 .field { display: grid; grid-template-columns: repeat(auto-fill, 0.5rem); gap: 0.2rem; margin-block: 0.5rem; }
 .people i { display: block; width: 0.5rem; height: 0.5rem; border-radius: 1px; background: var(--good); opacity: 0.55; }
@@ -85,8 +97,10 @@ h3 { margin: 0; font: 750 1.6rem/1.2 'Red Hat Display Variable', sans-serif; }
 footer { width: min(76rem, 100% - 2 * clamp(1.1rem, 4vw, 3rem)); margin-inline: auto; padding-block: 2rem 3rem; color: var(--soft); font-size: 0.9375rem; }
 
 @media (max-width: 60rem) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .made { position: static; order: -1; }
   .use { grid-template-columns: minmax(0, 1fr); }
   .opening { grid-template-columns: minmax(0, 1fr); }
   .code { font-size: 0.8125rem; }
 }
-@media (prefers-reduced-motion: reduce) { .row { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .row, .culprit { transition: none; } }

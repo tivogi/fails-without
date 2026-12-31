@@ -12,7 +12,8 @@ for (const [name, width, height] of [['wide', 1366, 900], ['phone', 390, 844]] a
     await page.evaluate(() => document.fonts.ready)
     await page.screenshot({ path: `${out}/${name}-${language}.png` })
     if (language === 'es') {
-      await page.locator('.rounds').scrollIntoViewIfNeeded()
+      await page.click('.twice .main')
+      await page.locator('.twice').screenshot({ path: `${out}/${name}-twice.png` })
       await page.locator('.rounds').screenshot({ path: `${out}/${name}-round.png` })
       await page.click('.opening .main')
       await page.click('.ask .main')

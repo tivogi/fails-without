@@ -39,6 +39,8 @@ export function people(fixes: Fix[], answers: Map<string, Answer>) {
     sample: of(sample),
     pool: of(fixes),
     ai: of(fixes.filter((f) => f.ai)),
+    // Of the fixes with a test that catches the bug, the ones that exams are made of.
+    comments: { fixes: fixes.filter((f) => answers.get(f.sha)?.verdict === 'catches').length, explained: fixes.filter((f) => f.comment && answers.get(f.sha)?.verdict === 'catches').length },
     first: { decided: first.length, passesAnyway: firstAnyway, leads: first.length > 0 && firstAnyway / first.length >= LEADS },
     passesAnyway: fixes.filter((f) => { const a = answers.get(f.sha); return a && settled(a) === 'passes-anyway' }).map(({ library, sha, subject }) => ({ library, sha, subject })),
   }

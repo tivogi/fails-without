@@ -38,6 +38,10 @@
     "Its tests belong to several packages.": 6
    }
   },
+  "comments": {
+   "fixes": 868,
+   "explained": 577
+  },
   "first": {
    "decided": 60,
    "passesAnyway": 1,
