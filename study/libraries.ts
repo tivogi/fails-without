@@ -13,7 +13,7 @@ const any = /./
 const packages = (more = 'src') => new RegExp(`^packages/[^/]+/(${more})/`)
 export const LIBRARIES: Library[] = [
   { repo: 'honojs/hono', head: '62afa2ad9d617db720ba97a1bec20aa75116f615', source: /^src\//, tests: /^src\// },
-  { repo: 'toss/es-toolkit', head: '51282f4930b90a2058af8e3bcccd8d921f1914e7', source: /src\//, tests: any },
+  { repo: 'nitrojs/nitro', head: '4d16db2c84584191a428f22fb3c6750e1b246565', source: /^src\//, tests: /unit/ },
   { repo: 'open-circle/valibot', head: '80bf019bae6d60ddf3325678ea5278cfc3fe002c', source: /^(library|packages\/[^/]+)\/src\//, tests: any },
   { repo: 'h3js/h3', head: '238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e', source: /^src\//, tests: any },
   { repo: 'colinhacks/zod', head: '43ef1883df72bf73116cd49c5f9e5be057a6ced1', source: /^packages\/zod\/src\//, tests: any },

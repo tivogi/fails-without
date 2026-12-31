@@ -1,0 +1,31 @@
+name: fails-without
+description: Checks that the test of a fix fails without the fix
+branding: { icon: rewind, color: purple }
+inputs:
+  test:
+    description: How to run the tests. {tests} becomes the test files of the change, and {report} a file for a JUnit report
+    required: true
+  build:
+    description: What to run before the tests, in languages that compile
+  before:
+    description: The commit without the fix. By default, the base of the pull request, or the commit before a push
+  tests:
+    description: Which files are tests, as one glob, if their names are unusual
+runs:
+  using: composite
+  steps:
+    # Every value goes through the environment. Written inside the command, a branch or a title could run as code.
+    - shell: bash
+      env:
+        TEST: ${{ inputs.test }}
+        BUILD: ${{ inputs.build }}
+        BEFORE: ${{ inputs.before || github.event.pull_request.base.sha || github.event.before }}
+        TESTS: ${{ inputs.tests }}
+        TOOL: ${{ github.action_path }}/dist/fails-without.mjs
+      run: |
+        if [ "$GITHUB_EVENT_NAME" = pull_request ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
+          base=$(git rev-parse HEAD^1)   # GitHub checks out the pull request already merged: its first parent is the main branch
+        else
+          base=$(git merge-base "$BEFORE" HEAD 2>/dev/null || echo "$BEFORE")
+        fi
+        node "$TOOL" --test "$TEST" --build "$BUILD" --before "$base" --tests "$TESTS"

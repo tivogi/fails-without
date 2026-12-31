@@ -413,6 +413,19 @@
   "lines": 9
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "1496fcbda8e81ee2b5aa41b5eb0dd816d4075583",
+  "date": "2026-12-22T00:58:21+01:00",
+  "subject": "fix(prerender): do not crawl links with an uppercase file extension (#5326)",
+  "tests": [
+   "test/unit/prerender-utils.test.ts"
+  ],
+  "source": [
+   "src/prerender/utils.ts"
+  ],
+  "lines": 4
+ },
+ {
   "library": "TanStack/virtual",
   "sha": "14e885a82dab3ab6bba7e062c08b6d57a50db6ba",
   "date": "2026-12-30T07:18:30+01:00",
@@ -507,32 +520,6 @@
   "lines": 35
  },
  {
-  "library": "toss/es-toolkit",
-  "sha": "1a29971831a80a789f0a63da1fab504e03140202",
-  "date": "2026-12-22T01:17:38Z",
-  "subject": "fix[compat/clone, cloneDeep]: clone own enumerable properties of top-level functions (#2273)",
-  "tests": [
-   "benchmarks/bundle-size/clone.spec.ts",
-   "benchmarks/bundle-size/cloneDeep.spec.ts",
-   "benchmarks/bundle-size/find.spec.ts",
-   "benchmarks/bundle-size/findKey.spec.ts",
-   "benchmarks/bundle-size/isEqual.spec.ts",
-   "benchmarks/bundle-size/mapKeys.spec.ts",
-   "benchmarks/bundle-size/mapValues.spec.ts",
-   "benchmarks/bundle-size/merge.spec.ts",
-   "benchmarks/bundle-size/mergeWith.spec.ts",
-   "benchmarks/bundle-size/omit.spec.ts",
-   "src/compat/object/clone.spec.ts",
-   "src/compat/object/cloneDeep.spec.ts"
-  ],
-  "source": [
-   "src/compat/_internal/tags.ts",
-   "src/compat/object/clone.ts",
-   "src/compat/object/cloneDeepWith.ts"
-  ],
-  "lines": 36
- },
- {
   "library": "shikijs/shiki",
   "sha": "1a3a44d7c8b31d8634cf4f41840e9dd361b53a44",
   "date": "2026-12-29T11:58:32+09:00",
@@ -601,6 +588,21 @@
   "lines": 3
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "1c2ce35632bf113e5b216e9bd4737884a85a24d9",
+  "date": "2026-12-23T14:39:42+01:00",
+  "subject": "fix(netlify): respect redirect opt-outs and self-targets in `_redirects` (#5353)",
+  "tests": [
+   "test/unit/preset-route-config.test.ts"
+  ],
+  "source": [
+   "src/presets/_utils/routes.ts",
+   "src/presets/cloudflare/utils.ts",
+   "src/presets/netlify/utils.ts"
+  ],
+  "lines": 83
+ },
+ {
   "library": "immerjs/immer",
   "sha": "1d7a9ad7eeb4b4d2c6d3dcb872a3426f174194ac",
   "date": "2026-12-22T15:36:37Z",
@@ -666,20 +668,6 @@
    "src/adapters.ts"
   ],
   "lines": 29
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "1e9355d168ac6a3689f496c8041600735549070f",
-  "date": "2026-12-30T10:42:20+09:00",
-  "subject": "fix[isEqual]: compare map object keys by deep equality (#2274)",
-  "tests": [
-   "packages/es-toolkit/benchmarks/bundle-size/isEqual.spec.ts",
-   "packages/es-toolkit/src/compat/predicate/isEqual.spec.ts"
-  ],
-  "source": [
-   "packages/es-toolkit/src/compat/_internal/baseIsEqualWith.ts"
-  ],
-  "lines": 13
  },
  {
   "library": "open-circle/valibot",
@@ -917,6 +905,19 @@
   "lines": 14
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "292512c224045663bf86d657ce944e8788309b74",
+  "date": "2026-12-21T12:32:36Z",
+  "subject": "fix(dev): only treat direct loopback requests as local",
+  "tests": [
+   "test/unit/dev-local-request.test.ts"
+  ],
+  "source": [
+   "src/dev/_request.ts"
+  ],
+  "lines": 35
+ },
+ {
   "library": "vitejs/vite",
   "sha": "2931c57098f45865f488d5a1eb2cbca912834a28",
   "date": "2026-12-14T16:56:14+09:00",
@@ -994,6 +995,21 @@
    "lib/utils.js"
   ],
   "lines": 12
+ },
+ {
+  "library": "nitrojs/nitro",
+  "sha": "2caab60acafbe1fc8165008a6fadfeeeb0a08872",
+  "date": "2026-12-23T18:31:21+01:00",
+  "subject": "fix(vite): deny serving the merged wrangler config in dev (#5358)",
+  "tests": [
+   "test/unit/vite-fs-deny.test.ts"
+  ],
+  "source": [
+   "src/build/vite/_fs-deny.ts",
+   "src/dev/runner-deps.ts",
+   "src/utils/wrangler.ts"
+  ],
+  "lines": 15
  },
  {
   "library": "statelyai/xstate",
@@ -1313,6 +1329,19 @@
   "lines": 10
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "42f367a4373a4b69b11223e73f687e74e5bc31d6",
+  "date": "2026-12-25T14:39:30+01:00",
+  "subject": "fix(cloudflare): limit name dedupe to binding lists (#5359)",
+  "tests": [
+   "test/unit/cloudflare.utils.test.ts"
+  ],
+  "source": [
+   "src/presets/cloudflare/utils.ts"
+  ],
+  "lines": 9
+ },
+ {
   "library": "vuejs/core",
   "sha": "436a48c8be72ea361df1126525dfb09e9a01efa4",
   "date": "2026-12-24T11:34:59+08:00",
@@ -1354,20 +1383,6 @@
   "lines": 37
  },
  {
-  "library": "toss/es-toolkit",
-  "sha": "44dcdb8a6383524edbeb4e2d6ab6a58714e7495c",
-  "date": "2026-12-30T10:46:50+09:00",
-  "subject": "fix[compat/truncate]: count emoji sequences as one character like Lodash (#2209)",
-  "tests": [
-   "packages/es-toolkit/benchmarks/bundle-size/truncate.spec.ts",
-   "packages/es-toolkit/src/compat/string/truncate.spec.ts"
-  ],
-  "source": [
-   "packages/es-toolkit/src/compat/string/truncate.ts"
-  ],
-  "lines": 9
- },
- {
   "library": "immerjs/immer",
   "sha": "45a52a771c8c09db66bee3902134fafb0f393557",
   "date": "2026-11-26T20:24:34+01:00",
@@ -1379,19 +1394,6 @@
    "src/core/finalize.ts"
   ],
   "lines": 24
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "4659997c15ac9cff59be1b3fcc0be8381a6ea2b0",
-  "date": "2026-12-17T00:59:24Z",
-  "subject": "fix[allKeyed]: preserve enumerable symbol keys (#2252)",
-  "tests": [
-   "src/promise/allKeyed.spec.ts"
-  ],
-  "source": [
-   "src/promise/allKeyed.ts"
-  ],
-  "lines": 8
  },
  {
   "library": "vitejs/vite",
@@ -1584,22 +1586,6 @@
   "lines": 7
  },
  {
-  "library": "toss/es-toolkit",
-  "sha": "5216bb181a803fe46af5dc2848c19463cd6e7067",
-  "date": "2026-12-15T09:25:14+09:00",
-  "subject": "fix(compat/assignWith, compat/assignInWith, compat/extendWith): preserve null customizer results (#2207)",
-  "tests": [
-   "src/compat/object/assignInWith.spec.ts",
-   "src/compat/object/assignWith.spec.ts",
-   "src/compat/object/extendWith.spec.ts"
-  ],
-  "source": [
-   "src/compat/object/assignInWith.ts",
-   "src/compat/object/assignWith.ts"
-  ],
-  "lines": 6
- },
- {
   "library": "honojs/hono",
   "sha": "528c479b63adac93f403633915be864ea9a80626",
   "date": "2026-12-10T14:34:41+09:00",
@@ -1668,6 +1654,19 @@
   "lines": 122
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "53b2aba7ee49206d5942061893dd5740ad6dcb4a",
+  "date": "2026-12-22T16:56:02+01:00",
+  "subject": "fix(tasks): settle all cron tasks before reporting failures (#5314)",
+  "tests": [
+   "test/unit/task.test.ts"
+  ],
+  "source": [
+   "src/runtime/internal/task.ts"
+  ],
+  "lines": 30
+ },
+ {
   "library": "vuejs/core",
   "sha": "54e0dd633b957f8008bf83671728b00f39a26f73",
   "date": "2026-12-30T08:55:06+08:00",
@@ -1706,19 +1705,6 @@
    "packages-integrations/language-server/src/server.ts"
   ],
   "lines": 38
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "566a9f54a77fc57b69c1a3e04f2fbe937713fa69",
-  "date": "2026-12-15T09:24:36+09:00",
-  "subject": "fix(compat/conformsTo): invoke predicates in reverse key order (#2206)",
-  "tests": [
-   "src/compat/predicate/conformsTo.spec.ts"
-  ],
-  "source": [
-   "src/compat/predicate/conformsTo.ts"
-  ],
-  "lines": 2
  },
  {
   "library": "reduxjs/redux-toolkit",
@@ -1902,21 +1888,6 @@
   "lines": 39
  },
  {
-  "library": "toss/es-toolkit",
-  "sha": "66ef48a28b5dad4e054d0ced542b7214abe01375",
-  "date": "2026-12-21T01:10:06Z",
-  "subject": "fix[pad, padStart, padEnd]: preserve Unicode symbols in compat padding (#2282)",
-  "tests": [
-   "src/compat/string/pad.spec.ts",
-   "src/compat/string/padEnd.spec.ts",
-   "src/compat/string/padStart.spec.ts"
-  ],
-  "source": [
-   "src/compat/_internal/createPadding.ts"
-  ],
-  "lines": 10
- },
- {
   "library": "shikijs/shiki",
   "sha": "6731c9449bf0e87398fdcb706f00e0a20f6990cb",
   "date": "2026-12-21T10:00:27+09:00",
@@ -1975,22 +1946,6 @@
   "lines": 54
  },
  {
-  "library": "toss/es-toolkit",
-  "sha": "6c285e1866940c52bef3b69db70cfc05cb20331b",
-  "date": "2026-12-15T09:26:21+09:00",
-  "subject": "fix[isEqual, isEqualWith]: compare the bytes of DataViews (#2267)",
-  "tests": [
-   "benchmarks/bundle-size/isEqual.spec.ts",
-   "src/compat/predicate/isEqual.spec.ts",
-   "src/predicate/isEqual.spec.ts"
-  ],
-  "source": [
-   "src/compat/_internal/baseIsEqualWith.ts",
-   "src/predicate/isEqualWith.ts"
-  ],
-  "lines": 4
- },
- {
   "library": "statelyai/xstate",
   "sha": "6cfa774493f0fcd82e59fc64726bf42cd197fca8",
   "date": "2026-12-05T14:57:54+01:00",
@@ -2004,6 +1959,19 @@
   "lines": 21
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "6d8bef6bcd67d19cdf56889ee54717704c7a6f4c",
+  "date": "2026-12-11T19:15:35+01:00",
+  "subject": "fix(prerender): skip un-decodable links instead of failing build (#5284)",
+  "tests": [
+   "test/unit/prerender-utils.test.ts"
+  ],
+  "source": [
+   "src/prerender/utils.ts"
+  ],
+  "lines": 22
+ },
+ {
   "library": "shikijs/shiki",
   "sha": "6da1aafc4af9ece6ad98299d2484b71d4a900159",
   "date": "2026-12-21T10:42:31+09:00",
@@ -2015,20 +1983,6 @@
    "packages/rehype/src/core.ts"
   ],
   "lines": 27
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "6e40480fd01c74b5568bd0a36ba4a7d5d8abcdd2",
-  "date": "2026-12-16T07:30:51Z",
-  "subject": "fix[cloneDeep]: preserve lastModified when cloning a File (#2270)",
-  "tests": [
-   "benchmarks/bundle-size/cloneDeep.spec.ts",
-   "tests/browser-compat/manual-cases.mjs"
-  ],
-  "source": [
-   "src/object/cloneDeepWith.ts"
-  ],
-  "lines": 1
  },
  {
   "library": "ueberdosis/tiptap",
@@ -2262,31 +2216,6 @@
   "lines": 2
  },
  {
-  "library": "toss/es-toolkit",
-  "sha": "7b5a2957f99c556e0bba3181a0813b37af8f3544",
-  "date": "2026-12-29T09:23:59+09:00",
-  "subject": "fix[cloneDeep, cloneDeepWith]: skip __proto__ in the main library and keep it as an own key in compat (#2208)",
-  "tests": [
-   "packages/es-toolkit/benchmarks/bundle-size/cloneDeep.spec.ts",
-   "packages/es-toolkit/benchmarks/bundle-size/find.spec.ts",
-   "packages/es-toolkit/benchmarks/bundle-size/findKey.spec.ts",
-   "packages/es-toolkit/benchmarks/bundle-size/mapKeys.spec.ts",
-   "packages/es-toolkit/benchmarks/bundle-size/mapValues.spec.ts",
-   "packages/es-toolkit/benchmarks/bundle-size/merge.spec.ts",
-   "packages/es-toolkit/benchmarks/bundle-size/mergeWith.spec.ts",
-   "packages/es-toolkit/benchmarks/bundle-size/omit.spec.ts",
-   "packages/es-toolkit/src/compat/object/cloneDeep.spec.ts",
-   "packages/es-toolkit/src/compat/object/cloneDeepWith.spec.ts",
-   "packages/es-toolkit/src/object/cloneDeep.spec.ts",
-   "packages/es-toolkit/src/object/cloneDeepWith.spec.ts"
-  ],
-  "source": [
-   "packages/es-toolkit/src/compat/object/cloneDeepWith.ts",
-   "packages/es-toolkit/src/object/cloneDeepWith.ts"
-  ],
-  "lines": 9
- },
- {
   "library": "unocss/unocss",
   "sha": "7d915ba2e3f5863cf1b6d8a501be0ec613670707",
   "date": "2026-12-23T09:54:19Z",
@@ -2514,23 +2443,6 @@
   "lines": 2
  },
  {
-  "library": "toss/es-toolkit",
-  "sha": "84ae12b596ffd2460eddc4f9691fa4cb44d886e2",
-  "date": "2026-12-19T04:46:51Z",
-  "subject": "fix[percentile, median]: return NaN when the array contains NaN (#2279)",
-  "tests": [
-   "src/math/median.spec.ts",
-   "src/math/medianBy.spec.ts",
-   "src/math/percentile.spec.ts"
-  ],
-  "source": [
-   "src/math/median.ts",
-   "src/math/medianBy.ts",
-   "src/math/percentile.ts"
-  ],
-  "lines": 59
- },
- {
   "library": "unocss/unocss",
   "sha": "85ec6e51f17fd78ea22bc9db64d46cf6cb45bdb1",
   "date": "2026-12-23T02:51:33Z",
@@ -2569,26 +2481,6 @@
    "packages/toolkit/src/query/retry.ts"
   ],
   "lines": 7
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "8858353fefff7a8c39c63dfc0887827d168b2f7d",
-  "date": "2026-12-22T18:10:30+09:00",
-  "subject": "fix[countBy, groupBy, keyBy]: count Object.prototype keys correctly and skip __proto__ (#2288)",
-  "tests": [
-   "benchmarks/bundle-size/fp/countBy.spec.ts",
-   "benchmarks/bundle-size/fp/groupBy.spec.ts",
-   "benchmarks/bundle-size/fp/keyBy.spec.ts",
-   "src/array/countBy.spec.ts",
-   "src/array/groupBy.spec.ts",
-   "src/array/keyBy.spec.ts"
-  ],
-  "source": [
-   "src/array/countBy.ts",
-   "src/array/groupBy.ts",
-   "src/array/keyBy.ts"
-  ],
-  "lines": 28
  },
  {
   "library": "shikijs/shiki",
@@ -2754,23 +2646,6 @@
   "lines": 94
  },
  {
-  "library": "toss/es-toolkit",
-  "sha": "91d463c4a8cf1cc5d2e65eedcb16fbf6683faebc",
-  "date": "2026-12-20T23:05:14Z",
-  "subject": "fix[isEqual, isEqualWith]: compare Float16Arrays by their values (#2283)",
-  "tests": [
-   "benchmarks/bundle-size/isEqual.spec.ts",
-   "src/compat/predicate/isEqual.spec.ts",
-   "src/predicate/isEqual.spec.ts"
-  ],
-  "source": [
-   "src/compat/_internal/baseIsEqualWith.ts",
-   "src/compat/_internal/tags.ts",
-   "src/predicate/isEqualWith.ts"
-  ],
-  "lines": 5
- },
- {
   "library": "vuejs/core",
   "sha": "91eb69321f4477df46b605196b98c3dec0c0ff74",
   "date": "2026-12-24T10:19:49+08:00",
@@ -2849,20 +2724,6 @@
    "packages/query-persist-client-core/src/createPersister.ts"
   ],
   "lines": 75
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "94e87240ab449f32db99c1533d95f1c6e574d67d",
-  "date": "2026-12-23T02:33:56Z",
-  "subject": "fix[debounce]: keep calls made while the function is running (#2289)",
-  "tests": [
-   "benchmarks/bundle-size/debounce.spec.ts",
-   "src/function/debounce.spec.ts"
-  ],
-  "source": [
-   "src/function/debounce.ts"
-  ],
-  "lines": 10
  },
  {
   "library": "vuejs/router",
@@ -3062,6 +2923,19 @@
   "lines": 2
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "a0f320ccc7d49bc850b593bfbfb54d77592f8691",
+  "date": "2026-12-11T14:57:01+01:00",
+  "subject": "fix(routing): drop route handlers shadowed by the same pattern and method (#5124)",
+  "tests": [
+   "test/unit/routing.test.ts"
+  ],
+  "source": [
+   "src/routing.ts"
+  ],
+  "lines": 75
+ },
+ {
   "library": "cheeriojs/cheerio",
   "sha": "a0f3751dd8a8af02c504c63b96724d8cc3ab6c5e",
   "date": "2026-12-30T15:37:05Z",
@@ -3243,6 +3117,23 @@
   "lines": 11
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "ae53b09232e895a750b60bda2c51ec971fa104cd",
+  "date": "2026-12-23T18:09:45+01:00",
+  "subject": "fix(vercel): match runtime precedence of route rule headers (#5357)",
+  "tests": [
+   "test/unit/vercel-build-config.test.ts",
+   "test/unit/vercel-public-asset-routes.test.ts"
+  ],
+  "source": [
+   "src/presets/_utils/routes.ts",
+   "src/presets/vercel/build-config.ts",
+   "src/presets/vercel/headers.ts",
+   "src/presets/vercel/routes.ts"
+  ],
+  "lines": 173
+ },
+ {
   "library": "honojs/hono",
   "sha": "aeb5e626edf458862f2eb9f18d6154406e5c5ca6",
   "date": "2026-12-22T18:03:36+09:00",
@@ -3256,21 +3147,6 @@
    "src/jsx/streaming.ts"
   ],
   "lines": 18
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "af1ea6670796bdf8f3febc51f9b044de9e3f5aed",
-  "date": "2026-12-23T01:37:13Z",
-  "subject": "fix[xorBy, xorWith]: exclude values shared by non-adjacent arrays (#2290)",
-  "tests": [
-   "src/compat/array/xorBy.spec.ts",
-   "src/compat/array/xorWith.spec.ts"
-  ],
-  "source": [
-   "src/compat/array/xorBy.ts",
-   "src/compat/array/xorWith.ts"
-  ],
-  "lines": 58
  },
  {
   "library": "TanStack/query",
@@ -3297,30 +3173,6 @@
    "src/api/manipulation.ts"
   ],
   "lines": 22
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "b34f92c9bc0b7a185ade01fbe23cb5d6e916e37e",
-  "date": "2026-12-13T13:10:29+09:00",
-  "subject": "fix[compat/get, has, hasIn, unset, omit]: treat leading/trailing dots as deep paths (#2261)",
-  "tests": [
-   "benchmarks/bundle-size/find.spec.ts",
-   "benchmarks/bundle-size/findKey.spec.ts",
-   "benchmarks/bundle-size/mapKeys.spec.ts",
-   "benchmarks/bundle-size/mapValues.spec.ts",
-   "benchmarks/bundle-size/omit.spec.ts",
-   "benchmarks/bundle-size/zipObjectDeep.spec.ts",
-   "src/compat/_internal/isDeepKey.spec.ts",
-   "src/compat/object/get.spec.ts",
-   "src/compat/object/has.spec.ts",
-   "src/compat/object/hasIn.spec.ts",
-   "src/compat/object/omit.spec.ts",
-   "src/compat/object/unset.spec.ts"
-  ],
-  "source": [
-   "src/compat/_internal/isDeepKey.ts"
-  ],
-  "lines": 6
  },
  {
   "library": "TanStack/query",
@@ -3643,6 +3495,19 @@
   "lines": 6
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "be8324543cb9a3d6671b9bcb8700e3b6e75e1a01",
+  "date": "2026-12-11T14:54:12+01:00",
+  "subject": "fix(dev): propagate CSP script nonce to dev error recovery script (#5254)",
+  "tests": [
+   "test/unit/dev-error-recovery.test.ts"
+  ],
+  "source": [
+   "src/dev/_error-recovery.ts"
+  ],
+  "lines": 80
+ },
+ {
   "library": "honojs/hono",
   "sha": "c025533af04e8b6adcc288ef752bd71dfdb22760",
   "date": "2026-12-24T21:28:17+09:00",
@@ -3939,6 +3804,20 @@
   "lines": 52
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "ccf38e3662a2079a5ffeaaa83d42813c1eae12dd",
+  "date": "2026-12-23T14:16:14+01:00",
+  "subject": "fix(config): support inline objects and functions in `extends` (#4691)",
+  "tests": [
+   "test/unit/config-extends-inline.test.ts"
+  ],
+  "source": [
+   "src/config/loader.ts",
+   "src/types/config.ts"
+  ],
+  "lines": 12
+ },
+ {
   "library": "axios/axios",
   "sha": "cda0c4ef2b97aaeb4c0c2f8e164a8770d2bc6a34",
   "date": "2026-12-28T18:21:17+02:00",
@@ -3964,23 +3843,6 @@
    "src/utils/request.ts"
   ],
   "lines": 4
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "cf0808956ffa0cdcf3c2e41a9a4d4d1e072c96fe",
-  "date": "2026-12-12T16:34:18+09:00",
-  "subject": "fix[compat/debounce, compat/throttle]: handle undefined options the same as lodash (#2229)",
-  "tests": [
-   "benchmarks/bundle-size/debounce.spec.ts",
-   "benchmarks/bundle-size/throttle.spec.ts",
-   "src/compat/function/debounce.spec.ts",
-   "src/compat/function/throttle.spec.ts"
-  ],
-  "source": [
-   "src/compat/function/debounce.ts",
-   "src/compat/function/throttle.ts"
-  ],
-  "lines": 12
  },
  {
   "library": "TanStack/virtual",
@@ -4106,6 +3968,21 @@
   "lines": 43
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "d4b4512e2ab968f1f7fa36db05dcfc13b6c5190b",
+  "date": "2026-12-16T21:04:54+01:00",
+  "subject": "fix(vercel): keep `proxy: false` paths out of broader proxy rewrites (#5297)",
+  "tests": [
+   "test/unit/vercel-build-config.test.ts"
+  ],
+  "source": [
+   "src/presets/vercel/build-config.ts",
+   "src/presets/vercel/redirects.ts",
+   "src/presets/vercel/routes.ts"
+  ],
+  "lines": 122
+ },
+ {
   "library": "h3js/h3",
   "sha": "d5a452d978b930557efa67fa3f1cf7af8cf4e9d9",
   "date": "2026-12-15T12:09:07+01:00",
@@ -4144,6 +4021,19 @@
    "library/src/actions/checkItems/checkItemsAsync.ts"
   ],
   "lines": 15
+ },
+ {
+  "library": "nitrojs/nitro",
+  "sha": "d7c0b56f1fcdf31544d1d6699fd85501bdab6e33",
+  "date": "2026-12-19T00:54:03+01:00",
+  "subject": "fix(cloudflare): use pathe for generated wrangler config paths (#5291)",
+  "tests": [
+   "test/unit/cloudflare.utils.test.ts"
+  ],
+  "source": [
+   "src/presets/cloudflare/utils.ts"
+  ],
+  "lines": 3
  },
  {
   "library": "vuejs/router",
@@ -4252,6 +4142,19 @@
    "packages/router/src/experimental/scroll-restoration.ts"
   ],
   "lines": 31
+ },
+ {
+  "library": "nitrojs/nitro",
+  "sha": "dc2f23770606307dfc5f59e4e742f2213abfde61",
+  "date": "2026-12-11T14:35:49+01:00",
+  "subject": "fix(scan): ignore patterns outside the scan dir no longer crawl parent directories (#5278)",
+  "tests": [
+   "test/unit/scan-ignore.test.ts"
+  ],
+  "source": [
+   "src/scan.ts"
+  ],
+  "lines": 7
  },
  {
   "library": "ueberdosis/tiptap",
@@ -4390,32 +4293,6 @@
    "packages-presets/preset-wind4/src/rules/behaviors.ts"
   ],
   "lines": 4
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "e35be86add6cd61a22c134072f78914f6445c5ef",
-  "date": "2026-12-30T12:03:19+09:00",
-  "subject": "fix[round]: handle zero and extreme precisions without returning NaN (#2275)",
-  "tests": [
-   "packages/es-toolkit/src/math/round.spec.ts"
-  ],
-  "source": [
-   "packages/es-toolkit/src/math/round.ts"
-  ],
-  "lines": 9
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "e37c4e76296699ac43204c732acedf4cd23ad1ba",
-  "date": "2026-12-24T00:27:25Z",
-  "subject": "fix[exec]: keep the leading ./ of relative commands (#2296)",
-  "tests": [
-   "src/server/exec.spec.ts"
-  ],
-  "source": [
-   "src/server/exec.ts"
-  ],
-  "lines": 6
  },
  {
   "library": "h3js/h3",
@@ -4648,6 +4525,33 @@
   "lines": 2
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "f01cc0578452b05554aa756899221c77d1bca2b1",
+  "date": "2026-12-23T13:27:21+01:00",
+  "subject": "fix(externals): use file paths for `require()` of externals in dev and prerender (#5349)",
+  "tests": [
+   "test/unit/externals-require-dev.test.ts"
+  ],
+  "source": [
+   "src/build/plugins/externals.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "nitrojs/nitro",
+  "sha": "f0584283d15b758e8acbc4becb4fe70ef3bde577",
+  "date": "2026-12-21T12:32:36Z",
+  "subject": "fix(vite): deny nitro build output in dev server",
+  "tests": [
+   "test/unit/vite-fs-deny.test.ts"
+  ],
+  "source": [
+   "src/build/vite/_fs-deny.ts",
+   "src/build/vite/plugin.ts"
+  ],
+  "lines": 97
+ },
+ {
   "library": "open-circle/valibot",
   "sha": "f0614f224bdb9e8c7fd6616908ed5a9610853f87",
   "date": "2026-11-27T19:55:00-05:00",
@@ -4686,22 +4590,6 @@
    "packages/vite/src/node/plugins/oxc.ts"
   ],
   "lines": 4
- },
- {
-  "library": "toss/es-toolkit",
-  "sha": "f135f263f7a93eacc09ef6b6310b6b9cdde5add0",
-  "date": "2026-12-27T09:48:00+09:00",
-  "subject": "fix[compat/groupBy, compat/keyBy]: keep __proto__ as an own property (#2305)",
-  "tests": [
-   "packages/es-toolkit/src/compat/array/groupBy.spec.ts",
-   "packages/es-toolkit/src/compat/array/keyBy.spec.ts"
-  ],
-  "source": [
-   "packages/es-toolkit/src/compat/_internal/assignOwnValue.ts",
-   "packages/es-toolkit/src/compat/array/groupBy.ts",
-   "packages/es-toolkit/src/compat/array/keyBy.ts"
-  ],
-  "lines": 28
  },
  {
   "library": "vuejs/router",
@@ -4744,6 +4632,19 @@
    "src/core/current.ts"
   ],
   "lines": 9
+ },
+ {
+  "library": "nitrojs/nitro",
+  "sha": "f247103a3b6af17595e98036c8d08ed4db401fe9",
+  "date": "2026-12-25T16:04:16+01:00",
+  "subject": "fix(zephyr): resolve workerd entries and support static deploys (#5362)",
+  "tests": [
+   "test/unit/zephyr-preset.test.ts"
+  ],
+  "source": [
+   "src/presets/zephyr/preset.ts"
+  ],
+  "lines": 41
  },
  {
   "library": "TanStack/query",
@@ -4805,6 +4706,33 @@
   "lines": 35
  },
  {
+  "library": "nitrojs/nitro",
+  "sha": "f4a210d8afe6b5fcac3d6f89c45888424ffa743a",
+  "date": "2026-12-23T18:22:47+01:00",
+  "subject": "fix(cloudflare): merge wrangler configs before selecting the env in dev (#5356)",
+  "tests": [
+   "test/unit/cloudflare.utils.test.ts"
+  ],
+  "source": [
+   "src/dev/runner-deps.ts",
+   "src/presets/cloudflare/utils.ts"
+  ],
+  "lines": 43
+ },
+ {
+  "library": "nitrojs/nitro",
+  "sha": "f826d5af7aac773e3b5e3f35650a9888f71c34d0",
+  "date": "2026-12-23T12:00:41+01:00",
+  "subject": "fix(prerender): match every route with global and sticky `ignore` patterns (#5345)",
+  "tests": [
+   "test/unit/prerender-utils.test.ts"
+  ],
+  "source": [
+   "src/prerender/utils.ts"
+  ],
+  "lines": 2
+ },
+ {
   "library": "honojs/hono",
   "sha": "f8b1c11319ec7ff5843cd3967a51cc8a558d4bb1",
   "date": "2026-12-30T19:55:46+09:00",
@@ -4842,6 +4770,24 @@
    "library/src/regex.ts"
   ],
   "lines": 5
+ },
+ {
+  "library": "nitrojs/nitro",
+  "sha": "fb5dafe2bd0678fe972ee325b81159bdcd01925c",
+  "date": "2026-12-10T14:21:19+01:00",
+  "subject": "fix(assets): hash and serve public assets as streams so files over 2 GiB work (#5216)",
+  "tests": [
+   "test/unit/etag.test.ts",
+   "test/unit/public-assets.test.ts",
+   "test/unit/static-middleware.test.ts"
+  ],
+  "source": [
+   "src/build/virtual/public-assets.ts",
+   "src/build/virtual/server-assets.ts",
+   "src/runtime/internal/static.ts",
+   "src/utils/etag.ts"
+  ],
+  "lines": 59
  },
  {
   "library": "reduxjs/redux-toolkit",
