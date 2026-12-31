@@ -1,0 +1,92 @@
+:root {
+  --paper: #e3e8ef;
+  --sheet: #fbfcfe;
+  --line: #c3ccd9;
+  --ink: #10182f;
+  --soft: #4a556d;
+  --fix: #5a31d6;
+  --fix-wash: #ebe5ff;
+  --good: #0a7148;
+  --bad: #bb2338;
+  color-scheme: light;
+  font: 400 1.0625rem/1.55 'Red Hat Text Variable', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, figure, pre { margin: 0; }
+h1, h2, .name { font-family: 'Red Hat Display Variable', sans-serif; }
+h1 { font-size: clamp(2.25rem, 1.2rem + 3.4vw, 3.6rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.022em; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.3rem); font-weight: 750; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--fix); outline-offset: 3px; border-radius: 2px; }
+
+.top, main { width: min(76rem, 100% - 2 * clamp(1.1rem, 4vw, 3rem)); margin-inline: auto; }
+.top { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.1rem; }
+.name { font-weight: 750; margin-right: auto; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+.plain { background: none; border: 0; padding: 0.25rem 0; text-decoration: underline; text-underline-offset: 0.2em; }
+.main { padding: 0.8rem 1.4rem; border: 0; border-radius: 0.4rem; background: var(--fix); color: #fff; font-weight: 650; }
+.main:hover { background: #4a24bb; }
+
+.opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(1.5rem, 5vh, 3.5rem) clamp(2.5rem, 7vh, 4.5rem); }
+.words { display: grid; gap: 1.25rem; justify-items: start; }
+.lead { font-size: 1.2rem; line-height: 1.5; }
+
+/* The code is one long strip of paper, and the fix is a piece of it that can be pulled out. */
+.bench { display: grid; gap: 1rem; min-width: 0; }
+.sheet { min-width: 0; background: var(--sheet); border-radius: 0.4rem; }
+.sheet figcaption { padding: 0.7rem 1.1rem 0; color: var(--soft); font-size: 0.875rem; overflow-wrap: anywhere; }
+.sheet figcaption b { color: var(--ink); font-weight: 650; }
+.code { padding: 0.7rem 1.1rem 1.1rem; font: 450 0.875rem/1.65 'Red Hat Mono Variable', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.row { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.28s, transform 0.28s, opacity 0.2s; }
+.row > span { overflow: hidden; min-height: 0; padding-inline: 1.1rem; margin-inline: -1.1rem; }
+.fix > span { background: var(--fix); color: #fff; }
+.old > span { background: #dde2ea; }
+[data-fix='in'] .old, [data-fix='out'] .fix { grid-template-rows: 0fr; opacity: 0; }
+[data-fix='out'] .fix { transform: translateX(3rem); }
+
+.sheet.test { overflow: hidden; }
+.bench > .main { justify-self: start; }
+.result { margin-top: 0.7rem; padding: 0.6rem 1.1rem; background: var(--good); color: #fff; overflow-wrap: anywhere; }
+[data-test='fails'] .result { background: var(--bad); }
+
+section + section { padding-block: clamp(2.5rem, 7vh, 4.5rem); border-top: 1px solid var(--line); }
+.measure { max-width: 42rem; }
+.people { display: grid; gap: 1.25rem; }
+.field { display: grid; grid-template-columns: repeat(auto-fill, 0.5rem); gap: 0.2rem; margin-block: 0.5rem; }
+.people i { display: block; width: 0.5rem; height: 0.5rem; border-radius: 1px; background: var(--good); opacity: 0.55; }
+.people i.passed, .people i.broken { opacity: 1; background: var(--bad); }
+.people i.broken { background: var(--ink); }
+.key { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; max-width: 46rem; }
+.key li { display: grid; grid-template-columns: 0.5rem 1fr; gap: 0.8rem; }
+.key i { margin-top: 0.55em; }
+
+.rounds { display: grid; gap: 1.25rem; }
+.table { display: grid; gap: 1rem; margin-top: 0.75rem; }
+.bug { font-size: 1.2rem; line-height: 1.45; max-width: 46rem; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.verdict { flex: 1 1 24rem; max-width: 46rem; }
+@media (min-width: 60.01rem) {
+  .rounds .bench { grid-template: 'source test' auto 'ask ask' auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .rounds .source { grid-area: source; }
+  .rounds .test { grid-area: test; }
+  .rounds .ask { grid-area: ask; }
+}
+.end { display: grid; gap: 1rem; justify-items: start; }
+h3 { margin: 0; font: 750 1.6rem/1.2 'Red Hat Display Variable', sans-serif; }
+
+.use { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 4.5rem); }
+.use .words { align-content: start; }
+.commands { display: grid; gap: 1rem; min-width: 0; }
+.sheet.code { padding: 1rem 1.1rem; }
+footer { width: min(76rem, 100% - 2 * clamp(1.1rem, 4vw, 3rem)); margin-inline: auto; padding-block: 2rem 3rem; color: var(--soft); font-size: 0.9375rem; }
+
+@media (max-width: 60rem) {
+  .use { grid-template-columns: minmax(0, 1fr); }
+  .opening { grid-template-columns: minmax(0, 1fr); }
+  .code { font-size: 0.8125rem; }
+}
+@media (prefers-reduced-motion: reduce) { .row { transition: none; } }

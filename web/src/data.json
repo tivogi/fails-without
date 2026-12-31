@@ -1,0 +1,225 @@
+{
+ "results": {
+  "people": {
+   "sample": {
+    "fixes": 340,
+    "decided": 287,
+    "cannot-tell": 16,
+    "catches": 284,
+    "left-out": 31,
+    "passes-anyway": 3,
+    "leftOut": {
+     "It could not be installed.": 1,
+     "It only changes types or comments.": 12,
+     "Its tests belong to several packages.": 18
+    }
+   },
+   "pool": {
+    "fixes": 1091,
+    "decided": 859,
+    "cannot-tell": 110,
+    "catches": 853,
+    "does-not-load": 1,
+    "left-out": 107,
+    "passes-anyway": 5,
+    "leftOut": {
+     "It could not be installed.": 2,
+     "It only changes types or comments.": 44,
+     "Its tests belong to several packages.": 61
+    }
+   },
+   "ai": {
+    "fixes": 145,
+    "decided": 99,
+    "cannot-tell": 29,
+    "catches": 99,
+    "left-out": 12,
+    "leftOut": {
+     "It only changes types or comments.": 6,
+     "Its tests belong to several packages.": 6
+    }
+   },
+   "first": {
+    "decided": 60,
+    "passesAnyway": 1,
+    "leads": false
+   },
+   "passesAnyway": [
+    {
+     "library": "vuejs/router",
+     "sha": "0d48cbfb2cb55c5806fae90b1af1dd859c19ff62",
+     "subject": "fix(experimental): warn about non-array query values in resolve() (#3061)"
+    },
+    {
+     "library": "vitejs/vite",
+     "sha": "12bb28c22379c8d2fe90088fa0eefbfa2ab3fb80",
+     "subject": "fix(watcher): normalize file before root check in `ensureWatchedFile` (#23673)"
+    },
+    {
+     "library": "vitejs/vite",
+     "sha": "3567471998e3da315675086f44368e266c9c0e33",
+     "subject": "fix: preserve drive letter case in `safeRealpathSync` on Windows (#24146)"
+    },
+    {
+     "library": "vuejs/core",
+     "sha": "55482292bab0cdc8c30856e6bb8869b441e93a26",
+     "subject": "fix(runtime-core): avoid destructuring directive tuples to work around a Safari JIT bug (#16731)"
+    },
+    {
+     "library": "vitejs/vite",
+     "sha": "b59eb2e6a9d6296c934d781aac9a9b6bc0e7fc22",
+     "subject": "fix(scanner): don't scan a file twice on Windows when it is also an entry (#24481)"
+    }
+   ]
+  },
+  "origins": {
+   "looked": 0,
+   "proved": 0,
+   "withoutSuspects": 0,
+   "suspects": {}
+  },
+  "exam": {
+   "all": {
+    "bugs": 0,
+    "natural": {},
+    "reversed": {},
+    "pairs": {}
+   },
+   "broke": {
+    "bugs": 0,
+    "natural": {},
+    "reversed": {},
+    "pairs": {}
+   },
+   "arrivedBroken": {
+    "bugs": 0,
+    "natural": {},
+    "reversed": {},
+    "pairs": {}
+   },
+   "clean": {},
+   "rows": [],
+   "tokens": 0
+  }
+ },
+ "examples": [
+  {
+   "id": "photo",
+   "library": "h3js/h3",
+   "url": "https://github.com/h3js/h3/commit/0835b7da1348ce02c736dc0c1d6f195ecba4d32c",
+   "file": "src/utils/internal/mime.ts",
+   "code": [
+    [
+     "=",
+     "export function getType(ext: string | undefined): string | undefined {"
+    ],
+    [
+     "-",
+     "  return ext ? COMMON_MIME_TYPES[ext] : undefined;"
+    ],
+    [
+     "+",
+     "  return ext ? COMMON_MIME_TYPES[ext.toLowerCase()] : undefined;"
+    ],
+    [
+     "=",
+     "}"
+    ]
+   ],
+   "bug": {
+    "en": "A photo called IMG_0001.JPG was sent without saying that it was a photo.",
+    "es": "Una foto llamada IMG_0001.JPG se enviaba sin decir que era una foto."
+   },
+   "why": {
+    "en": "",
+    "es": ""
+   },
+   "test": {
+    "by": "people",
+    "file": "test/static.test.ts",
+    "code": "it(\"resolves the MIME type of an uppercase extension\", async () => {\n  const res = await t.fetch(\"/photos/IMG_0001.JPG\");\n  expect(res.headers.get(\"content-type\")).toBe(\"image/jpeg\");\n});"
+   },
+   "said": "expected null to be 'image/jpeg'"
+  },
+  {
+   "id": "card",
+   "library": "open-circle/valibot",
+   "url": "https://github.com/open-circle/valibot/commit/8d7bd756046babf29ca825d66f855bc522b5cadc",
+   "file": "library/src/actions/creditCard/creditCard.ts",
+   "code": [
+    [
+     "=",
+     "// Discover"
+    ],
+    [
+     "-",
+     "/^6(?:011|5\\d{2})\\d{12,15}$/u,"
+    ],
+    [
+     "+",
+     "/^6(?:011|4[4-9]\\d|5\\d{2})\\d{12,15}$/u,"
+    ],
+    [
+     "=",
+     "// JCB"
+    ]
+   ],
+   "bug": {
+    "en": "Discover cards that start with 644 to 649 were rejected.",
+    "es": "Las tarjetas Discover que empiezan con 644 a 649 se rechazaban."
+   },
+   "why": {
+    "en": "The list has two cards that start with 644 and 649, and those are the ones that the old line rejects.",
+    "es": "La lista tiene dos tarjetas que empiezan con 644 y 649, que son las que la línea vieja rechaza."
+   },
+   "test": {
+    "by": "people",
+    "file": "library/src/actions/creditCard/creditCard.test.ts",
+    "code": "test('for Discover', () => {\n  expectNoActionIssue(action, [\n    '6011111111111117',\n    '6011000990139424',\n    '6011981111111113',\n    '6445644564456445',\n    '6490000000000004',\n  ]);\n});"
+   },
+   "said": "expected { typed: true, …(2) } to strictly equal { typed: true, …(1) }"
+  },
+  {
+   "id": "origin",
+   "library": "h3js/h3",
+   "url": "https://github.com/h3js/h3/commit/badc762899af14ec024ee18dd2cc930bfb97e160",
+   "file": "src/utils/internal/cors.ts",
+   "code": [
+    [
+     "=",
+     "if (_origin instanceof RegExp) {"
+    ],
+    [
+     "-",
+     "  return _origin.test(origin);"
+    ],
+    [
+     "+",
+     "  // `search` ignores `lastIndex` (stateless for `/g` and `/y` regexes)"
+    ],
+    [
+     "+",
+     "  return origin.search(_origin) !== -1;"
+    ],
+    [
+     "=",
+     "}"
+    ]
+   ],
+   "bug": {
+    "en": "With some patterns, a site that was allowed got rejected every second time.",
+    "es": "Con algunos patrones, un sitio permitido se rechazaba una vez de cada dos."
+   },
+   "why": {
+    "en": "A pattern with the g flag remembers where it stopped. The test asks twice in a row, so the second answer gives it away.",
+    "es": "Un patrón con la opción g recuerda dónde se quedó. El test pregunta dos veces seguidas, y la segunda respuesta lo delata."
+   },
+   "test": {
+    "by": "people",
+    "file": "test/unit/cors.test.ts",
+    "code": "it.each([\"g\", \"y\"])(\"checks stateful origin regexes consistently (%s)\", (flags) => {\n  const regex = new RegExp(\"^https://example\\\\.com$\", flags);\n  const options: CorsOptions = { origin: [regex] };\n  regex.lastIndex = 2;\n  expect(isCorsOriginAllowed(\"https://example.com\", options)).toBe(true);\n  expect(isCorsOriginAllowed(\"https://example.com\", options)).toBe(true);\n  expect(isCorsOriginAllowed(\"https://other.com\", options)).toBe(false);\n  expect(regex.lastIndex).toBe(2);\n});"
+   },
+   "said": "expected false to be true"
+  }
+ ]
+}

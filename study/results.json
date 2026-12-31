@@ -27,6 +27,17 @@
     "Its tests belong to several packages.": 61
    }
   },
+  "ai": {
+   "fixes": 145,
+   "decided": 99,
+   "cannot-tell": 29,
+   "catches": 99,
+   "left-out": 12,
+   "leftOut": {
+    "It only changes types or comments.": 6,
+    "Its tests belong to several packages.": 6
+   }
+  },
   "first": {
    "decided": 60,
    "passesAnyway": 1,

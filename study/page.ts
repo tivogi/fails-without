@@ -9,8 +9,9 @@ import { git } from '../src/git.ts'
 import type { Answered } from './ask.ts'
 import type { Answer } from './people.ts'
 import type { Proved } from './prove.ts'
+import type { Example } from '../web/src/example.ts'
 
-interface Chosen {
+interface Chosen extends Pick<Example, 'bug' | 'why'> {
   id: string
   library: string
   fix: string
@@ -21,18 +22,6 @@ interface Chosen {
   /** A test of the project, or one that the model wrote. */
   test: { file: string; from: string; lines: number } | { key: string; from: string; lines: number }
 }
-export interface Example {
-  id: string
-  library: string
-  url: string
-  file: string
-  /** Each line with what the fix did to it: kept it, took it out or added it. */
-  code: ['=' | '-' | '+', string][]
-  test: { by: 'people' | 'model'; file: string; code: string }
-  /** What the test runner said without the fix. Nothing when the test passed anyway. */
-  said: string
-}
-
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 const lines = <T>(name: string): T[] => (existsSync(at(`./data/${name}`)) ? readFileSync(at(`./data/${name}`), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T) : [])
 
@@ -54,13 +43,13 @@ function cut(text: string, from: string, count: number): string {
 }
 
 function example(chosen: Chosen, people: Map<string, Answer>, model: Map<string, Answered>, proofs: Map<string, Proved>): Example {
-  const { id, library, fix, file, context, hunk = 0, test } = chosen
+  const { id, library, fix, file, context, hunk = 0, test, bug, why } = chosen
   const repo = history(library)
   const hunks = git(repo, 'diff', `-U${context}`, '--no-ext-diff', '--no-color', `${fix}~1`, fix, '--', file).split(/^@@.*\n/m).slice(1)
   const rows = hunks[hunk]!.trimEnd().split('\n').filter((l) => !l.startsWith('\\'))
   const plain = flush(rows.map((l) => l.slice(1)))
   const code = rows.map((l, i): Example['code'][number] => [l[0] === '+' ? '+' : l[0] === '-' ? '-' : '=', plain[i]!])
-  const shown = { id, library, url: `https://github.com/${library}/commit/${fix}`, file, code }
+  const shown = { id, library, url: `https://github.com/${library}/commit/${fix}`, file, code, bug, why }
   if ('key' in test) {
     const answered = model.get(test.key)!
     const proof = proofs.get(test.key)!

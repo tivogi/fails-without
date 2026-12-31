@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const PARTS = {
   tool: { folder: '.', run: ['npm run types', 'npm run lint', 'npm test', 'npm run build', 'git diff --exit-code --stat -- dist'] },
+  web: { folder: 'web', run: ['npm run lint', 'npm run build', 'npm run e2e'] },
 }
 
 const asked = process.argv.slice(2)
