@@ -11,11 +11,11 @@ it('reads passed, failed, error and skipped, and is not fooled by text', () => {
     <testcase name="table"><failure/></testcase><testcase name="table"/>
   </testsuite></testsuites>`
   expect([...readReport(xml)]).toEqual([
-    ['a.test.ts > says "hi" > A', { outcome: 'passed', type: '' }],
-    ['a.test.ts > breaks > here', { outcome: 'failed', type: 'AssertionError' }],
-    ['does not load', { outcome: 'error', type: 'SyntaxError' }],
-    ['later', { outcome: 'skipped', type: '' }],
-    ['table', { outcome: 'failed', type: '' }],
+    ['a.test.ts > says "hi" > A', { outcome: 'passed', type: '', message: '' }],
+    ['a.test.ts > breaks > here', { outcome: 'failed', type: 'AssertionError', message: 'expected 1 > 2' }],
+    ['does not load', { outcome: 'error', type: 'SyntaxError', message: '' }],
+    ['later', { outcome: 'skipped', type: '', message: '' }],
+    ['table', { outcome: 'failed', type: '', message: '' }],
   ])
 })
 

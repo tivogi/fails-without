@@ -6,6 +6,7 @@ import { git } from '../src/git.ts'
 import { run, type Run } from '../src/run.ts'
 import { LIBRARIES, type Library } from './libraries.ts'
 
+export const VITEST = 'npx --no-install vitest run --reporter=junit --outputFile={report} {tests}'
 export const TIMEOUT = 180_000
 
 const INSTALL: [lock: string, command: string][] = [
@@ -26,12 +27,10 @@ export function onlyInActions(): void {
 
 export class Checkout {
   readonly path: string
-  readonly command: string
   readonly #library: Library
   #installed = ''
   constructor(repo: string, path: string) {
     this.#library = LIBRARIES.find((l) => l.repo === repo)!
-    this.command = `npx --no-install ${this.#library.runner ?? 'vitest run'} --reporter=junit --outputFile={report} {tests}`
     this.path = path
     git('.', 'clone', '-q', '--no-checkout', `https://github.com/${repo}.git`, path)
   }
@@ -50,7 +49,7 @@ export class Checkout {
     const wanted = this.git('ls-tree', '-r', sha).split('\n').filter((row) => row.endsWith(`\t${lock}`) || /[\t/]package\.json$|pnpm-workspace\.yaml$/.test(row)).join('\n')
     if (wanted !== this.#installed) {
       this.#installed = ''
-      this.#shell(command, 'It could not be installed.')
+      this.#shell([this.#library.first, command].filter(Boolean).join(' && '), 'It could not be installed.')
       this.#installed = wanted
     }
     if (this.#library.build) this.#shell(this.#library.build, 'It could not be built.')
@@ -58,7 +57,7 @@ export class Checkout {
   }
 
   #shell(command: string, otherwise: string): void {
-    try { execSync(command, { cwd: this.path, stdio: 'pipe', timeout: 600_000, env: { ...process.env, CI: '1', ...this.#library.env } }) } catch (error) {
+    try { execSync(command, { cwd: this.path, stdio: 'pipe', timeout: 600_000, env: { ...process.env, CI: '1' } }) } catch (error) {
       const { stdout, stderr } = error as { stdout?: Buffer; stderr?: Buffer }
       throw new LeftOut(otherwise, `${stdout}${stderr}`.slice(-2000))
     }
@@ -78,6 +77,6 @@ export class Checkout {
 
   test(tests: string[]): Promise<Run> {
     const home = this.home(tests)
-    return run(this.command, resolve(this.path, home), tests.map((t) => posix.relative(home, t)), TIMEOUT)
+    return run(VITEST, resolve(this.path, home), tests.map((t) => posix.relative(home, t)), TIMEOUT)
   }
 }

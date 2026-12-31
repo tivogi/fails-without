@@ -9,7 +9,7 @@ import { resolve } from 'node:path'
 import { transformSync } from 'esbuild'
 import { check, Unusable, type Result } from '../src/check.ts'
 import type { Fix } from './collect.ts'
-import { Checkout, LeftOut, onlyInActions, TIMEOUT } from './checkout.ts'
+import { Checkout, LeftOut, onlyInActions, TIMEOUT, VITEST } from './checkout.ts'
 
 export interface Answer extends Pick<Fix, 'library' | 'sha'> {
   verdict: Result['verdict'] | 'left-out'
@@ -30,7 +30,7 @@ async function answer(fix: Fix, library: Checkout): Promise<{ said: Omit<Answer,
   try {
     if (fix.source.every((path) => sameWhenRun(path, library.show(`${fix.sha}~1`, path), library.show(fix.sha, path)))) throw new LeftOut('It only changes types or comments.')
     library.goTo(fix.sha)
-    const { verdict, why, caught, output } = await check({ cwd: resolve(library.path, library.home(fix.tests)), before: 'HEAD~1', test: library.command, timeoutMs: TIMEOUT, onStep: (s) => console.log(`  ${s}`) })
+    const { verdict, why, caught, output } = await check({ cwd: resolve(library.path, library.home(fix.tests)), before: 'HEAD~1', test: VITEST, timeoutMs: TIMEOUT, onStep: (s) => console.log(`  ${s}`) })
     return { said: { verdict, why, caught }, ...(output && { output }) }
   } catch (error) {
     if (error instanceof LeftOut || error instanceof Unusable) return { said: { verdict: 'left-out', why: error.message, caught: [] }, output: error instanceof LeftOut ? error.output : '' }

@@ -19,12 +19,15 @@ export interface Fix {
   source: string[]
   /** Lines added and removed outside the tests. */
   lines: number
+  /** One of the most recent of its library, which are the sample of part 1. The rest only feed part 2. */
+  sample: boolean
 }
 
 const CACHE = fileURLToPath(new URL('../.cache/', import.meta.url))
 const OUT = fileURLToPath(new URL('./data/fixes.json', import.meta.url))
 /** A library with many fixes must not decide the result alone. */
-const MOST_PER_LIBRARY = 20
+const SAMPLE = 20
+const MOST_PER_LIBRARY = 100
 const MOST_FILES = 5
 const MOST_LINES = 200
 
@@ -61,7 +64,7 @@ export function candidates(library: Library): Fix[] {
     const { tests, fix }: Split = split(files)
     const source = fix.filter((c) => CODE.test(c.path) && library.source.test(c.path)).map((c) => c.path)
     const ours = tests.filter((t) => CODE.test(t) && library.tests.test(t))
-    if (ours.length && source.length && source.length <= MOST_FILES) found.push({ library: library.repo, sha, date, subject, tests: ours, source, lines: 0 })
+    if (ours.length && source.length && source.length <= MOST_FILES) found.push({ library: library.repo, sha, date, subject, tests: ours, source, lines: 0, sample: false })
   }
   return found
 }
@@ -88,11 +91,11 @@ if (import.meta.main) {
     if (process.argv.includes('--count')) { console.log(`${String(found.length).padStart(4)}  ${library.repo}`); all.push(...found); continue }
     const folder = history(library)
     const kept: Fix[] = []
-    download(folder, found.slice(0, MOST_PER_LIBRARY * 2))
+    download(folder, found.slice(0, MOST_PER_LIBRARY + 20))
     for (const fix of found) {
       if (kept.length === MOST_PER_LIBRARY) break
       const sized = withSize(fix, folder)
-      if (sized.lines <= MOST_LINES) kept.push(sized)
+      if (sized.lines <= MOST_LINES) kept.push({ ...sized, sample: kept.length < SAMPLE })
     }
     console.log(`${String(kept.length).padStart(4)} of ${found.length}  ${library.repo}`)
     all.push(...kept)

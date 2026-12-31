@@ -147,7 +147,7 @@ describe('what counts as a test', () => {
 
 describe('the verdict, from the runs', () => {
   const one = (cases: Record<string, 'passed' | 'failed' | 'error'>): Run =>
-    ({ ok: Object.values(cases).every((c) => c === 'passed'), timedOut: false, tail: '', report: new Map(Object.entries(cases).map(([n, outcome]) => [n, { outcome, type: '' }])) })
+    ({ ok: Object.values(cases).every((c) => c === 'passed'), timedOut: false, tail: '', report: new Map(Object.entries(cases).map(([n, outcome]) => [n, { outcome, type: '', message: '' }])) })
   it('is not "catches" when a different test fails each time', () => {
     const fine = one({ a: 'passed', b: 'passed' })
     expect(judge([fine, fine], [one({ a: 'failed', b: 'passed' }), one({ a: 'passed', b: 'failed' })]).verdict).toBe('cannot-tell')

@@ -1,9 +1,12 @@
 /**
- * Second step: which change brought each bug, proved by running the test of the fix three times.
+ * Second step: which change brought each bug, proved by running the test of the fix on three versions.
  *
- *   before the suspect    passes    the bug was not there yet
- *   the suspect           fails     now it is
- *   the suspect, fixed    passes    and the fix of today would have fixed it that day
+ *                         it broke something     it arrived broken
+ *   before the suspect    passes                 fails in another way: what it tests did not exist
+ *   the suspect           fails                  fails
+ *   the suspect, fixed    passes                 passes
+ *
+ * If before the suspect the test fails in the same way, the bug is older and the suspect is innocent.
  *
  * It runs code of other people, so it only runs in GitHub Actions.
  *   node study/origins.ts honojs/hono work out
@@ -24,6 +27,7 @@ export interface Origin {
   origin: string
   subject: string
   date: string
+  kind: 'broke' | 'arrived-broken'
   /** The tests that tell the three versions apart. */
   witnesses: string[]
   /** How the test of the fix got to the old version: only its new lines, or the whole file. */
@@ -50,16 +54,25 @@ function apply(library: Checkout, sha: string, paths: string[]): boolean {
 
 const outcomes = (report: Report | undefined, names: string[], wanted: 'passed' | 'failed') => names.filter((n) => report?.get(n)?.outcome === wanted)
 
-async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: string): Promise<Attempt> {
-  if (library.git('rev-list', '--parents', '-n1', sha).trim().split(' ').length < 2) return { why: 'the first commit' }
-  const all = changes(library.path, `${sha}~1`, sha)
-  const source = split(all).fix.filter((c) => CODE.test(c.path))
-  if (!source.some((c) => c.kind === 'modified')) return { why: 'it only adds files' }
-  if (source.length > MOST_FILES) return { why: 'it changes many files' }
-  const rows = library.git('diff', '--numstat', '--no-renames', `${sha}~1`, sha, '--', ...source.map((c) => c.path)).trim().split('\n')
-  const lines = rows.reduce((sum, row) => sum + row.split('\t').slice(0, 2).reduce((a, n) => a + (Number(n) || 0), 0), 0)
-  if (lines > MOST_LINES) return { why: 'it changes many lines' }
+interface Size { source: string[]; lines: number }
+const sizes = new Map<string, Size>()
+/** The source code that a commit changed. */
+function size(library: Checkout, sha: string): Size {
+  const known = sizes.get(sha)
+  if (known) return known
+  if (library.git('rev-list', '--parents', '-n1', sha).trim().split(' ').length < 2) return { source: [], lines: 0 }
+  const source = split(changes(library.path, `${sha}~1`, sha)).fix.filter((c) => CODE.test(c.path)).map((c) => c.path)
+  const rows = source.length && source.length <= MOST_FILES ? library.git('diff', '--numstat', '--no-renames', `${sha}~1`, sha, '--', ...source).trim().split('\n') : []
+  const found = { source, lines: rows.reduce((sum, row) => sum + row.split('\t').slice(0, 2).reduce((a, n) => a + (Number(n) || 0), 0), 0) }
+  sizes.set(sha, found)
+  return found
+}
+/** Nobody can review one of these as a whole, and most of them only move or format code. */
+const tooBig = ({ source, lines }: Size) => source.length > MOST_FILES || lines > MOST_LINES
 
+async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: string): Promise<Attempt> {
+  const { source, lines } = size(library, sha)
+  if (!source.length) return { why: 'it changes no source code' }
   const testFiles = changes(library.path, `${fix.sha}~1`, fix.sha).filter((c) => looksLikeTest(c.path)).map((c) => c.path)
   const at = (version: string, how: Origin['carried']): boolean => {
     library.goTo(version)
@@ -71,16 +84,20 @@ async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: stri
   let last = 'the test does not fit in the old version'
   for (const carried of ['lines', 'file'] as const) {
     if (!at(sha, carried)) continue
-    const bad = outcomes((await library.test(fix.tests)).report, witnesses, 'failed')
+    const then = (await library.test(fix.tests)).report
+    const bad = outcomes(then, witnesses, 'failed')
     if (!bad.length) { last = 'the test does not fail there'; continue }
     if (!apply(library, fix.sha, fix.source)) { last = 'the fix does not fit there'; continue }
     const mended = outcomes((await library.test(fix.tests)).report, bad, 'passed')
     if (!mended.length) { last = 'the fix does not fix it there'; continue }
     if (!at(`${sha}~1`, carried)) continue
-    const good = outcomes((await library.test(fix.tests)).report, mended, 'passed')
-    if (!good.length) { last = 'the test already failed before it'; continue }
+    const before = (await library.test(fix.tests)).report
+    const passed = outcomes(before, mended, 'passed')
+    const other = mended.filter((n) => before?.get(n)?.message !== then?.get(n)?.message)
+    if (!passed.length && !other.length) { last = 'the test already failed before it, in the same way'; continue }
     const [subject = '', date = ''] = library.git('show', '-s', '--format=%s%x02%cI', sha).trim().split('\x02')
-    return { origin: { library: fix.library, fix: fix.sha, origin: sha, subject, date, witnesses: good, carried, source: source.map((c) => c.path), lines } }
+    const kind = passed.length ? 'broke' as const : 'arrived-broken' as const
+    return { origin: { library: fix.library, fix: fix.sha, origin: sha, subject, date, kind, witnesses: passed.length ? passed : other, carried, source, lines } }
   }
   return { why: last }
 }
@@ -99,14 +116,14 @@ if (import.meta.main) {
     console.log(`${fix.sha.slice(0, 9)} ${fix.subject}`)
     const witnesses = answers.get(fix.sha)!.caught.map((c) => c.name)
     const tried: string[] = []
-    for (const { sha } of suspects(library.path, fix.sha, fix.source).slice(0, MOST_SUSPECTS)) {
+    for (const { sha } of suspects(library.path, fix.sha, fix.source, (sha) => tooBig(size(library, sha))).slice(0, MOST_SUSPECTS)) {
       let attempt: Attempt
       try { attempt = await prove(library, fix, witnesses, sha) } catch (error) {
         if (!(error instanceof LeftOut)) throw error
         attempt = { why: error.message }
       }
       if ('origin' in attempt) {
-        console.log(`  proved: ${sha.slice(0, 9)} ${attempt.origin.subject}`)
+        console.log(`  ${attempt.origin.kind}: ${sha.slice(0, 9)} ${attempt.origin.subject}`)
         appendFileSync(`${file}.jsonl`, JSON.stringify(attempt.origin) + '\n')
         tried.length = 0
         break

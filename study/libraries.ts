@@ -7,9 +7,8 @@ export interface Library {
   head: string
   source: RegExp
   tests: RegExp
-  /** How it calls vitest, when it is not `vitest run`. */
-  runner?: string
-  env?: Record<string, string>
+  /** What has to be done before installing. */
+  first?: string
   /** What has to be built before its tests can start. */
   build?: string
 }
@@ -18,12 +17,11 @@ const any = /./
 const packages = (more = 'src') => new RegExp(`^packages/[^/]+/(${more})/`)
 export const LIBRARIES: Library[] = [
   { repo: 'honojs/hono', head: '62afa2ad9d617db720ba97a1bec20aa75116f615', source: /^src\//, tests: /^src\// },
-  { repo: 'nitrojs/nitro', head: '4d16db2c84584191a428f22fb3c6750e1b246565', source: /^src\//, tests: /unit/ },
   { repo: 'open-circle/valibot', head: '80bf019bae6d60ddf3325678ea5278cfc3fe002c', source: /^(library|packages\/[^/]+)\/src\//, tests: any },
   { repo: 'h3js/h3', head: '238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e', source: /^src\//, tests: any },
   { repo: 'colinhacks/zod', head: '43ef1883df72bf73116cd49c5f9e5be057a6ced1', source: /^packages\/zod\/src\//, tests: any,
-    // Its lock file is of pnpm, and package.json names another program that Corepack does not know.
-    env: { COREPACK_ENABLE_PROJECT_SPEC: '0', npm_config_package_manager_strict: 'false' } },
+    // Its lock file is of pnpm, and package.json asks for another program.
+    first: 'npm pkg delete packageManager' },
   { repo: 'vuejs/core', head: '1d11d9d02fc16658559e7ca2a625008ea1fca241', source: packages(), tests: any },
   { repo: 'vuejs/router', head: '9916eaebe63d9e91342352c6d77fd796bfcebbfb', source: packages(), tests: any },
   { repo: 'TanStack/query', head: '72256f83c862f55edf2bcd355e0f7417b1121bd8', source: packages(), tests: any },
@@ -34,11 +32,12 @@ export const LIBRARIES: Library[] = [
   { repo: 'immerjs/immer', head: '06364d1444eb72619418154391762dc589c65890', source: /^src\//, tests: any },
   { repo: 'axios/axios', head: 'e9c14fc86c19d0ae803f6b4f0cb318e6c94b1787', source: /^lib\//, tests: /^tests\/unit\// },
   { repo: 'cheeriojs/cheerio', head: '2d172af5b0976b4f6bb1da88245bcde04f620bf6', source: /src\//, tests: any },
-  { repo: 'shikijs/shiki', head: '9a780d06596b8ac90755281931b345de1262a685', source: packages(), tests: any },
   { repo: 'unocss/unocss', head: '6d9cff1029dc24a87a9dff025f8a15f2cd8b9f32', source: /^packages/, tests: any },
   { repo: 'statelyai/xstate', head: '39b8207615b505b9d3d8e9d530a7f5decfa7af76', source: packages(), tests: any },
   { repo: 'vitejs/vite', head: '744c1c3c6a98234674b51a081467c4c17e16337f', source: /^packages\/vite\/src\//, tests: /__tests__/,
     // vitest runs on top of the vite that is in this repository. The tests read the source, not this copy.
     build: 'corepack pnpm --filter vite run build-bundle' },
-  { repo: 'ueberdosis/tiptap', head: 'f5ef544f7884a5972f4d8d184f1cb88be8bd243c', source: packages(), tests: /__tests__|\.(spec|test)\./, runner: 'vp test --run' },
+  { repo: 'recharts/recharts', head: '91ce7f48fd71523df5fb6ce11ebe74260b774aa1', source: /^src\//, tests: any },
+  { repo: 'Effect-TS/effect', head: '979c8d24160dbdd64ec33bcb7a384866bbb92bbb', source: packages(), tests: any },
+  { repo: 'solidjs/solid', head: '8802fc5d8d9b3d2c98615a536fc663b394714e76', source: packages(), tests: any },
 ]

@@ -21,6 +21,10 @@ it('blames whoever wrote the line, and not whoever indented it', () => {
 it('looks at the neighbours when the fix only adds lines, also at the end of a file', () => {
   expect(suspects(repo.path, at(0), ['a.ts'])).toEqual([{ sha: at(3), lines: 0.5 }])
 })
+it('looks through a commit that is skipped', () => {
+  // The line 'FOUR' was written on top of 'four', which comes from the first commit.
+  expect(suspects(repo.path, at(0), ['a.ts'], (sha) => sha === at(3))).toEqual([{ sha: at(5), lines: 0.5 }])
+})
 it('has no suspect for a file that did not exist', () => {
   expect(touched('--- /dev/null\n+++ b/a.ts\n@@ -0,0 +1,2 @@\n+a\n+b\n')).toEqual([])
 })

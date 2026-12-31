@@ -32,8 +32,8 @@ export interface Result {
   tests: string[]
   /** The files that were put back as they were before the fix. */
   undone: string[]
-  /** The tests that pass with the fix and fail without it, with the kind of failure. Needs a report. */
-  caught: { name: string; type: string }[]
+  /** The tests that pass with the fix and fail without it, and what they say when they fail. Needs a report. */
+  caught: { name: string; type: string; message: string }[]
   /** The end of what the commands printed, when that is what explains the verdict. */
   output?: string
 }
@@ -93,7 +93,10 @@ export function judge(withFix: Run[], without: Run[]): Pick<Result, 'verdict' | 
 
   // A test that passes with the fix and fails without it is proof, even next to others that fail for reasons of their own.
   const caught = good.filter((name) => without.every((r) => said(r, name) === 'failed'))
-  if (caught.length) return answer('catches', 'The tests fail without the fix, and pass with it.', caught.map((name) => ({ name, type: without[0]!.report!.get(name)!.type })))
+  if (caught.length) return answer('catches', 'The tests fail without the fix, and pass with it.', caught.map((name) => {
+    const { type, message } = without[0]!.report!.get(name)!
+    return { name, type, message: message.slice(0, 300) }
+  }))
   if (!fine) return answer('cannot-tell', 'Some tests fail with the fix in place too, and the others pass without it.')
   if (without.every((r) => r.timedOut)) return answer('catches', 'Without the fix, the tests never end.')
   if (without.every((r) => r.ok)) return answer('passes-anyway', 'The tests pass without the fix.')
@@ -104,7 +107,7 @@ export function judge(withFix: Run[], without: Run[]): Pick<Result, 'verdict' | 
 }
 
 /** The tests that failed, when there is a report, and then what the command printed. */
-const explain = (run: Run): string => [...[...(run.report ?? [])].filter(([, c]) => c.outcome === 'failed' || c.outcome === 'error').slice(0, 5).map(([name, c]) => `${name}${c.type && ` (${c.type})`}`), run.tail].join('\n')
+const explain = (run: Run): string => [...[...(run.report ?? [])].filter(([, c]) => c.outcome === 'failed' || c.outcome === 'error').slice(0, 5).map(([name, c]) => `${name}${c.message && `: ${c.message}`}`), run.tail].join('\n')
 
 export async function check(options: Options): Promise<Result> {
   const { cwd, test, build, runs = 2, timeoutMs = 600_000, onStep = () => {} } = options

@@ -7,6 +7,7 @@ export interface Case {
   outcome: Outcome
   /** What the runner says it was: `AssertionError`, `TypeError`… Empty when it does not say. */
   type: string
+  message: string
 }
 export type Report = Map<string, Case>
 
@@ -32,7 +33,7 @@ export function readReport(xml: string): Report {
     const name = [attribute(tag, 'classname'), attribute(tag, 'name')].filter(Boolean).join(' > ')
     const before = report.get(name)
     // The same name twice, as in a table of cases: one that fails is enough.
-    if (!before || before.outcome === 'passed' || before.outcome === 'skipped') report.set(name, { outcome, type: bad ? attribute(bad[2]!, 'type') : '' })
+    if (!before || before.outcome === 'passed' || before.outcome === 'skipped') report.set(name, { outcome, type: attribute(bad?.[2] ?? '', 'type'), message: attribute(bad?.[2] ?? '', 'message') })
   }
   return report
 }

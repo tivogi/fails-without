@@ -90,7 +90,7 @@ function readReport(xml) {
     const outcome = !bad ? "passed" : bad[1] === "failure" ? "failed" : bad[1];
     const name = [attribute(tag, "classname"), attribute(tag, "name")].filter(Boolean).join(" > ");
     const before = report.get(name);
-    if (!before || before.outcome === "passed" || before.outcome === "skipped") report.set(name, { outcome, type: bad ? attribute(bad[2], "type") : "" });
+    if (!before || before.outcome === "passed" || before.outcome === "skipped") report.set(name, { outcome, type: attribute(bad?.[2] ?? "", "type"), message: attribute(bad?.[2] ?? "", "message") });
   }
   return report;
 }
@@ -163,7 +163,10 @@ function judge(withFix, without) {
     return answer("cannot-tell", withFix.some((r) => r.ok) ? "With the fix in place, the tests pass on some runs and fail on others." : "The tests fail with the fix in place too.");
   }
   const caught = good.filter((name) => without.every((r) => said(r, name) === "failed"));
-  if (caught.length) return answer("catches", "The tests fail without the fix, and pass with it.", caught.map((name) => ({ name, type: without[0].report.get(name).type })));
+  if (caught.length) return answer("catches", "The tests fail without the fix, and pass with it.", caught.map((name) => {
+    const { type, message } = without[0].report.get(name);
+    return { name, type, message: message.slice(0, 300) };
+  }));
   if (!fine) return answer("cannot-tell", "Some tests fail with the fix in place too, and the others pass without it.");
   if (without.every((r) => r.timedOut)) return answer("catches", "Without the fix, the tests never end.");
   if (without.every((r) => r.ok)) return answer("passes-anyway", "The tests pass without the fix.");
@@ -172,7 +175,7 @@ function judge(withFix, without) {
   if (good.some((name) => without.some((r) => said(r, name) === "failed"))) return answer("cannot-tell", "Something fails without the fix, but not the same test every time.");
   return answer("does-not-load", "Without the fix, the test file does not load, so no test ran.");
 }
-var explain = (run2) => [...[...run2.report ?? []].filter(([, c]) => c.outcome === "failed" || c.outcome === "error").slice(0, 5).map(([name, c]) => `${name}${c.type && ` (${c.type})`}`), run2.tail].join("\n");
+var explain = (run2) => [...[...run2.report ?? []].filter(([, c]) => c.outcome === "failed" || c.outcome === "error").slice(0, 5).map(([name, c]) => `${name}${c.message && `: ${c.message}`}`), run2.tail].join("\n");
 async function check(options) {
   const { cwd, test, build, runs = 2, timeoutMs = 6e5, onStep = () => {
   } } = options;

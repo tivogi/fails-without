@@ -25,20 +25,32 @@ export function touched(diff: string): { path: string; from: number; to: number;
   return found
 }
 
-/** Suspects for a fix, the one with the most lines first. Lines next to an addition count less than replaced lines. */
-export function suspects(repo: string, fix: string, source: string[]): Suspect[] {
+/**
+ * Suspects for a fix, the one with the most lines first. Lines next to an addition count less than replaced lines.
+ * A commit that `skip` recognises, such as one that formats the whole project, is looked through: git says who
+ * wrote the line before it.
+ */
+export function suspects(repo: string, fix: string, source: string[], skip: (sha: string) => boolean = () => false): Suspect[] {
   const diff = git(repo, 'diff', '-U0', '--no-renames', '--no-ext-diff', '--no-color', '--src-prefix=a/', '--dst-prefix=b/', `${fix}~1`, fix, '--', ...source)
-  const votes = new Map<string, number>()
-  for (const { path, from, to, near } of touched(diff)) {
-    let last = to
-    if (near) last = Math.min(to, git(repo, 'show', `${fix}~1:${path}`).split('\n').length - 1)
-    if (last < from) continue
-    // -w -M: a line that was only moved or indented belongs to whoever wrote it.
-    const blame = git(repo, 'blame', '-w', '-M', '--porcelain', '-L', `${from},${last}`, `${fix}~1`, '--', path)
-    for (const row of blame.split('\n')) {
-      const sha = /^([0-9a-f]{40}) \d+ \d+/.exec(row)?.[1]
-      if (sha) votes.set(sha, (votes.get(sha) ?? 0) + (near ? 0.5 : 1))
+  const places = touched(diff).map((place) => {
+    const end = place.near ? git(repo, 'show', `${fix}~1:${place.path}`).split('\n').length - 1 : place.to
+    return { ...place, to: Math.min(place.to, end) }
+  }).filter((place) => place.to >= place.from)
+
+  const skipped = new Set<string>()
+  for (;;) {
+    const votes = new Map<string, number>()
+    for (const { path, from, to, near } of places) {
+      // -w -M: a line that was only moved or indented belongs to whoever wrote it.
+      const blame = git(repo, 'blame', '-w', '-M', '--porcelain', ...[...skipped].flatMap((sha) => ['--ignore-rev', sha]), '-L', `${from},${to}`, `${fix}~1`, '--', path)
+      for (const row of blame.split('\n')) {
+        const sha = /^([0-9a-f]{40}) \d+ \d+/.exec(row)?.[1]
+        if (sha) votes.set(sha, (votes.get(sha) ?? 0) + (near ? 0.5 : 1))
+      }
     }
+    const fresh = [...votes.keys()].filter((sha) => !skipped.has(sha) && skip(sha))
+    // What git still gives to a skipped commit was written there, and has nobody behind.
+    if (!fresh.length) return [...votes].filter(([sha]) => !skipped.has(sha)).map(([sha, lines]) => ({ sha, lines })).sort((a, b) => b.lines - a.lines || (a.sha < b.sha ? -1 : 1))
+    fresh.forEach((sha) => skipped.add(sha))
   }
-  return [...votes].map(([sha, lines]) => ({ sha, lines })).sort((a, b) => b.lines - a.lines || (a.sha < b.sha ? -1 : 1))
 }

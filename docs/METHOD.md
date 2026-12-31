@@ -27,7 +27,7 @@ This page was written before looking at the results of each part. Git keeps the 
 
 | Answer | When |
 |---|---|
-| Catches the bug | Some test passes with the fix, and fails without it both times |
+| Catches the bug | Some test passes with the fix and fails without it, both times. Others may be broken for reasons of their own |
 | Passes anyway | Everything passes without the fix |
 | Does not load | Without the fix the test file does not start, so it says nothing about behaviour |
 | Cannot tell | It fails with the fix too, or it changes its mind |
@@ -39,3 +39,25 @@ When a test passes anyway, the source files are filled with nonsense and the tes
 **What will lead the report.** The fixes have a fixed order that depends on nothing but their identifiers. If among the first 60 that could be answered 2 or more pass anyway (3%), this number leads. If not, part 2 leads.
 
 **What this cannot say.** These are libraries that take tests seriously, with titles that name their fixes. It says nothing about private code or other languages. Only the test files that the fix touched run: a bug could be noticed by another test.
+
+## Part 2. Where each bug came from
+
+Part 3 needs bugs whose origin is known. `study/trace.ts` asks git who wrote the lines that a fix replaced, looking through changes that only format or move code. That gives suspects and proves nothing. `study/origins.ts` then takes the test of the fix to three versions:
+
+| Version | It broke something | It arrived broken |
+|---|---|---|
+| Before the suspect | passes | fails in another way, because what it tests did not exist |
+| The suspect | fails | fails |
+| The suspect, with the fix | passes | passes |
+
+If the test fails in the same way before the suspect, the bug is older and the suspect is innocent. Only changes of up to 5 files and 200 lines count, which somebody could review. The two kinds are always counted apart.
+
+The pool is every fix of the window that meets the conditions of part 1, up to 100 per library: 1,191.
+
+## What changed, and when
+
+Everything below was decided on 31 December 2026, during trials with a few libraries, before the full run of part 1 and before any run with a model.
+
+- es-toolkit, shiki, tiptap and nitro left the list: the first could not be installed, and the others need the whole project built before each test. None left because of its results. zod stayed, and recharts, Effect and Solid took the free places.
+- At first one broken test discarded the whole file. Now tests are compared one by one, because many files hold a test that needs a browser.
+- The first idea of part 2 accepted only changes that broke something that worked. In the first trial that was 5 of 94 bugs: most arrive together with new code. The second kind was added then.
