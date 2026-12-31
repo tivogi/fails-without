@@ -12,7 +12,7 @@
  *   node study/origins.ts honojs/hono work out
  */
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { looksLikeTest, split } from '../src/check.ts'
+import { explain, looksLikeTest, split } from '../src/check.ts'
 import { changes } from '../src/git.ts'
 import type { Report } from '../src/junit.ts'
 import type { Fix } from './collect.ts'
@@ -43,7 +43,7 @@ export interface Setup {
   tests: 'whole' | 'new lines'
 }
 const SETUPS: Setup[] = [{ tools: 'now', tests: 'whole' }, { tools: 'now', tests: 'new lines' }, { tools: 'then', tests: 'new lines' }, { tools: 'then', tests: 'whole' }]
-type Attempt = { origin: Origin } | { why: string }
+type Attempt = { origin: Origin } | { why: string; clue?: string }
 
 const MOST_SUSPECTS = 3
 const MOST_FILES = 5
@@ -74,6 +74,7 @@ async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: stri
   const testFiles = changes(library.path, `${fix.sha}~1`, fix.sha).filter((c) => looksLikeTest(c.path)).map((c) => c.path)
 
   let last = 'the tests do not run in that version'
+  let clue: string | undefined
   for (const setup of SETUPS) {
     const at = (version: string): boolean => {
       library.goTo(setup.tools === 'now' ? fix.sha : version)
@@ -82,11 +83,12 @@ async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: stri
     }
     try {
       if (!at(sha)) continue
-      const then = (await library.test(fix.tests)).report
+      const attempt = await library.test(fix.tests)
+      const then = attempt.report
       const bad = outcomes(then, witnesses, 'failed')
       // They ran and passed: another setup would say the same.
       if (!bad.length && outcomes(then, witnesses, 'passed').length) return { why: 'the test does not fail there' }
-      if (!bad.length) continue
+      if (!bad.length) { clue ??= explain(attempt).slice(0, 700); continue }
       if (!apply(library, fix.sha, fix.source)) return { why: 'the fix does not fit there' }
       const mended = outcomes((await library.test(fix.tests)).report, bad, 'passed')
       if (!mended.length) { last = 'the fix does not fix it there'; continue }
@@ -99,9 +101,10 @@ async function prove(library: Checkout, fix: Fix, witnesses: string[], sha: stri
       return { origin: { library: fix.library, fix: fix.sha, origin: sha, subject, date, kind: passed.length ? 'broke' : 'arrived-broken', witnesses: passed.length ? passed : other, setup, source, lines } }
     } catch (error) {
       if (!(error instanceof LeftOut)) throw error
+      clue ??= error.message
     }
   }
-  return { why: last }
+  return { why: last, ...(clue && { clue }) }
 }
 
 if (import.meta.main) {
@@ -127,6 +130,7 @@ if (import.meta.main) {
         break
       }
       tried.push(`${sha.slice(0, 9)}: ${attempt.why}`)
+      if (attempt.clue) appendFileSync(`${file}.clues`, `=== ${fix.sha} ${sha}\n${attempt.clue}\n`)
     }
     if (tried.length) {
       console.log(`  no: ${tried.join('; ')}`)

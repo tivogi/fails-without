@@ -107,7 +107,7 @@ export function judge(withFix: Run[], without: Run[]): Pick<Result, 'verdict' | 
 }
 
 /** The tests that failed, when there is a report, and then what the command printed. */
-const explain = (run: Run): string => [...[...(run.report ?? [])].filter(([, c]) => c.outcome === 'failed' || c.outcome === 'error').slice(0, 5).map(([name, c]) => `${name}${c.message && `: ${c.message}`}`), run.tail].join('\n')
+export const explain = (run: Run): string => [...[...(run.report ?? [])].filter(([, c]) => c.outcome === 'failed' || c.outcome === 'error').slice(0, 5).map(([name, c]) => `${name}${c.message && `: ${c.message}`}`), run.tail].join('\n')
 
 export async function check(options: Options): Promise<Result> {
   const { cwd, test, build, runs = 2, timeoutMs = 600_000, onStep = () => {} } = options

@@ -1,0 +1,33 @@
+{
+  "name": "fails-without",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "types": "tsc --noEmit",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "e2e": "node e2e/run.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/red-hat-display": "^6.0.1",
+    "@fontsource-variable/red-hat-mono": "^6.0.1",
+    "@fontsource-variable/red-hat-text": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "oxlint": "^1.99.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
