@@ -1,0 +1,13 @@
+# Secrets and private notes
+.env
+.env.*
+docs/DEFENSE.md
+
+# Histories of other people's repositories, downloaded by code
+.cache/
+
+node_modules/
+coverage/
+web/dist/
+web/e2e/out/
+.DS_Store

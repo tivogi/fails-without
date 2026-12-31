@@ -1,0 +1,5006 @@
+[
+ {
+  "library": "vuejs/core",
+  "sha": "0021d1b99d6367e58d96fec0e77ce76ee6cca58f",
+  "date": "2026-12-16T07:58:44+08:00",
+  "subject": "fix(hydration): skip fragment mismatch error under data-allow-mismatch (#16363)",
+  "tests": [
+   "packages/runtime-core/__tests__/hydration.spec.ts"
+  ],
+  "source": [
+   "packages/runtime-core/src/hydration.ts"
+  ],
+  "lines": 11
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "00f532f1c59f534168eb13154f91a09e2721a8d1",
+  "date": "2026-11-15T17:33:04-08:00",
+  "subject": "fix(v4): resolve the whole JSON Pointer in a fromJSONSchema $ref (#6761)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/from-json-schema.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/classic/from-json-schema.ts"
+  ],
+  "lines": 29
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "018ab5478ccc7f3120486d0f94f3268732f5311b",
+  "date": "2026-11-27T13:14:25+01:00",
+  "subject": "fix(extension-ruby-text): keep HTML parsing in the input document (#8832)",
+  "tests": [
+   "demos/src/Marks/RubyText/index.spec.ts",
+   "packages/extension-ruby-text/tests/integration/rubyText.test.ts"
+  ],
+  "source": [
+   "packages/extension-ruby-text/src/ruby-text.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "028ed96bf3c8fcba81e20a34b687a1f2dbe290ab",
+  "date": "2026-12-14T15:38:27+01:00",
+  "subject": "fix(y-tiptap): keep the cursor in place after a remote edit in its own block (#8837)",
+  "tests": [
+   "packages/y-tiptap/tests/integration/remote-edit-selection.test.ts"
+  ],
+  "source": [
+   "packages/y-tiptap/src/lib/utils/positions/isMisresolvedAfterStructuralChange.ts",
+   "packages/y-tiptap/src/lib/utils/positions/isUniqueBlock.ts",
+   "packages/y-tiptap/src/lib/utils/positions/restoreRelativeSelection.ts"
+  ],
+  "lines": 61
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "031492d182be99e2aefce55d835986963fa3591b",
+  "date": "2026-10-21T08:22:06+02:00",
+  "subject": "fix: avoid excessive Draft recursion for readonly arrays in recursive types (#1311)",
+  "tests": [
+   "__tests__/type-external.ts"
+  ],
+  "source": [
+   "src/types/types-external.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "03358245b7398ee121e9262d4df60465358ff85c",
+  "date": "2026-12-11T21:23:49+09:00",
+  "subject": "fix(router): reject a regex parameter with a backreference or a named group (#5745)",
+  "tests": [
+   "src/hono.test.ts",
+   "src/router/pattern-router/router.test.ts",
+   "src/router/reg-exp-router/router.test.ts"
+  ],
+  "source": [
+   "src/router/pattern-router/router.ts",
+   "src/router/reg-exp-router/node.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "03dd799ff67bda62d6339c1733a00af562ca0bb6",
+  "date": "2026-12-24T21:45:54+09:00",
+  "subject": "fix(jsx/dom): update the next node of skipped components after a reorder (#5801)",
+  "tests": [
+   "src/jsx/dom/index.test.tsx"
+  ],
+  "source": [
+   "src/jsx/dom/render.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "03ddc0deb83645cb7bff0354a3cf286c4327272f",
+  "date": "2026-12-24T20:05:15Z",
+  "subject": "fix(experimental): update options.resolver on HMR (#3074)",
+  "tests": [
+   "packages/router/src/experimental/router.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/experimental/router.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "055be821910b341edcf38243feff9fee081c92a0",
+  "date": "2026-12-22T12:55:30Z",
+  "subject": "fix: support native Set composition methods on drafts (#1443)",
+  "tests": [
+   "__tests__/set-composition.js"
+  ],
+  "source": [
+   "src/plugins/mapset.ts"
+  ],
+  "lines": 39
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "067f9c4cd390789aee77a6199bc44589e824291c",
+  "date": "2026-12-21T08:53:43-05:00",
+  "subject": "fix(core): ignore inherited keys in matchesState (#6037)",
+  "tests": [
+   "packages/core/test/match.test.ts"
+  ],
+  "source": [
+   "packages/core/src/stateUtils.ts",
+   "packages/core/src/utils.ts"
+  ],
+  "lines": 16
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "06fddeed25b2729b3c2d3045667eca5bb91f15e6",
+  "date": "2026-12-12T08:24:35+01:00",
+  "subject": "fix(core): keep an active parallel region active when it is targeted (#6023)",
+  "tests": [
+   "packages/core/test/parallel.test.ts",
+   "packages/core/test/transitionEntrySet.test.ts"
+  ],
+  "source": [
+   "packages/core/src/stateUtils.ts"
+  ],
+  "lines": 41
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "07a5442105e5b350ad4d65d51c585af9f0e057a4",
+  "date": "2026-12-08T11:46:11+01:00",
+  "subject": "fix(extension-list): strip full marker width from ordered list item content (#8405)",
+  "tests": [
+   "packages/markdown/tests/integration/ordered-list-lazy-continuation.test.ts"
+  ],
+  "source": [
+   "packages/extension-list/src/ordered-list/utils.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "08398a91dbd3dae9e3824d57b12ba47810491893",
+  "date": "2026-12-06T01:46:25+01:00",
+  "subject": "fix(effect): stop grandchildren at once on external stop during a pending operation (#6001)",
+  "tests": [
+   "packages/xstate-effect/src/stop.test.ts"
+  ],
+  "source": [
+   "packages/xstate-effect/src/createEffectActor.ts"
+  ],
+  "lines": 29
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "0875c82ec36eba06dbf3c90e426bd14c64167b48",
+  "date": "2026-12-17T09:47:48+01:00",
+  "subject": "fix(lit-virtual): keep a removed host from observing scroll again (#1484)",
+  "tests": [
+   "packages/lit-virtual/tests/index.test.ts"
+  ],
+  "source": [
+   "packages/lit-virtual/src/index.ts"
+  ],
+  "lines": 12
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "093100fbfd796404563f95b7bbd36af2d6f5bb85",
+  "date": "2026-12-22T12:20:04-05:00",
+  "subject": "fix(core): detect transition conflicts for targeted atomic parallel regions (#6051)",
+  "tests": [
+   "packages/core/test/parallel.test.ts"
+  ],
+  "source": [
+   "packages/core/src/stateUtils.ts"
+  ],
+  "lines": 50
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "0986a918bcc8a2e9233e94b06842918198e9eadb",
+  "date": "2026-12-14T18:01:24+09:00",
+  "subject": "fix(cli): clear stale command locks held by inaccessible processes (#24421)",
+  "tests": [
+   "packages/vite/src/node/__tests__/commandLock.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/commandLock.ts",
+   "packages/vite/src/node/processStartTime.ts"
+  ],
+  "lines": 35
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "0a372fd3b5c5e2739f16b4ab77df0763e823e7d8",
+  "date": "2026-12-23T09:48:09Z",
+  "subject": "fix(preset-wind4): wrap non-degree angles in rotate and skew functions (#5615)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/rules/transform.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "0b43d30ffc0949497637ad974a71dc13263efaac",
+  "date": "2026-12-29T15:50:03Z",
+  "subject": "fix(fromURL): follow cross-origin redirects (#5887)",
+  "tests": [
+   "src/index.spec.ts"
+  ],
+  "source": [
+   "src/index.ts"
+  ],
+  "lines": 27
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "0caf457f1009165a959c63e1aa92bc7f80fb2c00",
+  "date": "2026-12-25T19:49:01+01:00",
+  "subject": "fix(query-core): refresh query results before running combine on update (#12896)",
+  "tests": [
+   "packages/preact-query/src/__tests__/useQueries.test.tsx",
+   "packages/query-core/src/__tests__/queriesObserver.test.tsx",
+   "packages/react-query/src/__tests__/useQueries.test.tsx"
+  ],
+  "source": [
+   "packages/query-core/src/queriesObserver.ts"
+  ],
+  "lines": 24
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "0d48cbfb2cb55c5806fae90b1af1dd859c19ff62",
+  "date": "2026-12-18T17:14:55Z",
+  "subject": "fix(experimental): warn about non-array query values in resolve() (#3061)",
+  "tests": [
+   "packages/router/src/experimental/router.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/experimental/route-resolver/resolver-fixed.ts",
+   "packages/router/src/experimental/router.ts"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "0de1673499a2cfa7e58b3c18a426cb768432dce0",
+  "date": "2026-12-26T23:03:57+01:00",
+  "subject": "fix(query-persist-client-core): persist the fetched state after manual cache updates (#12907)",
+  "tests": [
+   "packages/query-core/src/__tests__/query.test-d.tsx",
+   "packages/query-persist-client-core/src/__tests__/createPersister.test.ts"
+  ],
+  "source": [
+   "packages/query-core/src/query.ts",
+   "packages/query-persist-client-core/src/createPersister.ts"
+  ],
+  "lines": 75
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "0e6b6246e72db1f9e5dad11f49234c5c85bb103a",
+  "date": "2026-12-26T12:02:10+01:00",
+  "subject": "fix(query-core): clear stored select error when select option is removed (#12881)",
+  "tests": [
+   "packages/query-core/src/__tests__/queryObserver.test.tsx"
+  ],
+  "source": [
+   "packages/query-core/src/queryObserver.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "0eab31ce00841f86451d017bc07864c307a4e6ad",
+  "date": "2026-12-10T16:07:16+01:00",
+  "subject": "fix(extension-unique-id): sync initial IDs to shared documents (#8950)",
+  "tests": [
+   "demos/src/Extensions/UniqueIDWithYdoc/index.spec.ts",
+   "packages/extension-collaboration/tests/integration/uniqueIdInitialSync.test.ts"
+  ],
+  "source": [
+   "packages/extension-unique-id/src/unique-id.ts"
+  ],
+  "lines": 155
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "0ee8434940d59235e524ed67b700485fbf067af1",
+  "date": "2026-12-30T11:27:13Z",
+  "subject": "fix(traversing): mark the ancestors once in has() with a selection (#5996)",
+  "tests": [
+   "src/api/has-selection.spec.ts"
+  ],
+  "source": [
+   "src/api/traversing.ts"
+  ],
+  "lines": 33
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "113569fc4fb230f1e4960b7bd9765685852881bf",
+  "date": "2026-12-27T23:55:48Z",
+  "subject": "fix(static): apply render options to Cheerio selections (#5944)",
+  "tests": [
+   "src/load.spec.ts",
+   "src/static.spec.ts"
+  ],
+  "source": [
+   "src/cheerio.ts",
+   "src/load.ts",
+   "src/options.ts",
+   "src/static.ts"
+  ],
+  "lines": 44
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "119a604bbb17488f2c2418183e442ac1bd81c7c6",
+  "date": "2026-12-26T11:53:55+09:00",
+  "subject": "fix(etag): do not wait for the end of server-sent events (#5816)",
+  "tests": [
+   "src/middleware/etag/index.test.ts"
+  ],
+  "source": [
+   "src/middleware/etag/index.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "1265af9d9d14de2b93be35893e84ebfb57259e7a",
+  "date": "2026-12-26T17:28:25+01:00",
+  "subject": "fix(react-query, preact-query): throw initial select errors to error boundary (#12833)",
+  "tests": [
+   "packages/preact-query/src/__tests__/useBaseQuery.test.tsx",
+   "packages/react-query/src/__tests__/useBaseQuery.test.tsx"
+  ],
+  "source": [
+   "packages/preact-query/src/useBaseQuery.ts",
+   "packages/react-query/src/useBaseQuery.ts"
+  ],
+  "lines": 16
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "13251c7408d9fb703eff81198e2e5176fdf2785a",
+  "date": "2026-12-24T13:56:52+08:00",
+  "subject": "fix(teleport): skip adjacent teleports when locating patch anchor (#16794)",
+  "tests": [
+   "packages/runtime-core/__tests__/components/Teleport.spec.ts",
+   "packages/runtime-core/__tests__/hydration.spec.ts"
+  ],
+  "source": [
+   "packages/runtime-core/src/components/Teleport.ts",
+   "packages/runtime-core/src/renderer.ts"
+  ],
+  "lines": 11
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "136da1ac5f12c2570bfd4cbf083fd8bafd40ab05",
+  "date": "2026-12-28T00:01:04Z",
+  "subject": "fix(css): split style declarations only at semicolons outside strings, comments and parentheses (#5697)",
+  "tests": [
+   "src/api/css.spec.ts"
+  ],
+  "source": [
+   "src/api/css.ts"
+  ],
+  "lines": 79
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "13f88d850b3ba6dc95dfab4a6cccbdc6550be08c",
+  "date": "2026-10-22T13:21:01+02:00",
+  "subject": "fix: skip patches of a draft discarded by writing its base value back (#1345)",
+  "tests": [
+   "__tests__/patch.js"
+  ],
+  "source": [
+   "src/plugins/patches.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "14e885a82dab3ab6bba7e062c08b6d57a50db6ba",
+  "date": "2026-12-30T07:18:30+01:00",
+  "subject": "fix(vue-virtual): keep rows visible after a prepend and after KeepAlive (#1517)",
+  "tests": [
+   "packages/vue-virtual/tests/index.test.ts"
+  ],
+  "source": [
+   "packages/vue-virtual/src/index.ts"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "152e9cc944e795ab621159f39f93aef9d1a38c1f",
+  "date": "2026-12-17T06:53:21+01:00",
+  "subject": "fix(virtual-core): keep the scroll position when mounting into a scrolled element (#1482)",
+  "tests": [
+   "packages/svelte-virtual/tests/mount-offset.test.ts",
+   "packages/virtual-core/tests/mount-offset.test.ts"
+  ],
+  "source": [
+   "packages/svelte-virtual/src/index.ts",
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 16
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "155c0afaac36fef52fd31a9ceb91b49bc8858202",
+  "date": "2026-12-10T15:38:26+01:00",
+  "subject": "fix(setup): type object-wrapped transition functions (#5886)",
+  "tests": [
+   "packages/core/test/setupObjectTransition.types.test.ts"
+  ],
+  "source": [
+   "packages/core/src/setup.ts",
+   "packages/core/src/types.v6.ts"
+  ],
+  "lines": 145
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "16d1ee826d9d1ce1b65a35a905d9667dffe42b99",
+  "date": "2026-12-22T14:04:15-05:00",
+  "subject": "Fix stale tags after RTK Query rehydration and speed up tag updates (#5715)",
+  "tests": [
+   "packages/toolkit/src/query/tests/buildSlice.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/core/buildSlice.ts"
+  ],
+  "lines": 53
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "173af92f2a39d372b5d68954e81f75a6c1d2ff27",
+  "date": "2026-12-27T12:00:33+01:00",
+  "subject": "fix(eslint-plugin-query): handle optional computed member in exhaustive-deps (#11756)",
+  "tests": [
+   "packages/eslint-plugin-query/src/__tests__/exhaustive-deps.test.ts"
+  ],
+  "source": [
+   "packages/eslint-plugin-query/src/rules/exhaustive-deps/exhaustive-deps.utils.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "182009bfe08d036e969d4455f5052f622087973e",
+  "date": "2026-11-10T15:40:00+01:00",
+  "subject": "fix: honor class-only shallow copy in Immer constructor (#1357)",
+  "tests": [
+   "__tests__/not-strict-copy.ts"
+  ],
+  "source": [
+   "src/core/immerClass.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "197f2e735f5e340973eb6b604a358f15c75cc8b7",
+  "date": "2026-12-28T22:06:22Z",
+  "subject": "fix(attributes): check checkbox and radio inputs when val() gets an array (#5868)",
+  "tests": [
+   "src/api/attributes.spec.ts"
+  ],
+  "source": [
+   "src/api/attributes.ts"
+  ],
+  "lines": 35
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "1a29971831a80a789f0a63da1fab504e03140202",
+  "date": "2026-12-22T01:17:38Z",
+  "subject": "fix[compat/clone, cloneDeep]: clone own enumerable properties of top-level functions (#2273)",
+  "tests": [
+   "benchmarks/bundle-size/clone.spec.ts",
+   "benchmarks/bundle-size/cloneDeep.spec.ts",
+   "benchmarks/bundle-size/find.spec.ts",
+   "benchmarks/bundle-size/findKey.spec.ts",
+   "benchmarks/bundle-size/isEqual.spec.ts",
+   "benchmarks/bundle-size/mapKeys.spec.ts",
+   "benchmarks/bundle-size/mapValues.spec.ts",
+   "benchmarks/bundle-size/merge.spec.ts",
+   "benchmarks/bundle-size/mergeWith.spec.ts",
+   "benchmarks/bundle-size/omit.spec.ts",
+   "src/compat/object/clone.spec.ts",
+   "src/compat/object/cloneDeep.spec.ts"
+  ],
+  "source": [
+   "src/compat/_internal/tags.ts",
+   "src/compat/object/clone.ts",
+   "src/compat/object/cloneDeepWith.ts"
+  ],
+  "lines": 36
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "1a3a44d7c8b31d8634cf4f41840e9dd361b53a44",
+  "date": "2026-12-29T11:58:32+09:00",
+  "subject": "fix(primitive): apply tokenizeTimeLimit to the retokenization of captures (#1410)",
+  "tests": [
+   "packages/primitive/test/time-limit.test.ts"
+  ],
+  "source": [
+   "packages/primitive/src/textmate/registry.ts",
+   "packages/primitive/src/textmate/resolver.ts"
+  ],
+  "lines": 71
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "1a875450cf274ed4427e778993e0ddfd704bd712",
+  "date": "2026-12-14T17:50:50+09:00",
+  "subject": "fix(worker): isolate worker output by build environment (fix #24405) (#24406)",
+  "tests": [
+   "packages/vite/src/node/__tests__/plugins/worker.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/worker.ts",
+   "packages/vite/src/node/plugins/workerImportMetaUrl.ts"
+  ],
+  "lines": 132
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "1b342cec3a2c50e117b90508612d3e377fe3d566",
+  "date": "2026-12-16T12:57:05+01:00",
+  "subject": "fix(virtual-core): land scrollToIndex on its target when a later write moves it (#1466)",
+  "tests": [
+   "packages/virtual-core/tests/scroll-commands.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts",
+   "packages/virtual-core/src/scroll-classifier.ts"
+  ],
+  "lines": 25
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "1bfac0b57964ebe4b20623b2cfac6d5c88a06740",
+  "date": "2026-12-28T15:46:45+01:00",
+  "subject": "fix(react-virtual): position late mounts during held scroll corrections (#1509)",
+  "tests": [
+   "packages/react-virtual/tests/index.test.tsx"
+  ],
+  "source": [
+   "packages/react-virtual/src/index.tsx"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "1c0e72b8e69950c5b4fe5a954cbf12cf37b37d45",
+  "date": "2026-12-22T17:10:21-05:00",
+  "subject": "fix(query): preserve error tags when undoing an empty cache update (#5719)",
+  "tests": [
+   "packages/toolkit/src/query/tests/optimisticUndo.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/core/buildThunks.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "1d7a9ad7eeb4b4d2c6d3dcb872a3426f174194ac",
+  "date": "2026-12-22T15:36:37Z",
+  "subject": "fix: preserve enumerable symbols when cloning patch values (#1354)",
+  "tests": [
+   "__tests__/patch.js"
+  ],
+  "source": [
+   "src/plugins/patches.ts"
+  ],
+  "lines": 36
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "1dbc2e61ca19890d06ff4574c4ab40708b314497",
+  "date": "2026-12-30T09:11:10+08:00",
+  "subject": "fix(reactivity): forward next arguments to custom array iterators (#16898)",
+  "tests": [
+   "packages/reactivity/__tests__/reactiveArray.spec.ts"
+  ],
+  "source": [
+   "packages/reactivity/src/arrayInstrumentations.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "1dedcd1fa7e77559192f8104756b37cdec6785c1",
+  "date": "2026-11-30T00:10:47-05:00",
+  "subject": "fix: preserve empty keys in issue dot paths (#1698)",
+  "tests": [
+   "library/src/methods/flatten/flatten.test.ts"
+  ],
+  "source": [
+   "library/src/methods/flatten/flatten.ts",
+   "library/src/utils/getDotPath/getDotPath.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "1e099241d9fa2dd2f029dd43a8488ba5ceae1f4e",
+  "date": "2026-11-15T14:39:35-08:00",
+  "subject": "fix(v4): list null in nullable enums in openapi-3.0 output (#6759)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/to-json-schema.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/json-schema-processors.ts",
+   "packages/zod/src/v4/core/to-json-schema.ts"
+  ],
+  "lines": 16
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "1e44fe97403b8d7bf13176d346b2300b47fa814f",
+  "date": "2026-12-10T21:52:16+01:00",
+  "subject": "fix(fromNodeHandler): remove middleware response listeners on `next()` (#1677)",
+  "tests": [
+   "test/app.test.ts"
+  ],
+  "source": [
+   "src/adapters.ts"
+  ],
+  "lines": 29
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "1e9355d168ac6a3689f496c8041600735549070f",
+  "date": "2026-12-30T10:42:20+09:00",
+  "subject": "fix[isEqual]: compare map object keys by deep equality (#2274)",
+  "tests": [
+   "packages/es-toolkit/benchmarks/bundle-size/isEqual.spec.ts",
+   "packages/es-toolkit/src/compat/predicate/isEqual.spec.ts"
+  ],
+  "source": [
+   "packages/es-toolkit/src/compat/_internal/baseIsEqualWith.ts"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "1ea4098db55f211a891dd857f011d5d483f9cc60",
+  "date": "2026-12-13T16:12:41-05:00",
+  "subject": "fix(creditCard): reject Mastercard and JCB prefixes outside their ranges (#1796)",
+  "tests": [
+   "library/src/actions/creditCard/creditCard.test.ts"
+  ],
+  "source": [
+   "library/src/actions/creditCard/creditCard.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "1f72c1a7388f803df8883903c8ba3e39a0d983b8",
+  "date": "2026-11-20T12:47:01+01:00",
+  "subject": "fix(markdown): preserve whitespace around formatted text (#8800)",
+  "tests": [
+   "packages/markdown/tests/integration/mark-whitespace.test.ts"
+  ],
+  "source": [
+   "packages/markdown/src/MarkdownManager.ts",
+   "packages/markdown/src/utils/expelMarkWhitespace.ts"
+  ],
+  "lines": 156
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "201a7435bb53c03539197293899743d7c77e2ef5",
+  "date": "2026-12-22T09:31:15+01:00",
+  "subject": "fix(experimental): no path on alias copies of groups",
+  "tests": [
+   "packages/router/src/experimental/route-resolver/generated-matcher.spec.ts",
+   "packages/router/src/unplugin/codegen/generateRouteResolver.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/unplugin/codegen/generateRouteResolver.ts"
+  ],
+  "lines": 48
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "220602091e1199e7bd4ecc990b2f739534aba673",
+  "date": "2026-12-23T09:58:54Z",
+  "subject": "fix(eslint-plugin): read transition class props in the order and blocklist rules (#5558)",
+  "tests": [
+   "packages-integrations/eslint-plugin/test/rules/blocklist.test.ts",
+   "packages-integrations/eslint-plugin/test/rules/order.test.ts"
+  ],
+  "source": [
+   "packages-integrations/eslint-plugin/src/constants.ts",
+   "packages-integrations/eslint-plugin/src/rules/blocklist.ts",
+   "packages-integrations/eslint-plugin/src/rules/order.ts"
+  ],
+  "lines": 51
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "22327164709d0577dd21575c60fab410221ca5f6",
+  "date": "2026-12-29T11:58:10+09:00",
+  "subject": "fix(cli): preserve UTF-8 characters across stdin chunks (#1406)",
+  "tests": [
+   "packages/cli/test/cli.test.ts"
+  ],
+  "source": [
+   "packages/cli/src/cli.ts"
+  ],
+  "lines": 1
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "227d97631abefcf48f7f1df575e10e4d3fc36ca4",
+  "date": "2026-12-27T12:12:12+01:00",
+  "subject": "fix(query-persist-client-core): keep persisting after a failed restore (#12493)",
+  "tests": [
+   "packages/query-persist-client-core/src/__tests__/persist.test.ts"
+  ],
+  "source": [
+   "packages/query-persist-client-core/src/persist.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "233526b1b43f2bfab9e155f2448629e88fc94c0a",
+  "date": "2026-12-28T00:05:36Z",
+  "subject": "fix(attributes): remove requested classes in one pass (#5957)",
+  "tests": [
+   "src/api/attributes.spec.ts"
+  ],
+  "source": [
+   "src/api/attributes.ts"
+  ],
+  "lines": 23
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "23767d4409405e7c648434aae88f9a686b0f4ef6",
+  "date": "2026-12-27T19:07:08+01:00",
+  "subject": "fix(query-persist-client-core): handle rejections in createPersister (#12793)",
+  "tests": [
+   "packages/query-persist-client-core/src/__tests__/createPersister.test.ts"
+  ],
+  "source": [
+   "packages/query-persist-client-core/src/createPersister.ts"
+  ],
+  "lines": 50
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "2475ec6d0395afc5b5ae6e2b334f7bdec1cf52a2",
+  "date": "2026-12-24T16:23:29+09:00",
+  "subject": "fix(manifest): key virtual entries by their id instead of resolving them against the cwd (#24233)",
+  "tests": [
+   "packages/vite/src/node/__tests__/build.spec.ts",
+   "playground/legacy/__tests__/legacy.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/manifest.ts"
+  ],
+  "lines": 12
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "247ed25153fd3ef03b81d04e800e60ee0076c977",
+  "date": "2026-12-21T10:04:21+09:00",
+  "subject": "fix(markdown-it): keep the fence token's attributes on the code element (#1374)",
+  "tests": [
+   "packages/markdown-it/test/async.test.ts",
+   "packages/markdown-it/test/index.test.ts"
+  ],
+  "source": [
+   "packages/markdown-it/src/async.ts",
+   "packages/markdown-it/src/common.ts",
+   "packages/markdown-it/src/core.ts"
+  ],
+  "lines": 79
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "249a8cc7bff82b3475653e7e704885b73c231169",
+  "date": "2026-12-23T18:19:49+08:00",
+  "subject": "fix(preset-wind4): support the min-<breakpoint> variant (#5583)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/variants/breakpoints.ts",
+   "packages-presets/preset-wind4/src/variants/default.ts"
+  ],
+  "lines": 45
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "257d6752952c5eee26a47528d6c8826c7b56060e",
+  "date": "2026-12-10T22:37:50+01:00",
+  "subject": "fix(middleware): catch unmatched route 404 in `onError` middleware (#1713)",
+  "tests": [
+   "test/bench/bundle.test.ts",
+   "test/middleware.test.ts"
+  ],
+  "source": [
+   "src/h3.ts",
+   "src/utils/middleware.ts"
+  ],
+  "lines": 35
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "260c14ba188ad9b1c3134b3cc869f6beda701cc6",
+  "date": "2026-12-30T19:56:24+01:00",
+  "subject": "fix(solid-virtual): keep rows in place after a scroll correction is held in Safari (#1508)",
+  "tests": [
+   "packages/solid-virtual/tests/held-correction.test.ts"
+  ],
+  "source": [
+   "packages/solid-virtual/src/index.tsx"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "267a06c78607fe9f3c0769edac944bb252720a00",
+  "date": "2026-12-21T10:00:58+09:00",
+  "subject": "fix(engine-javascript): consume full multi-digit backreference escapes in prefilter (#1377)",
+  "tests": [
+   "packages/engine-javascript/test/prefilter.test.ts",
+   "packages/engine-javascript/test/search-cache.test.ts"
+  ],
+  "source": [
+   "packages/engine-javascript/src/prefilter.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "269ad2201fedb9b16564354614a84a8f0a36fc1f",
+  "date": "2026-12-22T17:35:49-05:00",
+  "subject": "fix(query): surface errors thrown by an endpoint's `forceRefetch` (#5661)",
+  "tests": [
+   "packages/toolkit/src/query/tests/buildInitiate.test.tsx",
+   "packages/toolkit/src/query/tests/infiniteQueries.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/core/buildInitiate.ts"
+  ],
+  "lines": 20
+ },
+ {
+  "library": "axios/axios",
+  "sha": "26fd9fd43a0c8690341a4254abcd60649c27e9c2",
+  "date": "2026-12-08T20:54:22+02:00",
+  "subject": "fix(fetch): send native FormData as multipart/form-data in Node.js (#11351)",
+  "tests": [
+   "tests/unit/adapters/fetch.test.js"
+  ],
+  "source": [
+   "lib/adapters/fetch.js"
+  ],
+  "lines": 50
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "288086de8fe7b6e00d2c96f112056d06f754cee4",
+  "date": "2026-12-23T20:09:56-05:00",
+  "subject": "fix(store): avoid spurious notifications when atoms stay undefined (#6098)",
+  "tests": [
+   "packages/xstate-store/test/atom.test.ts"
+  ],
+  "source": [
+   "packages/xstate-store/src/atom.ts"
+  ],
+  "lines": 14
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "2931c57098f45865f488d5a1eb2cbca912834a28",
+  "date": "2026-12-14T16:56:14+09:00",
+  "subject": "fix(css): omit generated CSS `?url` modules from sourcemaps (#24435)",
+  "tests": [
+   "playground/css-sourcemap/__tests__/css-sourcemap.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/css.ts"
+  ],
+  "lines": 19
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "2a343ed2a4ffbea73fb83862ee1e317662292481",
+  "date": "2026-11-20T09:34:58-08:00",
+  "subject": "fix(v4): let z.intersection merge cyclic outputs instead of overflowing (#6764)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/cyclic-data.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/schemas.ts"
+  ],
+  "lines": 76
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "2ac12eba2a23c2424092156227db8e1bef7a2c46",
+  "date": "2026-12-17T18:31:43+09:00",
+  "subject": "fix(server): ignore directories in isFileReadable (#24414)",
+  "tests": [
+   "packages/vite/src/node/__tests__/utils.spec.ts",
+   "playground/html/__tests__/html.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/utils.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "2b07503c885c7741014fce6a5f7de91edae417ca",
+  "date": "2026-12-19T13:40:53+09:00",
+  "subject": "fix(jsx/dom): keep the focus when a list followed by a sibling is updated (#5779)",
+  "tests": [
+   "src/jsx/dom/index.test.tsx"
+  ],
+  "source": [
+   "src/jsx/dom/render.ts"
+  ],
+  "lines": 24
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "2b374737b68f76eef60a40e892a063f14ee6b49e",
+  "date": "2026-12-13T13:30:23-05:00",
+  "subject": "fix(multipleOf): report an issue for a zero bigint divisor (#1692)",
+  "tests": [
+   "library/src/actions/multipleOf/multipleOf.test.ts"
+  ],
+  "source": [
+   "library/src/actions/multipleOf/multipleOf.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "axios/axios",
+  "sha": "2b8e022e4d8f3148ce9faa9641f270f4a1e83886",
+  "date": "2026-12-21T17:39:36+02:00",
+  "subject": "fix(utils): ignore a non-function replacer in toJSONObject (#11587)",
+  "tests": [
+   "tests/unit/utils.test.js"
+  ],
+  "source": [
+   "lib/utils.js"
+  ],
+  "lines": 12
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "2d12c8f7c0e9415b25d30fc624fad23b75cca966",
+  "date": "2026-12-22T16:09:17-05:00",
+  "subject": "fix(core): look up machineFromJSON sources by own key (#6052)",
+  "tests": [
+   "packages/core/test/json.test.ts"
+  ],
+  "source": [
+   "packages/core/src/machineFromJSON.ts"
+  ],
+  "lines": 44
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "2d66fcf18cfc1c15dfbbb18087d2c4540fe2e3f0",
+  "date": "2026-11-29T23:01:55-05:00",
+  "subject": "fix(base64): avoid RangeError on long strings in V8 (#1733)",
+  "tests": [
+   "library/src/actions/base64/base64.test.ts"
+  ],
+  "source": [
+   "library/src/regex.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "axios/axios",
+  "sha": "2df7452a703afd1a8e006e95966948391ebe0259",
+  "date": "2026-12-08T19:22:59+02:00",
+  "subject": "fix: send a Blob or File body's type as Content-Type in the fetch and XHR adapters (#11532)",
+  "tests": [
+   "tests/unit/adapters/fetch.test.js",
+   "tests/unit/adapters/http.test.js"
+  ],
+  "source": [
+   "lib/core/dispatchRequest.js"
+  ],
+  "lines": 11
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1",
+  "date": "2026-11-10T18:53:00+01:00",
+  "subject": "fix(static): join `indexNames` on a single `/` while keeping extension fallbacks (#1585)",
+  "tests": [
+   "test/static.test.ts"
+  ],
+  "source": [
+   "src/utils/static.ts"
+  ],
+  "lines": 25
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "2fbee876cd2d60d7ef6992f6f1df2fac01536add",
+  "date": "2026-12-21T10:41:24+09:00",
+  "subject": "fix(engine-javascript): parse escaped character-class range bounds in prefilter (#1383)",
+  "tests": [
+   "packages/engine-javascript/test/prefilter.test.ts"
+  ],
+  "source": [
+   "packages/engine-javascript/src/prefilter.ts"
+  ],
+  "lines": 155
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "30c0f8b386a6733a57eccaa08596bdb5ac5c4897",
+  "date": "2026-12-30T08:27:15+08:00",
+  "subject": "fix(compiler-sfc): keep function body variables out of parameter defaults in props destructure (#16885)",
+  "tests": [
+   "packages/compiler-sfc/__tests__/compileScript/definePropsDestructure.spec.ts"
+  ],
+  "source": [
+   "packages/compiler-sfc/src/script/definePropsDestructure.ts"
+  ],
+  "lines": 27
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "30df66500a2fa0d3987cc58f9f19dda63abcd827",
+  "date": "2026-11-02T14:01:46+01:00",
+  "subject": "fix(extension-code-block-lowlight): skip document scan on selection-only transactions (#8679)",
+  "tests": [
+   "packages/extension-code-block-lowlight/src/code-block-lowlight.test.ts"
+  ],
+  "source": [
+   "packages/extension-code-block-lowlight/src/lowlight-plugin.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "3202cedf255f9cb1df1b790ae481b8aa04009813",
+  "date": "2026-12-14T00:01:29-08:00",
+  "subject": "fix(v4): keep validate's when checks off unfinished values, and order tuple issues by path (#6815)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/tuple.test.ts",
+   "packages/zod/src/v4/classic/tests/validate.test.ts",
+   "packages/zod/src/v4/core/tests/compile-generative.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/memoizer.ts",
+   "packages/zod/src/v4/core/schemas.ts"
+  ],
+  "lines": 66
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "3236018d69bc3daf337c70a02470af20f2f9d4d6",
+  "date": "2026-12-24T10:32:08+08:00",
+  "subject": "fix(compiler): keep parentStack balanced on skipped TS nodes (#16780)",
+  "tests": [
+   "packages/compiler-core/__tests__/transforms/transformExpressions.spec.ts",
+   "packages/compiler-core/__tests__/utils.spec.ts",
+   "packages/compiler-sfc/__tests__/compileScript/definePropsDestructure.spec.ts"
+  ],
+  "source": [
+   "packages/compiler-core/src/babelUtils.ts",
+   "packages/compiler-sfc/src/script/definePropsDestructure.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "32f4352d12f7d987ce310fffa67394718a116ae1",
+  "date": "2026-12-30T19:39:08+09:00",
+  "subject": "fix(jsx/signal): keep the JSON of a signal and a computed (#5850)",
+  "tests": [
+   "src/jsx/signal/index.test.tsx"
+  ],
+  "source": [
+   "src/jsx/signal/index.ts"
+  ],
+  "lines": 8
+ },
+ {
+  "library": "axios/axios",
+  "sha": "3384a7c37c24e1a2d3d1f4a0a173fbec33680482",
+  "date": "2026-12-20T19:31:52+02:00",
+  "subject": "fix(http): stop leaving a socket destroy listener on keep-alive sockets (#11442)",
+  "tests": [
+   "tests/unit/adapters/http.test.js"
+  ],
+  "source": [
+   "lib/adapters/http.js"
+  ],
+  "lines": 40
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "342a7ef24913dcb3398c1a10404cf86a982e69e3",
+  "date": "2026-12-22T12:43:41+01:00",
+  "subject": "fix: keep patches for a draft that is also referenced from a new object (#1359)",
+  "tests": [
+   "__tests__/base.js",
+   "__tests__/patch.js"
+  ],
+  "source": [
+   "src/core/finalize.ts"
+  ],
+  "lines": 16
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "37f596f011a93f154333af1f8e72604b2ad0cc9b",
+  "date": "2026-11-28T14:52:20-05:00",
+  "subject": "fix(query): don't reuse an object with different keys in copyWithStructuralSharing (#5652)",
+  "tests": [
+   "packages/toolkit/src/query/tests/buildHooks.test.tsx",
+   "packages/toolkit/src/query/tests/copyWithStructuralSharing.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/utils/copyWithStructuralSharing.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "3946d0383fee1b18af1ae95d2620ba0138d1ac91",
+  "date": "2026-12-16T13:02:35+01:00",
+  "subject": "fix(virtual-core): stop rebuilding the layout per resized row with anchorTo end (#1462)",
+  "tests": [
+   "packages/virtual-core/tests/anchor-end.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 87
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "397574c1a3839429e322e489f9ef4a7b4e4b2fa5",
+  "date": "2026-12-10T13:59:57+09:00",
+  "subject": "fix(linear-router): match a regex parameter that matches zero characters (#5735)",
+  "tests": [
+   "src/router/linear-router/router.test.ts"
+  ],
+  "source": [
+   "src/router/linear-router/router.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "3acb845b3bddd793ada6f643f24ce22730e7287f",
+  "date": "2026-12-24T10:54:04+08:00",
+  "subject": "fix(reactivity): handle effect stopped during its own run (#16784)",
+  "tests": [
+   "packages/reactivity/__tests__/effect.spec.ts"
+  ],
+  "source": [
+   "packages/reactivity/src/effect.ts"
+  ],
+  "lines": 67
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "3b79358d5d659fa7195ef7a5e992925849f5beeb",
+  "date": "2026-12-14T18:10:15+09:00",
+  "subject": "fix(server): resolve waitForRequestsIdle on close (#24434)",
+  "tests": [
+   "packages/vite/src/node/__tests__/environment.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/server/environment.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "3d0a43c09327ae8bd3f289b8e23d642c411efefc",
+  "date": "2026-12-19T00:09:50+01:00",
+  "subject": "fix(validate): preserve null returned by a custom validator (#1740)",
+  "tests": [
+   "test/validate.test.ts"
+  ],
+  "source": [
+   "src/utils/body.ts",
+   "src/utils/internal/validate.ts",
+   "src/utils/request.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "3df015d5a915268135baa95f744fa07c8a0ac2d7",
+  "date": "2026-12-10T14:26:55+09:00",
+  "subject": "fix(router): reject a regex parameter that starts with ^ in RegExpRouter and PatternRouter (#5738)",
+  "tests": [
+   "src/hono.test.ts",
+   "src/router/pattern-router/router.test.ts",
+   "src/router/reg-exp-router/router.test.ts"
+  ],
+  "source": [
+   "src/router/pattern-router/router.ts",
+   "src/router/reg-exp-router/node.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "3dfcf36b669dd86f6591a2947a60f137cc885d56",
+  "date": "2026-12-17T15:22:26+01:00",
+  "subject": "fix(lit-query/mutationOptions): add overloads for options with and without 'mutationKey' (#12839)",
+  "tests": [
+   "packages/lit-query/src/__tests__/mutationOptions.test-d.ts"
+  ],
+  "source": [
+   "packages/lit-query/src/mutationOptions.ts"
+  ],
+  "lines": 101
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "3e8ed5eb770468be12e939a04f0a2af8a58c82c1",
+  "date": "2026-12-28T21:23:22Z",
+  "subject": "fix(extract): keep `__proto__` as an own result key (#5818)",
+  "tests": [
+   "src/api/extract.spec.ts"
+  ],
+  "source": [
+   "src/api/css.ts",
+   "src/api/extract.ts",
+   "src/api/own-property.ts"
+  ],
+  "lines": 47
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "408dd6b24538c3d4c58b25d8a1ce4347de6bc675",
+  "date": "2026-12-10T14:12:26+09:00",
+  "subject": "fix(router): pass the route path to UnsupportedPathError in LinearRouter and PatternRouter (#5737)",
+  "tests": [
+   "src/router/linear-router/router.test.ts",
+   "src/router/pattern-router/router.test.ts"
+  ],
+  "source": [
+   "src/router/linear-router/router.ts",
+   "src/router/pattern-router/router.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "41e286c2a1233a3b088d2d2608f2209536b73aea",
+  "date": "2026-11-20T09:34:51-08:00",
+  "subject": "fix(v4): stop shared nodes from doubling the issue count per level (#6763)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/cyclic-data.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/memoizer.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "436a48c8be72ea361df1126525dfb09e9a01efa4",
+  "date": "2026-12-24T11:34:59+08:00",
+  "subject": "fix(hydration): apply select values and track reactive styles (#16818)",
+  "tests": [
+   "packages/runtime-core/__tests__/hydration.spec.ts"
+  ],
+  "source": [
+   "packages/runtime-core/src/hydration.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "43f0ef43ff7ce8042f02ed92f21a6420ebe47aaa",
+  "date": "2026-11-22T12:43:41-08:00",
+  "subject": "fix(v4): report an issue every union option shares once, beside the union (#6772)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+   "packages/zod/src/v4/classic/tests/union.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/schemas.ts"
+  ],
+  "lines": 74
+ },
+ {
+  "library": "axios/axios",
+  "sha": "4417c7e2e485375905f028ed642b8cad86a39d38",
+  "date": "2026-11-02T13:15:06+02:00",
+  "subject": "fix(core): measure response duration with performance.now() (#11411)",
+  "tests": [
+   "tests/unit/adapters/responseDuration.test.js",
+   "tests/unit/core/dispatchRequest.test.js"
+  ],
+  "source": [
+   "lib/core/dispatchRequest.js"
+  ],
+  "lines": 37
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "44dcdb8a6383524edbeb4e2d6ab6a58714e7495c",
+  "date": "2026-12-30T10:46:50+09:00",
+  "subject": "fix[compat/truncate]: count emoji sequences as one character like Lodash (#2209)",
+  "tests": [
+   "packages/es-toolkit/benchmarks/bundle-size/truncate.spec.ts",
+   "packages/es-toolkit/src/compat/string/truncate.spec.ts"
+  ],
+  "source": [
+   "packages/es-toolkit/src/compat/string/truncate.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "45a52a771c8c09db66bee3902134fafb0f393557",
+  "date": "2026-11-26T20:24:34+01:00",
+  "subject": "fix:  finalize entries in replacement Sets (#1375)",
+  "tests": [
+   "__tests__/set-finalization.js"
+  ],
+  "source": [
+   "src/core/finalize.ts"
+  ],
+  "lines": 24
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "4659997c15ac9cff59be1b3fcc0be8381a6ea2b0",
+  "date": "2026-12-17T00:59:24Z",
+  "subject": "fix[allKeyed]: preserve enumerable symbol keys (#2252)",
+  "tests": [
+   "src/promise/allKeyed.spec.ts"
+  ],
+  "source": [
+   "src/promise/allKeyed.ts"
+  ],
+  "lines": 8
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "46e06b19a2c4052e51b7a40f60644c0a1e2eccda",
+  "date": "2026-12-23T18:54:27+09:00",
+  "subject": "fix(asset): check the loaded module when deciding whether to inline an entry asset (#24278)",
+  "tests": [
+   "packages/vite/src/node/__tests__/build.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/asset.ts"
+  ],
+  "lines": 36
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "49b808a76af3c5be9761600d224325995821ed9b",
+  "date": "2026-12-18T17:23:55Z",
+  "subject": "fix(unplugin): warn for unknown params.path names (#3060)",
+  "tests": [
+   "packages/router/src/unplugin/codegen/generateReplacedFilesWarnings.spec.ts",
+   "packages/router/src/unplugin/core/tree.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/unplugin/codegen/generateReplacedFilesWarnings.ts",
+   "packages/router/src/unplugin/core/context.ts",
+   "packages/router/src/unplugin/core/treeNodeValue.ts",
+   "packages/router/src/unplugin/diagnostics.ts"
+  ],
+  "lines": 46
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "4ad9d1814565a4238e6d4096c097e224074b86a1",
+  "date": "2026-12-24T11:43:43+09:00",
+  "subject": "fix(config): preserve `true` when merging `preview.allowedHosts` (#24589)",
+  "tests": [
+   "packages/vite/src/node/__tests__/config.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/utils.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "4b6482e1a93fc57c6326f4c9e888d2459f2b68cb",
+  "date": "2026-12-23T09:27:34Z",
+  "subject": "fix(preset-wind4): assign non-color decoration arbitrary values as is (#5618)",
+  "tests": [
+   "test/preset-wind4-tailwind4-composition.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/rules/decoration.ts"
+  ],
+  "lines": 15
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "4ba87a65af2b9bd689e9dc38a6b6acb449f6671d",
+  "date": "2026-12-21T10:07:22-05:00",
+  "subject": "fix(webmcp): honor cancellation before reading state (#6040)",
+  "tests": [
+   "packages/xstate-webmcp/test/store.test.ts"
+  ],
+  "source": [
+   "packages/xstate-webmcp/src/webmcp.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "4bc1645448ecd790a52e81b8ac1b807aec901b2b",
+  "date": "2026-12-10T23:49:53+01:00",
+  "subject": "fix(request): preserve non-configurable read-only properties in requestWithURL (#1687)",
+  "tests": [
+   "test/unit/request.test.ts"
+  ],
+  "source": [
+   "src/utils/request.ts"
+  ],
+  "lines": 17
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "4c1f1fbd5bc9dd82cbdbf473e770450f1a7de234",
+  "date": "2026-12-17T18:00:22+01:00",
+  "subject": "fix(volar): use ts.idText for identifiers in vue-tsc",
+  "tests": [
+   "packages/router/src/volar/entries/sfc-typed-router.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/volar/utils/typed-router.ts"
+  ],
+  "lines": 15
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "4c5e2648a7a3a4141a22b77f875f5d9c4118c5c0",
+  "date": "2026-12-21T10:00:17+09:00",
+  "subject": "fix(rehype): accept core highlighters in rehypeShikiFromHighlighter (#1347)",
+  "tests": [
+   "packages/rehype/test/core.test.ts"
+  ],
+  "source": [
+   "packages/rehype/src/core.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "4d37e43690e1150f7e2830127fc14bec279a7e66",
+  "date": "2026-10-21T08:13:05+02:00",
+  "subject": "fix: draft relocated base objects at previously assigned indices in array-methods plugin (#1314)",
+  "tests": [
+   "__tests__/base.js"
+  ],
+  "source": [
+   "src/core/proxy.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "4e12d593189e6fcc7f43b2624eeb85e527d9d213",
+  "date": "2026-12-13T22:43:45-08:00",
+  "subject": "fix(v4): apply a compiled default when a check rewrites the value to undefined (#6829)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/validate.test.ts",
+   "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+   "packages/zod/src/v4/core/tests/compile-generative.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/compile.ts"
+  ],
+  "lines": 137
+ },
+ {
+  "library": "axios/axios",
+  "sha": "4ee8d46fc463770b8f5da718d5449a5b027b2c08",
+  "date": "2026-11-11T14:36:20+02:00",
+  "subject": "fix(fetch): close source streams after size-limit errors (#11239)",
+  "tests": [
+   "tests/unit/adapters/fetchStreamCleanup.test.js"
+  ],
+  "source": [
+   "lib/helpers/trackStream.js"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "4f6c3d2da33a5fe8437a0d21177e327893962bf8",
+  "date": "2026-12-21T10:00:47+09:00",
+  "subject": "fix: load embedded sub-grammars for mdx and shorthand functions (#1366)",
+  "tests": [
+   "packages/shiki/test/shorthands-mdx.test.ts"
+  ],
+  "source": [
+   "packages/core/src/constructors/bundle-factory.ts",
+   "packages/core/src/utils/strings.ts"
+  ],
+  "lines": 156
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "4f9f6436fa98b7f5e705fb9b5370416ea8a2d7d5",
+  "date": "2026-12-29T23:52:58Z",
+  "subject": "fix(core): evaluate can() and check() with the snapshot's actor (#6093)",
+  "tests": [
+   "packages/core/test/state.test.ts"
+  ],
+  "source": [
+   "packages/core/src/StateMachine.ts",
+   "packages/core/src/inertActorScope.ts"
+  ],
+  "lines": 57
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "4fb505c78b5c95281fa25f1300155fb5e6fd2ad1",
+  "date": "2026-12-21T12:12:52+09:00",
+  "subject": "fix(resolve): handle browser field false exclusion in resolvePackageEntry (#24522)",
+  "tests": [
+   "packages/vite/src/node/__tests__/plugins/resolve.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/resolve.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "5216bb181a803fe46af5dc2848c19463cd6e7067",
+  "date": "2026-12-15T09:25:14+09:00",
+  "subject": "fix(compat/assignWith, compat/assignInWith, compat/extendWith): preserve null customizer results (#2207)",
+  "tests": [
+   "src/compat/object/assignInWith.spec.ts",
+   "src/compat/object/assignWith.spec.ts",
+   "src/compat/object/extendWith.spec.ts"
+  ],
+  "source": [
+   "src/compat/object/assignInWith.ts",
+   "src/compat/object/assignWith.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "528c479b63adac93f403633915be864ea9a80626",
+  "date": "2026-12-10T14:34:41+09:00",
+  "subject": "fix(client): escape the parameter name in replaceUrlParam (#5739)",
+  "tests": [
+   "src/client/utils.test.ts"
+  ],
+  "source": [
+   "src/client/utils.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "52ae00d49dfed4435783c44792503f85e5b84f6a",
+  "date": "2026-12-21T19:19:36+09:00",
+  "subject": "fix(wasm): handle reserved export names (#24549)",
+  "tests": [
+   "playground/wasm/__tests__/wasm.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/wasm.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "52b935e2eeba9aeaab4359c41be6a4b1c47f719b",
+  "date": "2026-12-01T12:33:21+01:00",
+  "subject": "fix(suggestion): ignore keydown events during IME composition (#8852)",
+  "tests": [
+   "packages/suggestion/tests/integration/suggestion.test.ts"
+  ],
+  "source": [
+   "packages/suggestion/src/plugin/props.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "530806645d1216e537baadf85b1986263e95d276",
+  "date": "2026-12-13T22:07:53-05:00",
+  "subject": "fix(assert): respect the globally configured language (#1798)",
+  "tests": [
+   "library/src/methods/assert/assert.test.ts"
+  ],
+  "source": [
+   "library/src/methods/assert/assert.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "axios/axios",
+  "sha": "530adb0aa507a927a8c7efc1e129c9561e546bf5",
+  "date": "2026-11-15T10:40:56+02:00",
+  "subject": "fix(core): reject nullish url in getUri like dispatched requests (#11453)",
+  "tests": [
+   "tests/unit/api.test.js",
+   "tests/unit/core/dispatchRequest.test.js"
+  ],
+  "source": [
+   "lib/core/Axios.js",
+   "lib/core/assertValidRequestUrl.js",
+   "lib/core/dispatchRequest.js"
+  ],
+  "lines": 122
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "54e0dd633b957f8008bf83671728b00f39a26f73",
+  "date": "2026-12-30T08:55:06+08:00",
+  "subject": "fix(reactivity): pause tracking when running watcher cleanups (#16889)",
+  "tests": [
+   "packages/reactivity/__tests__/watch.spec.ts"
+  ],
+  "source": [
+   "packages/reactivity/src/watch.ts"
+  ],
+  "lines": 22
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "55482292bab0cdc8c30856e6bb8869b441e93a26",
+  "date": "2026-12-18T13:48:46+08:00",
+  "subject": "fix(runtime-core): avoid destructuring directive tuples to work around a Safari JIT bug (#16731)",
+  "tests": [
+   "packages/runtime-core/__tests__/directives.spec.ts"
+  ],
+  "source": [
+   "packages/runtime-core/src/directives.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "55ac1edeb69b0cfe088582e2bc9bf032e0199336",
+  "date": "2026-12-23T09:46:10Z",
+  "subject": "fix(language-server): wait for the config before answering startup requests (#5620)",
+  "tests": [
+   "packages-integrations/language-server/test/server.test.ts"
+  ],
+  "source": [
+   "packages-integrations/language-server/src/capabilities/colorProvider.ts",
+   "packages-integrations/language-server/src/server.ts"
+  ],
+  "lines": 38
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "566a9f54a77fc57b69c1a3e04f2fbe937713fa69",
+  "date": "2026-12-15T09:24:36+09:00",
+  "subject": "fix(compat/conformsTo): invoke predicates in reverse key order (#2206)",
+  "tests": [
+   "src/compat/predicate/conformsTo.spec.ts"
+  ],
+  "source": [
+   "src/compat/predicate/conformsTo.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "581a40d875fbb04b073b2ab9b4ce8cf6c5b64a5a",
+  "date": "2026-12-22T14:53:10-05:00",
+  "subject": "fix(toolkit): clamp the `fetchBaseQuery` timeout to the maximum timer delay (#5673)",
+  "tests": [
+   "packages/toolkit/src/query/tests/fetchBaseQuery.test.tsx"
+  ],
+  "source": [
+   "packages/toolkit/src/query/fetchBaseQuery.ts",
+   "packages/toolkit/src/query/utils/signals.ts"
+  ],
+  "lines": 8
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "5821bf7e759ea1d9896749ff260595eb0cc48970",
+  "date": "2026-12-15T16:54:38+01:00",
+  "subject": "fix(react): stop copying every node view portal when one is added or removed (#8712)",
+  "tests": [
+   "packages/react/src/EditorContent.test.ts"
+  ],
+  "source": [
+   "packages/react/src/EditorContent.tsx"
+  ],
+  "lines": 34
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "58a926464f0d6bb7a41b1215fbffee49326d0608",
+  "date": "2026-11-20T11:24:47-05:00",
+  "subject": "fix(checkItems): respect abortEarly when collecting issues (#1702)",
+  "tests": [
+   "library/src/actions/checkItems/checkItems.test.ts",
+   "library/src/actions/checkItems/checkItemsAsync.test.ts"
+  ],
+  "source": [
+   "library/src/actions/checkItems/checkItems.ts",
+   "library/src/actions/checkItems/checkItemsAsync.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "5bd9a39d3160fb024b4d2dbaea8c5788bf9ec984",
+  "date": "2026-12-07T16:50:20+01:00",
+  "subject": "fix(markdown): preserve HTML comments in headings (#8451)",
+  "tests": [
+   "demos/src/Markdown/Parse/index.spec.ts",
+   "packages/markdown/tests/integration/html-comments.test.ts"
+  ],
+  "source": [
+   "packages/markdown/src/MarkdownManager.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "5bf69b3148b1aea42ccb0c2203e760fed80ddf93",
+  "date": "2026-12-23T09:46:46Z",
+  "subject": "fix(inspector): run middlewares before catch-all middlewares of other plugins (#5619)",
+  "tests": [
+   "packages-integrations/inspector/test/vite.test.ts"
+  ],
+  "source": [
+   "packages-integrations/inspector/src/index.ts"
+  ],
+  "lines": 136
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "5c2b41f2d6f0f5b1fed1bfd66165b74580d60b82",
+  "date": "2026-11-22T12:39:45-08:00",
+  "subject": "fix(v4): parse a cyclic node again once a node it skipped fails (#6768)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/cyclic-data.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/memoizer.ts"
+  ],
+  "lines": 104
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "60244e1fa209bfdfa215d1c2c7eda14a17c896cc",
+  "date": "2026-12-14T16:42:39+09:00",
+  "subject": "fix(bundled-dev): keep the query and hash on emitted asset URLs (#24305)",
+  "tests": [
+   "playground/assets/__tests__/assets.spec.ts",
+   "playground/assets/__tests__/encoded-base/assets-encoded-base.spec.ts",
+   "playground/assets/__tests__/relative-base/assets-relative-base.spec.ts",
+   "playground/assets/__tests__/runtime-base/assets-runtime-base.spec.ts",
+   "playground/assets/__tests__/url-base/assets-url-base.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/asset.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "60cf89280257b3a45782445553c642a753b9fb07",
+  "date": "2026-12-21T10:06:38+09:00",
+  "subject": "fix(core,twoslash): run builtin decorations before normal transformers and clear popup decorations (#1174)",
+  "tests": [
+   "packages/core/test/transformers.test.ts",
+   "packages/twoslash/test/rich.test.ts"
+  ],
+  "source": [
+   "packages/core/src/highlight/_get-transformers.ts",
+   "packages/twoslash/src/renderer-rich.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "60e0288b948b8b73dab58f45f92072b5f05b9a6a",
+  "date": "2026-11-03T17:40:36+01:00",
+  "subject": "fix(extension-link): apply defaultProtocol to pasted links (#8500)",
+  "tests": [
+   "packages/extension-link/tests/integration/link.test.ts"
+  ],
+  "source": [
+   "packages/extension-link/src/link.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "6116863c4f45571e6bad790c4cab0ebd1246d387",
+  "date": "2026-12-17T14:50:56Z",
+  "subject": "fix(experimental): decode hash before scrolling (#3050)",
+  "tests": [
+   "packages/router/src/experimental/scroll.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/experimental/scroll-restoration.ts"
+  ],
+  "lines": 8
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "615af2fdac287d23f1185d351821af8a26863596",
+  "date": "2026-11-16T10:47:43-05:00",
+  "subject": "fix(codegen): escape `*/` in descriptions written to generated comments (#5613)",
+  "tests": [
+   "packages/rtk-query-codegen-openapi/test/generateEndpoints.test.ts"
+  ],
+  "source": [
+   "packages/rtk-query-codegen-openapi/src/generate.ts"
+  ],
+  "lines": 22
+ },
+ {
+  "library": "axios/axios",
+  "sha": "619788552f66c47798a5ce6c9e9fb6fae0126304",
+  "date": "2026-12-08T07:49:41+02:00",
+  "subject": "fix(http): report timeout while the response body is downloading (#11534)",
+  "tests": [
+   "tests/unit/adapters/http.test.js"
+  ],
+  "source": [
+   "lib/adapters/http.js"
+  ],
+  "lines": 39
+ },
+ {
+  "library": "axios/axios",
+  "sha": "667bfc8267498f8d8ba20b7c8d5dae790a3e709e",
+  "date": "2026-12-20T18:59:38+02:00",
+  "subject": "fix(core): do not write url into the caller's config in axios(url, config) (#11470)",
+  "tests": [
+   "tests/unit/axios.test.js",
+   "tests/unit/prototypePollution.test.js"
+  ],
+  "source": [
+   "lib/core/Axios.js",
+   "lib/core/mergeConfig.js"
+  ],
+  "lines": 39
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "66ef48a28b5dad4e054d0ced542b7214abe01375",
+  "date": "2026-12-21T01:10:06Z",
+  "subject": "fix[pad, padStart, padEnd]: preserve Unicode symbols in compat padding (#2282)",
+  "tests": [
+   "src/compat/string/pad.spec.ts",
+   "src/compat/string/padEnd.spec.ts",
+   "src/compat/string/padStart.spec.ts"
+  ],
+  "source": [
+   "src/compat/_internal/createPadding.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "6731c9449bf0e87398fdcb706f00e0a20f6990cb",
+  "date": "2026-12-21T10:00:27+09:00",
+  "subject": "fix(core): ignore non-SGR escape sequences when highlighting ansi (#1352)",
+  "tests": [
+   "packages/shiki/test/ansi.test.ts"
+  ],
+  "source": [
+   "packages/core/src/highlight/code-to-tokens-ansi.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "68b75a9b6cec68918ead8c34ae6e95c37d4332d5",
+  "date": "2026-11-19T20:06:08-05:00",
+  "subject": "fix(base64): reject non-ASCII characters accepted by Unicode case folding (#1719)",
+  "tests": [
+   "library/src/actions/base64/base64.test.ts"
+  ],
+  "source": [
+   "library/src/regex.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "6a714967f182bc350044c8d87b99f2cbe14ccb89",
+  "date": "2026-12-11T14:29:11+01:00",
+  "subject": "fix(core): convert duration fractions exactly (#6022)",
+  "tests": [
+   "packages/core/test/durationDigits.test.ts",
+   "packages/xstate-scxml/test/durationDigits.test.ts"
+  ],
+  "source": [
+   "packages/core/src/delay.ts",
+   "packages/core/src/machineFromJSON.ts",
+   "packages/xstate-scxml/src/runtime.ts"
+  ],
+  "lines": 56
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "6bcdd74c7d4dc20acb4e4d554ab8bb6340edcc9b",
+  "date": "2026-12-17T16:33:02Z",
+  "subject": "fix(experimental): improve scroll restoration defaults (#3053)",
+  "tests": [
+   "packages/router/e2e/scroll-restoration/index.ts",
+   "packages/router/e2e/specs/scroll-restoration.spec.ts",
+   "packages/router/src/experimental/scroll-restoration.spec.ts",
+   "packages/router/src/experimental/scroll.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/experimental/scroll-restoration.ts"
+  ],
+  "lines": 54
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "6c285e1866940c52bef3b69db70cfc05cb20331b",
+  "date": "2026-12-15T09:26:21+09:00",
+  "subject": "fix[isEqual, isEqualWith]: compare the bytes of DataViews (#2267)",
+  "tests": [
+   "benchmarks/bundle-size/isEqual.spec.ts",
+   "src/compat/predicate/isEqual.spec.ts",
+   "src/predicate/isEqual.spec.ts"
+  ],
+  "source": [
+   "src/compat/_internal/baseIsEqualWith.ts",
+   "src/predicate/isEqualWith.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "6cfa774493f0fcd82e59fc64726bf42cd197fca8",
+  "date": "2026-12-05T14:57:54+01:00",
+  "subject": "fix(core): diagnose unconditional FSM eventless self-loops (#5947)",
+  "tests": [
+   "packages/core/test/fsm.always.test.ts"
+  ],
+  "source": [
+   "packages/core/src/fsm.ts"
+  ],
+  "lines": 21
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "6da1aafc4af9ece6ad98299d2484b71d4a900159",
+  "date": "2026-12-21T10:42:31+09:00",
+  "subject": "fix(rehype): unwrap Root node when replacing code element (#1061)",
+  "tests": [
+   "packages/rehype/test/core.test.ts"
+  ],
+  "source": [
+   "packages/rehype/src/core.ts"
+  ],
+  "lines": 27
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "6e40480fd01c74b5568bd0a36ba4a7d5d8abcdd2",
+  "date": "2026-12-16T07:30:51Z",
+  "subject": "fix[cloneDeep]: preserve lastModified when cloning a File (#2270)",
+  "tests": [
+   "benchmarks/bundle-size/cloneDeep.spec.ts",
+   "tests/browser-compat/manual-cases.mjs"
+  ],
+  "source": [
+   "src/object/cloneDeepWith.ts"
+  ],
+  "lines": 1
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "6f60c10694ad804d837e7a4f71cb607e2a862bb8",
+  "date": "2026-12-04T12:15:43+01:00",
+  "subject": "fix(drag-handle): keep short blocks as drag targets (#8885)",
+  "tests": [
+   "demos/src/Extensions/DragHandle/React/index.spec.ts"
+  ],
+  "source": [
+   "packages/extension-drag-handle/src/drag-handle-plugin.ts",
+   "packages/extension-drag-handle/src/helpers/dragHandler.ts"
+  ],
+  "lines": 15
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "6ff46b69728b229cc6f230749f42736eab3a56b1",
+  "date": "2026-12-21T11:22:41+09:00",
+  "subject": "fix(stream): copy token arrays in ShikiStreamTokenizer.clone (#1384)",
+  "tests": [
+   "packages/stream/test/tokenizer.test.ts"
+  ],
+  "source": [
+   "packages/stream/src/tokenizer.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "709ed26df563e772aca50b059c53fbba6349f39a",
+  "date": "2026-11-16T14:33:45-05:00",
+  "subject": "fix(toolkit): `fetchBaseQuery` timeouts when a request provides a signal (#5595)",
+  "tests": [
+   "packages/toolkit/src/query/tests/fetchBaseQuery.timeout.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/fetchBaseQuery.ts",
+   "packages/toolkit/src/query/utils/signals.ts"
+  ],
+  "lines": 32
+ },
+ {
+  "library": "axios/axios",
+  "sha": "70ce9c80ef54d7b7599ab5c821e51a6287bc4c4a",
+  "date": "2026-12-28T15:55:11+02:00",
+  "subject": "fix(fetch): enforce data URL maxContentLength check without relying on auth parsing (#11538)",
+  "tests": [
+   "tests/unit/adapters/bodyLength.test.js",
+   "tests/unit/adapters/fetch.test.js",
+   "tests/unit/estimateDataURLDecodedBytes.test.js"
+  ],
+  "source": [
+   "lib/adapters/fetch.js",
+   "lib/helpers/estimateDataURLDecodedBytes.js",
+   "lib/helpers/normalizeURLForProtocolCheck.js"
+  ],
+  "lines": 42
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "72a3c58309c324f34713ca7eb11cd08289b35ba7",
+  "date": "2026-12-29T15:50:22Z",
+  "subject": "fix(attributes): match HTML attribute names case-insensitively in attr(), prop() and removeAttr() (#5448)",
+  "tests": [
+   "src/api/attributes-case.spec.ts",
+   "src/api/attributes.spec.ts"
+  ],
+  "source": [
+   "src/api/attributes.ts"
+  ],
+  "lines": 127
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "7372e9ecf3e10b0d62efa0474db9418a9e45de69",
+  "date": "2026-12-22T16:15:05+01:00",
+  "subject": "fix: keep drafting after current() throws (#1446)",
+  "tests": [
+   "__tests__/current.js"
+  ],
+  "source": [
+   "src/core/current.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "739f5db2544862d3187a3ba1b94a6c4c027e7200",
+  "date": "2026-12-27T23:59:42Z",
+  "subject": "fix(attributes): remove every copy of a class in toggleClass() (#5472)",
+  "tests": [
+   "src/api/attributes.spec.ts"
+  ],
+  "source": [
+   "src/api/attributes.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "73e3e54218def66de09d5777a5637c70befdaa7f",
+  "date": "2026-12-22T09:31:15+01:00",
+  "subject": "fix(experimental): warn on query parsers outside of $parsers",
+  "tests": [
+   "packages/router/src/experimental/route-resolver/generated-matcher.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/unplugin/core/definePage.ts",
+   "packages/router/src/unplugin/core/treeNodeValue.ts",
+   "packages/router/src/unplugin/diagnostics.ts"
+  ],
+  "lines": 41
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "7513db68e4449ad0cfd4d88101c29aa04bbf2948",
+  "date": "2026-12-22T15:31:10+09:00",
+  "subject": "fix(monaco): resolve unregistered language ids and aliases (#1390)",
+  "tests": [
+   "packages/monaco/test/language-aliases.test.ts"
+  ],
+  "source": [
+   "packages/monaco/src/index.ts"
+  ],
+  "lines": 124
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "7669ae07f026d6e6173de4593a594d02ff3efbea",
+  "date": "2026-12-24T02:21:26Z",
+  "subject": "fix(preset-wind4): render arbitrary gradients without separate color stops (#5638)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/rules/background.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "77ae8d3921bb0ee47d0a577db086317d895b8808",
+  "date": "2026-12-27T23:58:44Z",
+  "subject": "fix(manipulation): keep the text of the wrapper in wrap() and wrapInner() (#5917)",
+  "tests": [
+   "src/api/manipulation.spec.ts"
+  ],
+  "source": [
+   "src/api/manipulation.ts"
+  ],
+  "lines": 24
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "78a6c0de02c414954d08e2d8c05699432c116bec",
+  "date": "2026-12-23T22:43:48-05:00",
+  "subject": "fix(store): keep redo history after skipped events (#6068)",
+  "tests": [
+   "packages/xstate-store/test/undo.test.ts"
+  ],
+  "source": [
+   "packages/xstate-store/src/undo.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "79fb253e7fc416c8d38f2473cec57aa9527a74df",
+  "date": "2026-12-28T08:40:18+08:00",
+  "subject": "fix(compiler-sfc): keep loop body variables out of the loop header in props destructure (#16871)",
+  "tests": [
+   "packages/compiler-sfc/__tests__/compileScript/definePropsDestructure.spec.ts"
+  ],
+  "source": [
+   "packages/compiler-sfc/src/script/definePropsDestructure.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "7a9c074fb4904d3da95be163f2fa3415350c2782",
+  "date": "2026-12-16T13:58:15+09:00",
+  "subject": "fix(dev): forward `moduleType` to transform hooks from `this.load()` (#24459)",
+  "tests": [
+   "packages/vite/src/node/server/__tests__/pluginContainer.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/server/pluginContainer.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "7aa03bb0ebcfb38d7b4c4d0218d7d2391e4cf1f4",
+  "date": "2026-11-16T10:50:33-05:00",
+  "subject": "fix(toolkit): keep `prepare` parameter types when wrapping `createSlice` (#5591)",
+  "tests": [
+   "packages/toolkit/src/tests/createSlice.test-d.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/createSlice.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "7ae0ef752f46884059803bdb0bd013158f37668c",
+  "date": "2026-12-24T21:30:25+09:00",
+  "subject": "fix(jsx): await async children rendered after use() resolves (#5790)",
+  "tests": [
+   "src/jsx/components.test.tsx",
+   "src/jsx/streaming.test.tsx"
+  ],
+  "source": [
+   "src/jsx/components.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "7b23ea055eae567d6bbf1069c0e367c67aff86fa",
+  "date": "2026-12-22T17:58:50+09:00",
+  "subject": "fix(method-override): do not override HEAD and OPTIONS requests (#5797)",
+  "tests": [
+   "src/middleware/method-override/index.test.ts"
+  ],
+  "source": [
+   "src/middleware/method-override/index.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "7b5a2957f99c556e0bba3181a0813b37af8f3544",
+  "date": "2026-12-29T09:23:59+09:00",
+  "subject": "fix[cloneDeep, cloneDeepWith]: skip __proto__ in the main library and keep it as an own key in compat (#2208)",
+  "tests": [
+   "packages/es-toolkit/benchmarks/bundle-size/cloneDeep.spec.ts",
+   "packages/es-toolkit/benchmarks/bundle-size/find.spec.ts",
+   "packages/es-toolkit/benchmarks/bundle-size/findKey.spec.ts",
+   "packages/es-toolkit/benchmarks/bundle-size/mapKeys.spec.ts",
+   "packages/es-toolkit/benchmarks/bundle-size/mapValues.spec.ts",
+   "packages/es-toolkit/benchmarks/bundle-size/merge.spec.ts",
+   "packages/es-toolkit/benchmarks/bundle-size/mergeWith.spec.ts",
+   "packages/es-toolkit/benchmarks/bundle-size/omit.spec.ts",
+   "packages/es-toolkit/src/compat/object/cloneDeep.spec.ts",
+   "packages/es-toolkit/src/compat/object/cloneDeepWith.spec.ts",
+   "packages/es-toolkit/src/object/cloneDeep.spec.ts",
+   "packages/es-toolkit/src/object/cloneDeepWith.spec.ts"
+  ],
+  "source": [
+   "packages/es-toolkit/src/compat/object/cloneDeepWith.ts",
+   "packages/es-toolkit/src/object/cloneDeepWith.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "7d915ba2e3f5863cf1b6d8a501be0ec613670707",
+  "date": "2026-12-23T09:54:19Z",
+  "subject": "fix(preset-wind4): support the not-supports-* variant (#5586)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/variants/supports.ts"
+  ],
+  "lines": 19
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "7da30847f6bb3c6578d8203397f5cd85d4d6b5e4",
+  "date": "2026-11-16T14:57:02-05:00",
+  "subject": "fix(query): append query parameters before URL fragments (#5598)",
+  "tests": [
+   "packages/toolkit/src/query/tests/fetchBaseQuery.test.tsx"
+  ],
+  "source": [
+   "packages/toolkit/src/query/fetchBaseQuery.ts"
+  ],
+  "lines": 14
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "7e4c9ff1daf930625ffc1579c07b95773caa5786",
+  "date": "2026-12-21T10:01:07+09:00",
+  "subject": "fix(stream): start from the `grammarState` given in the options (#1381)",
+  "tests": [
+   "packages/stream/test/tokenizer.test.ts"
+  ],
+  "source": [
+   "packages/stream/src/tokenizer.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "7e8f207e0ff5d28b6ee984a2941a075610001401",
+  "date": "2026-12-27T12:30:31+01:00",
+  "subject": "fix(eslint-plugin-query): recognize query client methods (#11513)",
+  "tests": [
+   "packages/angular-query/src/__tests__/infinite-query-options.test-d.ts",
+   "packages/eslint-plugin-query/src/__tests__/no-void-query-fn.test.ts",
+   "packages/eslint-plugin-query/src/__tests__/prefer-query-options.test.ts",
+   "packages/preact-query/src/__tests__/infiniteQueryOptions.test-d.tsx",
+   "packages/query-core/src/__tests__/queryClient.test.tsx",
+   "packages/react-query/src/__tests__/infiniteQueryOptions.test-d.tsx",
+   "packages/solid-query/src/__tests__/useInfiniteQuery.test-d.tsx",
+   "packages/svelte-query/tests/createInfiniteQuery/createInfiniteQuery.test-d.ts"
+  ],
+  "source": [
+   "packages/eslint-plugin-query/src/rules/prefer-query-options/prefer-query-options.rule.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "7f2fb744f5aaf3f03275335fbbb694c3eef19901",
+  "date": "2026-12-22T15:14:55Z",
+  "subject": "fix: emit replace patches for indices dropped by shrinking length (#1356)",
+  "tests": [
+   "__tests__/patch.js"
+  ],
+  "source": [
+   "src/core/proxy.ts"
+  ],
+  "lines": 25
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "7f9052edc0dbd9770ff656002b274e7aff1a45b6",
+  "date": "2026-12-10T22:02:04+01:00",
+  "subject": "fix(body): reject multipart/form-data with 415 and match exact media types (#1709)",
+  "tests": [
+   "test/body.test.ts",
+   "test/validate.test.ts"
+  ],
+  "source": [
+   "src/utils/body.ts"
+  ],
+  "lines": 25
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "803cf23f599852a42cd5840ec17fa8c84ed19992",
+  "date": "2026-12-22T02:27:14Z",
+  "subject": "fix(preset-wind4): support arbitrary and custom property values for transform (#5598)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/rules/transform.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "axios/axios",
+  "sha": "8059de8caea1eeec0af16876b31bd02ec0798fc4",
+  "date": "2026-12-28T17:54:40+02:00",
+  "subject": "fix(fetch): keep same-origin credentials when withCredentials is false (#11496)",
+  "tests": [
+   "tests/unit/adapters/fetch.test.js"
+  ],
+  "source": [
+   "lib/adapters/fetch.js"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "80bf019bae6d60ddf3325678ea5278cfc3fe002c",
+  "date": "2026-12-20T17:55:48+01:00",
+  "subject": "fix(to-json-schema): convert isoDateTime and isoTime to patterns (#1792)",
+  "tests": [
+   "packages/to-json-schema/src/converters/convertAction/convertAction.test.ts"
+  ],
+  "source": [
+   "packages/to-json-schema/src/converters/convertAction/convertAction.ts"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "80ebcbb5ca662712a500bfbe111cf3ef17fc8ff9",
+  "date": "2026-12-19T13:59:12-08:00",
+  "subject": "fix(v4): copy a constant .catch() value on every failed parse (#6849)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/catch.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/util.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "8174aeb1c6963b854ee31fd94e2170c968388b4c",
+  "date": "2026-12-28T21:23:46Z",
+  "subject": "fix(attributes): derive data() keys the way dataset does (#5470)",
+  "tests": [
+   "src/api/attributes.spec.ts"
+  ],
+  "source": [
+   "src/api/attributes.ts",
+   "src/constants.ts",
+   "src/utils.ts"
+  ],
+  "lines": 50
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "81e454b5a4bccf086ffb15d5c2ff943e489f72c6",
+  "date": "2026-12-21T11:24:29-05:00",
+  "subject": "fix(svelte): update actor stores on errors (#6043)",
+  "tests": [
+   "packages/xstate-svelte/test/useActor.test.ts",
+   "packages/xstate-svelte/test/useSelector.test.ts"
+  ],
+  "source": [
+   "packages/xstate-svelte/src/useActor.ts",
+   "packages/xstate-svelte/src/useSelector.ts"
+  ],
+  "lines": 27
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "81e631457e191330e2d8e7d1960202a7244a4de6",
+  "date": "2026-12-12T13:54:52-08:00",
+  "subject": "fix(v4): reject prototype keys in z.hash and restore the built hostname check (#6816)",
+  "tests": [
+   "packages/treeshake/bundle-size.test.ts",
+   "packages/treeshake/namespace-leak.test.ts",
+   "packages/zod/src/v4/classic/tests/hash.test.ts",
+   "packages/zod/src/v4/mini/tests/string.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/classic/schemas.ts",
+   "packages/zod/src/v4/mini/schemas.ts"
+  ],
+  "lines": 78
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "81f2fce223ecd51e0898ab6cf7d18d118d1111a6",
+  "date": "2026-11-20T11:32:49-05:00",
+  "subject": "fix(cache): escape string cache key components (#1691)",
+  "tests": [
+   "library/src/methods/cache/_LruCache.test.ts",
+   "library/src/methods/cache/cache.test.ts",
+   "library/src/methods/cache/cacheAsync.test.ts"
+  ],
+  "source": [
+   "library/src/methods/cache/_LruCache.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "82f837530346f6525f562197c915a5af3b8cee44",
+  "date": "2026-12-15T16:48:32+09:00",
+  "subject": "fix(asset): watch imported assets in bundled mode (#23944)",
+  "tests": [
+   "playground/assets/__tests__/assets.spec.ts",
+   "playground/hmr/__tests__/hmr.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/asset.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "82ff518935300ae62411c7c9e89ebb648ee3b61f",
+  "date": "2026-12-23T20:49:37+08:00",
+  "subject": "fix(reactivity): support hasOwnProperty on null-prototype objects (#16796)",
+  "tests": [
+   "packages/reactivity/__tests__/reactive.spec.ts"
+  ],
+  "source": [
+   "packages/reactivity/src/baseHandlers.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "84ae12b596ffd2460eddc4f9691fa4cb44d886e2",
+  "date": "2026-12-19T04:46:51Z",
+  "subject": "fix[percentile, median]: return NaN when the array contains NaN (#2279)",
+  "tests": [
+   "src/math/median.spec.ts",
+   "src/math/medianBy.spec.ts",
+   "src/math/percentile.spec.ts"
+  ],
+  "source": [
+   "src/math/median.ts",
+   "src/math/medianBy.ts",
+   "src/math/percentile.ts"
+  ],
+  "lines": 59
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "85ec6e51f17fd78ea22bc9db64d46cf6cb45bdb1",
+  "date": "2026-12-23T02:51:33Z",
+  "subject": "fix(preset-wind4): assign non-color outline arbitrary values as is (#5623)",
+  "tests": [
+   "packages-engine/autocomplete/test/autocomplete.test.ts",
+   "test/preset-wind4-tailwind4-composition.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/rules/behaviors.ts"
+  ],
+  "lines": 26
+ },
+ {
+  "library": "axios/axios",
+  "sha": "85ffbafab1a3f4385b6a4118692a6995ce71d9d8",
+  "date": "2026-11-15T14:50:46+02:00",
+  "subject": "fix(fetch): cancel ReadableStream body after response stream capability probe (#11241)",
+  "tests": [
+   "tests/unit/adapters/fetch.test.js"
+  ],
+  "source": [
+   "lib/adapters/fetch.js"
+  ],
+  "lines": 51
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "87f9aa7d4aaa3b2ef76822a0f42234ca6b2f2427",
+  "date": "2026-11-28T14:47:01-05:00",
+  "subject": "fix(query): release abort listeners after retry backoff (#5657)",
+  "tests": [
+   "packages/toolkit/src/query/tests/retry.node.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/retry.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "8858353fefff7a8c39c63dfc0887827d168b2f7d",
+  "date": "2026-12-22T18:10:30+09:00",
+  "subject": "fix[countBy, groupBy, keyBy]: count Object.prototype keys correctly and skip __proto__ (#2288)",
+  "tests": [
+   "benchmarks/bundle-size/fp/countBy.spec.ts",
+   "benchmarks/bundle-size/fp/groupBy.spec.ts",
+   "benchmarks/bundle-size/fp/keyBy.spec.ts",
+   "src/array/countBy.spec.ts",
+   "src/array/groupBy.spec.ts",
+   "src/array/keyBy.spec.ts"
+  ],
+  "source": [
+   "src/array/countBy.ts",
+   "src/array/groupBy.ts",
+   "src/array/keyBy.ts"
+  ],
+  "lines": 28
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "885ae93dd74e9c059ea50bfc889e1dec829d9cb2",
+  "date": "2026-12-21T10:00:32+09:00",
+  "subject": "fix(transformers): unescape all notation escapes in remove-notation-escape (#1356)",
+  "tests": [
+   "packages/transformers/test/remove-notation-escape.test.ts"
+  ],
+  "source": [
+   "packages/transformers/src/transformers/remove-notation-escape.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "88c6ea86137e2c6eac6d3d4f6323968a555b508e",
+  "date": "2026-11-27T20:08:51-05:00",
+  "subject": "fix(to-json-schema): stop input conversion before parse_boolean and map_items (#1751)",
+  "tests": [
+   "packages/to-json-schema/src/converters/convertSchema/convertSchema.test.ts"
+  ],
+  "source": [
+   "packages/to-json-schema/src/converters/convertSchema/convertSchema.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "896e6eda10080479f7db39e0b45ce88a8c975128",
+  "date": "2026-12-22T13:01:03Z",
+  "subject": "fix: track Map upserts and protect frozen Maps (#1348)",
+  "tests": [
+   "__tests__/frozen.js",
+   "__tests__/map-set.js"
+  ],
+  "source": [
+   "src/plugins/mapset.ts",
+   "src/utils/common.ts"
+  ],
+  "lines": 27
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "8b50e2f12240da82bb218122db84319b44c244ec",
+  "date": "2026-12-22T14:24:28-05:00",
+  "subject": "Fix RTKQ bugs found by checking TanStack Query and SWR fixes (#5723)",
+  "tests": [
+   "packages/toolkit/src/query/tests/buildHooks.test.tsx",
+   "packages/toolkit/src/query/tests/cacheCollection.test.ts",
+   "packages/toolkit/src/query/tests/copyWithStructuralSharing.test.ts",
+   "packages/toolkit/src/query/tests/devWarnings.test.tsx",
+   "packages/toolkit/src/query/tests/infiniteQueries.test.ts",
+   "packages/toolkit/src/query/tests/invalidation.test.tsx",
+   "packages/toolkit/src/query/tests/queryFn.test.tsx",
+   "packages/toolkit/src/query/tests/refetchingBehaviors.test.tsx",
+   "packages/toolkit/src/query/tests/retry.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/core/buildThunks.ts",
+   "packages/toolkit/src/query/react/buildHooks.ts",
+   "packages/toolkit/src/query/retry.ts"
+  ],
+  "lines": 40
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "8d2b5c2659fdde84d93ec3ecdad8c70e4c186886",
+  "date": "2026-11-20T11:12:53-05:00",
+  "subject": "fix(library): accept uppercase prefixes for hexadecimal and octal regexes (#1720)",
+  "tests": [
+   "library/src/actions/hexadecimal/hexadecimal.test.ts",
+   "library/src/actions/octal/octal.test.ts"
+  ],
+  "source": [
+   "library/src/regex.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "8d7bd756046babf29ca825d66f855bc522b5cadc",
+  "date": "2026-11-27T19:50:27-05:00",
+  "subject": "fix(creditCard): accept Discover cards with 644-649 prefixes (#1742)",
+  "tests": [
+   "library/src/actions/creditCard/creditCard.test.ts"
+  ],
+  "source": [
+   "library/src/actions/creditCard/creditCard.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "8e2ff03ca3bc0abddf3efe2657f1dde1a61e3a67",
+  "date": "2026-12-18T15:46:38+01:00",
+  "subject": "fix(virtual-core): start from the element's position when reattaching after something scrolled it (#1493)",
+  "tests": [
+   "packages/react-virtual/tests/index.test.tsx",
+   "packages/virtual-core/tests/ios-deferral.test.ts",
+   "packages/virtual-core/tests/mount-offset.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 30
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "8f324d35bd97467f02a5a417108e798758fbf06f",
+  "date": "2026-11-28T15:04:17-05:00",
+  "subject": "fix(query): don't refetch cached pages when upserting an infinite query (#5625)",
+  "tests": [
+   "packages/toolkit/src/query/tests/infiniteQueries.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/core/buildThunks.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "901f6a637a2c6767e7b98f69e7f0934f1321dff6",
+  "date": "2026-12-22T12:35:31Z",
+  "subject": "fix: finalize drafts nested in inserted values after the array methods plugin moves them (#1442)",
+  "tests": [
+   "__tests__/base.js"
+  ],
+  "source": [
+   "src/core/finalize.ts"
+  ],
+  "lines": 33
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "90bf57b8e96a3729d766fff3185d39b2ab3ba016",
+  "date": "2026-11-15T18:19:12-08:00",
+  "subject": "fix(v4): skip a record key that converts to __proto__ at the write (#6760)",
+  "tests": [
+   "packages/zod/src/v3/tests/record.test.ts",
+   "packages/zod/src/v4/classic/tests/record.test.ts",
+   "packages/zod/src/v4/core/tests/compile-differential.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v3/helpers/parseUtil.ts",
+   "packages/zod/src/v4/core/compile.ts",
+   "packages/zod/src/v4/core/schemas.ts",
+   "packages/zod/src/v4/core/util.ts"
+  ],
+  "lines": 32
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "90e1928d3c27f59d9b0eea5719ef9f0ac6c96a05",
+  "date": "2026-12-24T13:43:55+08:00",
+  "subject": "fix(runtime-core): handle teleport without children (#16801)",
+  "tests": [
+   "packages/runtime-core/__tests__/hydration.spec.ts"
+  ],
+  "source": [
+   "packages/runtime-core/src/components/Teleport.ts"
+  ],
+  "lines": 94
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "91d463c4a8cf1cc5d2e65eedcb16fbf6683faebc",
+  "date": "2026-12-20T23:05:14Z",
+  "subject": "fix[isEqual, isEqualWith]: compare Float16Arrays by their values (#2283)",
+  "tests": [
+   "benchmarks/bundle-size/isEqual.spec.ts",
+   "src/compat/predicate/isEqual.spec.ts",
+   "src/predicate/isEqual.spec.ts"
+  ],
+  "source": [
+   "src/compat/_internal/baseIsEqualWith.ts",
+   "src/compat/_internal/tags.ts",
+   "src/predicate/isEqualWith.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "91eb69321f4477df46b605196b98c3dec0c0ff74",
+  "date": "2026-12-24T10:19:49+08:00",
+  "subject": "fix(compiler-sfc): re-parse transformed template ast on cache hit (#16778)",
+  "tests": [
+   "packages/compiler-sfc/__tests__/parse.spec.ts"
+  ],
+  "source": [
+   "packages/compiler-sfc/src/parse.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "9243a90863b3d93d1a15727d6eb3087fc8c17d6c",
+  "date": "2026-12-29T16:40:09Z",
+  "subject": "fix(attributes): resolve href and src on six more HTML elements (#5385)",
+  "tests": [
+   "src/api/attributes.spec.ts"
+  ],
+  "source": [
+   "src/api/attributes.ts",
+   "src/api/forms.ts",
+   "src/constants.ts"
+  ],
+  "lines": 82
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "9275b66664784c9a52b8a67faa295b78b69d47fa",
+  "date": "2026-12-21T10:21:17Z",
+  "subject": "fix(preset-wind4): include outline-color in transition color properties (#5557)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/theme/transition.ts"
+  ],
+  "lines": 1
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "93562cafef94f94ce235b9082d47b15210ccab4b",
+  "date": "2026-12-23T10:02:06Z",
+  "subject": "fix(preset-wind4): read a variable after a minus sign in arbitrary calc() (#5616)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/utils/handlers/regex.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "93574965bafd2f5067fd59238920595ecc3fa33b",
+  "date": "2026-11-13T14:06:39+01:00",
+  "subject": "fix(core): preserve input rule undo with appended transactions (#8769)",
+  "tests": [
+   "packages/extension-collaboration/tests/integration/uniqueIdInputRuleUndo.test.ts"
+  ],
+  "source": [
+   "packages/core/src/InputRule.ts"
+  ],
+  "lines": 12
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "93928f33f3047c897f295c2e27b0354ed6aeec9f",
+  "date": "2026-12-26T21:23:01+01:00",
+  "subject": "fix(query-persist-client-core): skip obsolete saves and refetches after removal (#12906)",
+  "tests": [
+   "packages/query-persist-client-core/src/__tests__/createPersister.test.ts"
+  ],
+  "source": [
+   "packages/query-persist-client-core/src/createPersister.ts"
+  ],
+  "lines": 75
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "94e87240ab449f32db99c1533d95f1c6e574d67d",
+  "date": "2026-12-23T02:33:56Z",
+  "subject": "fix[debounce]: keep calls made while the function is running (#2289)",
+  "tests": [
+   "benchmarks/bundle-size/debounce.spec.ts",
+   "src/function/debounce.spec.ts"
+  ],
+  "source": [
+   "src/function/debounce.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "979c3138b4788ea63346c7b68e5166fa2ef0c964",
+  "date": "2026-12-17T14:26:06Z",
+  "subject": "fix: allow ts only in definepage (#3048)",
+  "tests": [
+   "packages/router/src/unplugin/core/definePage.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/unplugin/core/definePage.ts"
+  ],
+  "lines": 64
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "97e1fff4b9b43554fe1cea4652947ec0473d15b3",
+  "date": "2026-12-23T22:18:05-05:00",
+  "subject": "fix(core): settle waitFor and toPromise for an already-stopped actor (#6067)",
+  "tests": [
+   "packages/core/test/toPromise.test.ts",
+   "packages/core/test/waitFor.test.ts"
+  ],
+  "source": [
+   "packages/core/src/actors/asker.ts",
+   "packages/core/src/ask.ts",
+   "packages/core/src/createActor.ts"
+  ],
+  "lines": 26
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "981e0a230cf5048f33530b9b51ea50b6528dcfb5",
+  "date": "2026-12-30T19:47:44+01:00",
+  "subject": "fix(virtual-core): fall back to getBoundingClientRect in measureElement for non-HTML elements (#1515)",
+  "tests": [
+   "packages/virtual-core/tests/dom-observers.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 16
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "98eb1a5f977892eaa388d1e63c1ce0c3c6ccbf5b",
+  "date": "2026-12-23T15:33:04+01:00",
+  "subject": "fix(virtual-core): center scrollToIndex between the scroll paddings (#1502)",
+  "tests": [
+   "packages/virtual-core/tests/scroll-commands.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 11
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "99f7ceba426f722631e8a3e64e3467e63e638dfe",
+  "date": "2026-12-22T09:31:15+01:00",
+  "subject": "fix(unplugin): warn on unknown query parsers in $parsers",
+  "tests": [
+   "packages/router/src/unplugin/codegen/compilePathMatcher.spec.ts",
+   "packages/router/src/unplugin/codegen/generateParamParsers.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/unplugin/codegen/compilePathMatcher.ts",
+   "packages/router/src/unplugin/codegen/generateParamParsers.ts"
+  ],
+  "lines": 68
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "9b7a83c0c4e9fedb9738cba470e91f230ca2dd52",
+  "date": "2026-12-15T13:27:26+01:00",
+  "subject": "fix(table-of-contents): keep headings under the closest lower level after a skipped level (#9011)",
+  "tests": [
+   "packages/extension-table-of-contents/src/tableOfContents.test.ts"
+  ],
+  "source": [
+   "packages/extension-table-of-contents/src/utils.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "9c442ca6142c89f6f6bf9206c543a2e34e38b329",
+  "date": "2026-12-10T21:54:46+01:00",
+  "subject": "fix(request): fall back to the request url host in `getRequestHost` (#1708)",
+  "tests": [
+   "test/unit/request.test.ts",
+   "test/utils.test.ts"
+  ],
+  "source": [
+   "src/utils/request.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "9c57b92a6b42dc88e0279ad2c500c6243b0c051e",
+  "date": "2026-12-13T21:30:56-05:00",
+  "subject": "fix(creditCard): accept all JCB ranges and lengths listed by Discover (#1817)",
+  "tests": [
+   "library/src/actions/creditCard/creditCard.test.ts"
+  ],
+  "source": [
+   "library/src/actions/creditCard/creditCard.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "9d0db31cae758d92ca33a1098d9ad62e36781bec",
+  "date": "2026-12-22T09:31:15+01:00",
+  "subject": "fix(experimental): keep pass-through records with query params",
+  "tests": [
+   "packages/router/src/experimental/route-resolver/generated-matcher.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/unplugin/codegen/generateRouteResolver.ts"
+  ],
+  "lines": 25
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "9d54a1af8a41d3c30b7691b2cc9330694d8ba86b",
+  "date": "2026-12-27T20:38:30+01:00",
+  "subject": "fix(broadcast-client): avoid duplicate requests when another tab adds the same query (#12840)",
+  "tests": [
+   "packages/query-broadcast-client-experimental/src/__tests__/index.test.ts"
+  ],
+  "source": [
+   "packages/query-broadcast-client-experimental/src/index.ts"
+  ],
+  "lines": 8
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "9d9fb35f22780783eb10b05d9b6f38d3a08c18a8",
+  "date": "2026-12-28T21:23:35Z",
+  "subject": "fix(attributes): set values on mixed form-control selections (#5611)",
+  "tests": [
+   "src/api/val.spec.ts"
+  ],
+  "source": [
+   "src/api/attributes.ts"
+  ],
+  "lines": 43
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "9e333de0cdb0847c0ae731dfa15a759dea2eb3d2",
+  "date": "2026-12-25T18:55:22+01:00",
+  "subject": "fix(query-core/queriesObserver): use the 'combine' passed to the constructor (#12894)",
+  "tests": [
+   "packages/query-core/src/__tests__/queriesObserver.test.tsx",
+   "packages/vue-query/src/__tests__/useQueries.test.ts"
+  ],
+  "source": [
+   "packages/query-core/src/queriesObserver.ts",
+   "packages/vue-query/src/useQueries.ts"
+  ],
+  "lines": 11
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "9ead0de624652381b9d2ecb2826f645b3bae3970",
+  "date": "2026-12-11T22:08:35+09:00",
+  "subject": "fix(router): reject a parameter named __proto__ in all routers (#5746)",
+  "tests": [
+   "src/hono.test.ts",
+   "src/router/common.case.test.ts",
+   "src/router/reg-exp-router/prepared-router.test.ts",
+   "src/router/smart-router/router.test.ts"
+  ],
+  "source": [
+   "src/router/linear-router/router.ts",
+   "src/router/pattern-router/router.ts",
+   "src/router/reg-exp-router/router.ts",
+   "src/router/trie-router/router.ts",
+   "src/router/utils.ts"
+  ],
+  "lines": 24
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "9fd2849892c55482d3b3b087690c21d000ac2d80",
+  "date": "2026-12-22T22:31:17+09:00",
+  "subject": "fix(transformers): don't duplicate whitespace in boundary mode of renderWhitespace (#1398)",
+  "tests": [
+   "packages/transformers/test/utils.test.ts"
+  ],
+  "source": [
+   "packages/transformers/src/shared/utils.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "a0f3751dd8a8af02c504c63b96724d8cc3ab6c5e",
+  "date": "2026-12-30T15:37:05Z",
+  "subject": "fix(forms): resolve external form controls in document order (#5872)",
+  "tests": [
+   "src/api/form-owners.spec.ts",
+   "src/api/forms.spec.ts"
+  ],
+  "source": [
+   "src/api/forms.ts"
+  ],
+  "lines": 143
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "a17d6403eff8d4ed455db63636842ef9e541f4e7",
+  "date": "2026-12-12T11:40:00-08:00",
+  "subject": "fix(v4): remove the 100-issue cap on replayed issues (#6810)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/cyclic-data.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/memoizer.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "a2f1abcc93f690e701b92548a4d385145c9b5367",
+  "date": "2026-12-24T20:19:14Z",
+  "subject": "fix(data-loaders): run loaders on aliases of loaded pages (#3078)",
+  "tests": [
+   "packages/router/src/experimental/data-loaders/navigation-guard.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/experimental/router.ts",
+   "packages/router/src/matcher/index.ts"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "a375b20c8eae2fe036b1a63ddd0bba16f2bd958e",
+  "date": "2026-12-24T02:07:27Z",
+  "subject": "fix(preset-wind4): register rotation and skew defaults for transform-gpu (#5636)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/rules/transform.ts"
+  ],
+  "lines": 15
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "a42158d000cf399e849d0f9510a46353ce356356",
+  "date": "2026-12-21T10:00:42+09:00",
+  "subject": "fix(markdown-it): don't apply fallbackLanguage to special languages (#1360)",
+  "tests": [
+   "packages/markdown-exit/test/index.test.ts",
+   "packages/markdown-it/test/index.test.ts"
+  ],
+  "source": [
+   "packages/markdown-exit/src/core.ts",
+   "packages/markdown-it/src/core.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "a613bb972877c87adc0a49bab2dc54488e207691",
+  "date": "2026-12-28T16:32:04+01:00",
+  "subject": "fix(virtual-core): defer observing rows that a microtask render mounts in a resize delivery (#1512)",
+  "tests": [
+   "packages/virtual-core/tests/measurement.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f",
+  "date": "2026-12-19T13:59:23-08:00",
+  "subject": "fix(v4): reject a backslash in a URL's authority (#6848)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/string.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/schemas.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "a7c5e28b207505fa79989b4a6d94b6dc73e026ef",
+  "date": "2026-12-18T17:14:34Z",
+  "subject": "fix(experimental): allow omitting optional path params on push (#3059)",
+  "tests": [
+   "packages/router/src/experimental/route-resolver/matchers/matcher-pattern.spec.ts",
+   "packages/router/src/unplugin/codegen/generateRouteParams.spec.ts",
+   "packages/router/test-dts/experimental.test-d.ts"
+  ],
+  "source": [
+   "packages/router/src/experimental/route-resolver/matchers/matcher-pattern.ts",
+   "packages/router/src/unplugin/codegen/generateRouteParams.ts"
+  ],
+  "lines": 18
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "aa161c0224d0e6f3589724e024a5ec5a4e8ec842",
+  "date": "2026-12-23T18:19:11+08:00",
+  "subject": "fix(rule-utils): support group-, peer- and not- inert variants (#5573)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/rule-utils/src/pseudo.ts"
+  ],
+  "lines": 1
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "ac5b9776d421865e62e01e6a129b71c837e35257",
+  "date": "2026-12-28T15:52:27+01:00",
+  "subject": "fix(virtual-core): render the rows at the top after a scroll element moves in the DOM (#1506)",
+  "tests": [
+   "packages/react-virtual/e2e/app/moved-list/main.tsx",
+   "packages/react-virtual/e2e/app/test/moved-list.spec.ts",
+   "packages/react-virtual/e2e/app/vite.config.ts",
+   "packages/virtual-core/tests/mount-offset.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 24
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "acad66f1dcc433ef4437bbd3cffcc5f2b5ee2708",
+  "date": "2026-12-16T12:10:14+01:00",
+  "subject": "fix(virtual-core): measure the rows a smooth scroll skipped once it stops (#1465)",
+  "tests": [
+   "packages/virtual-core/tests/measurement.test.ts",
+   "packages/virtual-core/tests/scroll-commands.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 39
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "acba5b1603fd72f9d684204b8cc1127be5c0bb4b",
+  "date": "2026-12-11T16:43:54+01:00",
+  "subject": "fix(y-tiptap): restore cursor after input rule undo (#8982)",
+  "tests": [
+   "packages/extension-collaboration/tests/integration/uniqueIdInputRuleUndo.test.ts",
+   "packages/y-tiptap/tests/integration/undo-selection.test.ts"
+  ],
+  "source": [
+   "packages/y-tiptap/src/lib/plugins/yUndoPlugin.ts"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "ad574d13e4fefa0f88694468a82ab565dd7ce5ac",
+  "date": "2026-12-17T18:31:23+09:00",
+  "subject": "fix(css): preserve bare query flags during stylesheet HMR (#24496)",
+  "tests": [
+   "playground/css/__tests__/css.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/client/client.ts"
+  ],
+  "lines": 11
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "aeb5e626edf458862f2eb9f18d6154406e5c5ca6",
+  "date": "2026-12-22T18:03:36+09:00",
+  "subject": "fix(jsx): escape scriptNonce in Suspense and ErrorBoundary scripts (#5795)",
+  "tests": [
+   "src/jsx/components.test.tsx",
+   "src/jsx/streaming.test.tsx"
+  ],
+  "source": [
+   "src/jsx/components.ts",
+   "src/jsx/streaming.ts"
+  ],
+  "lines": 18
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "af1ea6670796bdf8f3febc51f9b044de9e3f5aed",
+  "date": "2026-12-23T01:37:13Z",
+  "subject": "fix[xorBy, xorWith]: exclude values shared by non-adjacent arrays (#2290)",
+  "tests": [
+   "src/compat/array/xorBy.spec.ts",
+   "src/compat/array/xorWith.spec.ts"
+  ],
+  "source": [
+   "src/compat/array/xorBy.ts",
+   "src/compat/array/xorWith.ts"
+  ],
+  "lines": 58
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "afb2305b6c06855f89e4affd9fc30579e4d2369a",
+  "date": "2026-12-26T11:38:05+01:00",
+  "subject": "fix(query-core): preserve the garbage collection deadline on query reset (#12900)",
+  "tests": [
+   "packages/query-core/src/__tests__/queryClient.test.tsx"
+  ],
+  "source": [
+   "packages/query-core/src/query.ts"
+  ],
+  "lines": 8
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "b101cb7961914178c35bb45eb804ed462e6d803e",
+  "date": "2026-12-28T21:20:02Z",
+  "subject": "fix(manipulation): resolve wrapper selectors once per call (#5950)",
+  "tests": [
+   "src/api/manipulation.spec.ts"
+  ],
+  "source": [
+   "src/api/manipulation.ts"
+  ],
+  "lines": 22
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "b34f92c9bc0b7a185ade01fbe23cb5d6e916e37e",
+  "date": "2026-12-13T13:10:29+09:00",
+  "subject": "fix[compat/get, has, hasIn, unset, omit]: treat leading/trailing dots as deep paths (#2261)",
+  "tests": [
+   "benchmarks/bundle-size/find.spec.ts",
+   "benchmarks/bundle-size/findKey.spec.ts",
+   "benchmarks/bundle-size/mapKeys.spec.ts",
+   "benchmarks/bundle-size/mapValues.spec.ts",
+   "benchmarks/bundle-size/omit.spec.ts",
+   "benchmarks/bundle-size/zipObjectDeep.spec.ts",
+   "src/compat/_internal/isDeepKey.spec.ts",
+   "src/compat/object/get.spec.ts",
+   "src/compat/object/has.spec.ts",
+   "src/compat/object/hasIn.spec.ts",
+   "src/compat/object/omit.spec.ts",
+   "src/compat/object/unset.spec.ts"
+  ],
+  "source": [
+   "src/compat/_internal/isDeepKey.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "b3b0bd37cc1e4c82a98b918e48f599f042a5a151",
+  "date": "2026-12-27T20:27:59+01:00",
+  "subject": "fix(query-persist-client-core): keep newer cache data when restoring queries (#12835)",
+  "tests": [
+   "packages/query-persist-client-core/src/__tests__/createPersister.test.ts"
+  ],
+  "source": [
+   "packages/query-persist-client-core/src/createPersister.ts"
+  ],
+  "lines": 14
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "b3f272c572497976cf69f96ef0f3c066e1193395",
+  "date": "2026-12-25T12:27:19Z",
+  "subject": "fix(preset-wind4): remove extra hyphen from directional rule inset properties (#5643)",
+  "tests": [
+   "test/assets/preset-wind4-targets.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/rules/gap.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "b477cdbada076e38e96346d76b1fcbc3b6544b3f",
+  "date": "2026-12-22T09:31:15+01:00",
+  "subject": "fix: avoid crash on filename wrong usage",
+  "tests": [
+   "packages/router/src/experimental/route-resolver/generated-matcher.spec.ts",
+   "packages/router/src/unplugin/codegen/generateParamParsers.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/unplugin/codegen/compilePathMatcher.ts",
+   "packages/router/src/unplugin/codegen/generateParamParsers.ts"
+  ],
+  "lines": 45
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "b48a0ba17e46b44108a98188ff8722eb1a3e69fd",
+  "date": "2026-12-10T21:54:12+01:00",
+  "subject": "fix(error): drop `override` from `HTTPError.isError` declaration (#1711)",
+  "tests": [
+   "test/dist.test.ts"
+  ],
+  "source": [
+   "src/error.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "b4923d561c3bfde5c036d414990fa35435a82423",
+  "date": "2026-12-10T22:19:39+01:00",
+  "subject": "fix(response): merge Vary headers instead of overwriting (#1685)",
+  "tests": [
+   "test/app.test.ts",
+   "test/bench/bundle.test.ts",
+   "test/errors.test.ts"
+  ],
+  "source": [
+   "src/response.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "b4a70d1b3527383693bd34efeec44cdd148b2356",
+  "date": "2026-11-26T20:48:21+01:00",
+  "subject": "fix: preserve symbol keys in intermediate patch paths (#1369)",
+  "tests": [
+   "__tests__/patch-symbol-paths.js"
+  ],
+  "source": [
+   "src/plugins/patches.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "b4f527e05879fa5c817e4969901593998dac1161",
+  "date": "2026-12-17T13:54:52+09:00",
+  "subject": "fix(glob): only clear the current environment's glob matchers on buildStart (#24367)",
+  "tests": [
+   "packages/vite/src/node/__tests__/plugins/importGlob/fixture-hmr/client.js",
+   "packages/vite/src/node/__tests__/plugins/importGlob/fixture-hmr/match-existing.js",
+   "packages/vite/src/node/__tests__/plugins/importGlob/fixture-hmr/ssr.js",
+   "packages/vite/src/node/__tests__/plugins/importGlob/hmr.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/importMetaGlob.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "b5448f0c6a6deac5307b09e012aeb035f277004f",
+  "date": "2026-12-25T13:48:23+08:00",
+  "subject": "fix(compiler-ssr): disable v-memo on v-for in ssr vdom fallback branch (#16844)",
+  "tests": [
+   "packages/compiler-ssr/__tests__/ssrComponent.spec.ts"
+  ],
+  "source": [
+   "packages/compiler-core/src/transforms/vFor.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "b59eb2e6a9d6296c934d781aac9a9b6bc0e7fc22",
+  "date": "2026-12-17T11:54:56+09:00",
+  "subject": "fix(scanner): don't scan a file twice on Windows when it is also an entry (#24481)",
+  "tests": [
+   "packages/vite/src/node/__tests__/scan.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/optimizer/scan.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "b5a60898ab29285d9033cafefc8adc1ff245e77f",
+  "date": "2026-12-24T11:37:54+08:00",
+  "subject": "fix(transition): render the next element when out-in switches a v-show child (#16790)",
+  "tests": [
+   "packages/runtime-core/__tests__/components/BaseTransition.spec.ts",
+   "packages/runtime-core/__tests__/hydration.spec.ts",
+   "packages/runtime-dom/__tests__/directives/vShow.spec.ts"
+  ],
+  "source": [
+   "packages/runtime-core/src/renderer.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "b5d7354f0baf563ac860302f33610d0239315211",
+  "date": "2026-12-18T12:56:21+01:00",
+  "subject": "fix(virtual-core): keep rows mounted under useCachedMeasurements while the list is hidden (#1489)",
+  "tests": [
+   "packages/react-virtual/e2e/app/test/cached-measurements.spec.ts",
+   "packages/virtual-core/tests/measurement.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "axios/axios",
+  "sha": "b628e2fcc3d26408bf9148f04dfd57391c1ffd52",
+  "date": "2026-11-10T08:44:46+02:00",
+  "subject": "fix(headers): register the Content-Encoding shortcuts and declare the Accept-Encoding ones (#11436)",
+  "tests": [
+   "tests/unit/axiosHeaders.test.js"
+  ],
+  "source": [
+   "lib/core/AxiosHeaders.js"
+  ],
+  "lines": 1
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "b63c143b2cb1ebd16dec85aecd14e7a55a9d75b2",
+  "date": "2026-12-25T13:46:22+08:00",
+  "subject": "fix(transition): avoid false warning for component with Suspense root (#16843)",
+  "tests": [
+   "packages/runtime-core/__tests__/components/BaseTransition.spec.ts"
+  ],
+  "source": [
+   "packages/runtime-core/src/componentRenderUtils.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "b671cdac2af23e486edd38c040065a228eb0e651",
+  "date": "2026-10-21T16:06:03+02:00",
+  "subject": "fix: snapshot array length before optimized filter callbacks (#1341)",
+  "tests": [
+   "__tests__/array-methods-filter-length.js"
+  ],
+  "source": [
+   "src/plugins/arrayMethods.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "b6e37973eb43aad7db0ecbe7a8a24af8c066fd4d",
+  "date": "2026-11-21T16:08:34-05:00",
+  "subject": "fix(toolkit): report errors from autoJoined listener tasks (#5631)",
+  "tests": [
+   "packages/toolkit/src/listenerMiddleware/tests/fork.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/listenerMiddleware/index.ts",
+   "packages/toolkit/src/listenerMiddleware/types.ts"
+  ],
+  "lines": 21
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "b8e148c3060828995c663b3ae6ccb7feb7de41ae",
+  "date": "2026-12-30T15:49:45Z",
+  "subject": "fix(traversing): walk each ancestor once in find() with a selection (#5995)",
+  "tests": [
+   "src/api/traversing.spec.ts"
+  ],
+  "source": [
+   "src/api/traversing.ts"
+  ],
+  "lines": 24
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "ba08ac1a174ce80ece5d78030fb7aed103577c7e",
+  "date": "2026-12-10T22:16:21+01:00",
+  "subject": "fix: keep `Server-Timing` entries on error responses and when merging headers (#1622)",
+  "tests": [
+   "test/bench/bundle.test.ts",
+   "test/rules/cache.test.ts",
+   "test/timing.test.ts",
+   "test/unit/timing.test.ts"
+  ],
+  "source": [
+   "src/response.ts",
+   "src/utils/timing.ts"
+  ],
+  "lines": 11
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "ba0c72ae74ba9012d76a5dd6aca39fc4ba602609",
+  "date": "2026-12-10T21:51:17+01:00",
+  "subject": "fix(static): evaluate `If-Match` and `If-Unmodified-Since` (#1703)",
+  "tests": [
+   "test/static.test.ts"
+  ],
+  "source": [
+   "src/utils/internal/cache.ts",
+   "src/utils/static.ts"
+  ],
+  "lines": 77
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "bab51d93f5b3b3d9ef1af4ffce6369d213c7e9aa",
+  "date": "2026-12-10T21:53:22+01:00",
+  "subject": "fix(response): percent-encode non-ASCII characters in `redirect` location (#1681)",
+  "tests": [
+   "test/utils.test.ts"
+  ],
+  "source": [
+   "src/utils/response.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "bb281043873c6e4ab345c6dc9d19f8e18c6ffd24",
+  "date": "2026-12-19T00:09:20+01:00",
+  "subject": "fix(response): close iterators when serialization fails (#1738)",
+  "tests": [
+   "test/unit/iterable.test.ts"
+  ],
+  "source": [
+   "src/utils/response.ts"
+  ],
+  "lines": 25
+ },
+ {
+  "library": "axios/axios",
+  "sha": "bd3401f1c5f9a9922c68f1d42f7ebdc03a4b9533",
+  "date": "2026-11-10T13:26:41+02:00",
+  "subject": "fix(core): reject nullish url for dispatched requests (#11237)",
+  "tests": [
+   "tests/unit/api.test.js",
+   "tests/unit/core/dispatchRequest.test.js"
+  ],
+  "source": [
+   "lib/adapters/adapters.js",
+   "lib/adapters/fetch.js",
+   "lib/core/dispatchRequest.js"
+  ],
+  "lines": 99
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "bd5e13e2ef244921c6c5b4677dd6dc9e68be9d01",
+  "date": "2026-12-15T12:39:56+09:00",
+  "subject": "fix(server): also apply `server.sourcemapIgnoreList` to `ignoreList` (#24444)",
+  "tests": [
+   "packages/vite/src/node/__tests__/sourcemap.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/config.ts",
+   "packages/vite/src/node/server/index.ts",
+   "packages/vite/src/node/server/sourcemap.ts"
+  ],
+  "lines": 28
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "bdacb2186f208ab66075a4e6af2bd495529f4576",
+  "date": "2026-12-23T08:39:05+09:00",
+  "subject": "fix(primitive): don't let a failed `loadLanguage` break later loads (#1400)",
+  "tests": [
+   "packages/primitive/test/registry.test.ts"
+  ],
+  "source": [
+   "packages/primitive/src/textmate/registry.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "c025533af04e8b6adcc288ef752bd71dfdb22760",
+  "date": "2026-12-24T21:28:17+09:00",
+  "subject": "fix(client): keep the status when an error response has invalid JSON (#5809)",
+  "tests": [
+   "src/client/utils.test.ts"
+  ],
+  "source": [
+   "src/client/fetch-result-please.ts"
+  ],
+  "lines": 7
+ },
+ {
+  "library": "axios/axios",
+  "sha": "c044b62edc4eca49a19928a12cd480d706054e9f",
+  "date": "2026-12-21T18:54:14+02:00",
+  "subject": "fix(http): share one socket error listener across axios copies (#11555)",
+  "tests": [
+   "tests/unit/adapters/http.test.js"
+  ],
+  "source": [
+   "lib/adapters/http.js"
+  ],
+  "lines": 16
+ },
+ {
+  "library": "axios/axios",
+  "sha": "c0793fd7e0e3a3d81c3d2391c4c08953bda27cd8",
+  "date": "2026-12-28T17:49:05+02:00",
+  "subject": "fix(fetch): release the signal and timeout of stream responses without a body (#11447)",
+  "tests": [
+   "tests/unit/adapters/fetchStreamCleanup.test.js"
+  ],
+  "source": [
+   "lib/adapters/fetch.js"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "axios/axios",
+  "sha": "c0d4c900515a55bd1e258eee16adb25c404d56ed",
+  "date": "2026-11-16T20:26:18+02:00",
+  "subject": "fix(http): reject negative timeouts instead of crashing the process (#11246)",
+  "tests": [
+   "tests/unit/adapters/http.test.js"
+  ],
+  "source": [
+   "lib/adapters/http.js"
+  ],
+  "lines": 94
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "c0ee52770a1c9d43cc0199b6fbffc275788dbccc",
+  "date": "2026-12-22T13:47:58-05:00",
+  "subject": "Fix `getRunningQueryThunk` / `getRunningMutationThunk` return types on TS next (#5716)",
+  "tests": [
+   "packages/toolkit/src/query/tests/getRunningQuery.test-d.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/core/module.ts"
+  ],
+  "lines": 18
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "c1031d139e39c0fded91ce4a8bb71c7d2b07c5ae",
+  "date": "2026-12-30T09:50:48+08:00",
+  "subject": "fix(hydration): avoid false class mismatch with transition appear (#16879)",
+  "tests": [
+   "packages/runtime-core/__tests__/hydration.spec.ts"
+  ],
+  "source": [
+   "packages/runtime-core/src/hydration.ts"
+  ],
+  "lines": 31
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "c2163f24f4cb9b160aa4a6470297b68756e2bf7c",
+  "date": "2026-12-27T21:22:14+01:00",
+  "subject": "fix(vue-query): keep QueryClient assignable to query-core (#12849)",
+  "tests": [
+   "packages/vue-query/tests/queryClient.test-d.ts"
+  ],
+  "source": [
+   "packages/vue-query/src/queryClient.ts"
+  ],
+  "lines": 11
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "c2f7775808bd38e051850ec347005529f786f5d5",
+  "date": "2026-12-01T20:24:26-08:00",
+  "subject": "fix(v4): fail an intersection whose operand stopped at a rejected key (#6790)",
+  "tests": [
+   "packages/treeshake/bundle-size.test.ts",
+   "packages/zod/src/v4/classic/tests/intersection.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/schemas.ts"
+  ],
+  "lines": 19
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "c31bf44547afc48d9857d51736af3d78d5729b61",
+  "date": "2026-12-19T00:08:31+01:00",
+  "subject": "fix(sse): handle thenables returned by onClosed (#1739)",
+  "tests": [
+   "test/unit/sse.test.ts"
+  ],
+  "source": [
+   "src/utils/event-stream.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "c36f2748ea4286ae3d1baa639cbac99ec28a9351",
+  "date": "2026-12-16T20:43:30+01:00",
+  "subject": "fix(virtual-core): anchor the reading row when a new getItemKey rebuilds the layout (#1438)",
+  "tests": [
+   "packages/virtual-core/tests/anchor-end-rebuild.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 82
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "c3c4bb7c824e1c63b069f4846cc016211dd536a0",
+  "date": "2026-12-23T18:19:29+08:00",
+  "subject": "fix(preset-wind4): add mask-circle/mask-ellipse and arbitrary mask-radial-at values (#5574)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/rules/mask.ts"
+  ],
+  "lines": 18
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "c4deeef7dcaf52cb8114770dba615e1c136e66cb",
+  "date": "2026-12-23T14:55:09-05:00",
+  "subject": "fix(core): wait for every atomic final region before completing a parallel state (#6062)",
+  "tests": [
+   "packages/core/test/final.test.ts"
+  ],
+  "source": [
+   "packages/core/src/stateUtils.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "c4ee773a29a71edbb17bb4bc7ec865289d111e0e",
+  "date": "2026-12-21T10:01:03+09:00",
+  "subject": "fix(transformers): match notation in html-style comments split across tokens (#1379)",
+  "tests": [
+   "packages/transformers/test/notation-diff-xml.test.ts",
+   "packages/transformers/test/parse-comments-multi-token.test.ts"
+  ],
+  "source": [
+   "packages/transformers/src/shared/parse-comments.ts"
+  ],
+  "lines": 46
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "c5ce5f60c1313d685ad20a2d86ef5db25aafd6fb",
+  "date": "2026-11-15T18:05:23-08:00",
+  "subject": "fix(v4): hand an intersection's rejection back to the runtime in compiled code (#6762)",
+  "tests": [
+   "packages/zod/src/v4/core/tests/compile-differential.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/compile.ts"
+  ],
+  "lines": 95
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "c8678f38d853c34836639710d62613cdefc8bc77",
+  "date": "2026-12-28T11:08:55+01:00",
+  "subject": "fix(vue-query): apply getter filters in invalidateQueries (#12926)",
+  "tests": [
+   "packages/vue-query/src/__tests__/queryClient.test.ts"
+  ],
+  "source": [
+   "packages/vue-query/src/queryClient.ts",
+   "packages/vue-query/src/queryOptions.ts"
+  ],
+  "lines": 31
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "ca34dd100f900c0744e4e4b63a082e905a109c58",
+  "date": "2026-12-22T09:31:15+01:00",
+  "subject": "fix(unplugin): unwrap TS expressions in $parsers",
+  "tests": [
+   "packages/router/src/unplugin/core/definePage.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/unplugin/core/definePage.ts"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "cadada035c421878c3e88087b291ce642c91c06f",
+  "date": "2026-12-13T21:59:35-05:00",
+  "subject": "fix(ip, ipv6): validate fe80 addresses with a zone ID like other IPv6 addresses (#1808)",
+  "tests": [
+   "library/src/actions/ip/ip.test.ts",
+   "library/src/actions/ipv6/ipv6.test.ts"
+  ],
+  "source": [
+   "library/src/regex.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "cb1a38e9936b3b23d4899660264b9cd510118b1e",
+  "date": "2026-12-22T09:31:15+01:00",
+  "subject": "fix(experimental): keep index links active across groups",
+  "tests": [
+   "packages/router/src/experimental/RouterLink.spec.ts",
+   "packages/router/src/experimental/route-resolver/generated-matcher.spec.ts",
+   "packages/router/src/tests/link-router.ts"
+  ],
+  "source": [
+   "packages/router/src/experimental/RouterLink.ts",
+   "packages/router/src/unplugin/codegen/generateRouteResolver.ts"
+  ],
+  "lines": 21
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "cb99d786b6ad4c763196aebff8ead5be620092ad",
+  "date": "2026-12-15T17:31:42+01:00",
+  "subject": "fix(markdown): restore the callable editor parser (#9017)",
+  "tests": [
+   "packages/markdown/tests/integration/marked-instance-isolation.test.ts"
+  ],
+  "source": [
+   "packages/markdown/src/Extension.ts",
+   "packages/markdown/src/MarkdownManager.ts",
+   "packages/markdown/src/createMarkedInstance.ts",
+   "packages/markdown/src/forkMarkedPlugin.ts"
+  ],
+  "lines": 132
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "cc6b3f6a1bb2b4eef00472bda8411653e484f22b",
+  "date": "2026-12-23T10:00:25Z",
+  "subject": "fix(config): report a missing config only for explicit paths (#5507)",
+  "tests": [
+   "test/config-not-found.test.ts"
+  ],
+  "source": [
+   "packages-engine/config/src/index.ts"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "cc6d1854eef5ca1c1bb62e56c44f748888016a43",
+  "date": "2026-12-28T17:51:12Z",
+  "subject": "fix(attributes): split class names on ASCII whitespace only (#5471)",
+  "tests": [
+   "src/api/attributes.spec.ts"
+  ],
+  "source": [
+   "src/api/attributes.ts"
+  ],
+  "lines": 35
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "ccc0e67e3da406f6b9bddef38fb7e404d7733582",
+  "date": "2026-12-24T10:29:53+08:00",
+  "subject": "fix(core): preserve valid matches in rule and shortcut dispatch (#5626)",
+  "tests": [
+   "packages-engine/core/test/rule-dispatch.test.ts"
+  ],
+  "source": [
+   "packages-engine/core/src/utils/rule-dispatch.ts"
+  ],
+  "lines": 52
+ },
+ {
+  "library": "axios/axios",
+  "sha": "cda0c4ef2b97aaeb4c0c2f8e164a8770d2bc6a34",
+  "date": "2026-12-28T18:21:17+02:00",
+  "subject": "fix(http): accept all valid zlib CMF bytes in deflate detection (#11348)",
+  "tests": [
+   "tests/unit/adapters/http.test.js"
+  ],
+  "source": [
+   "lib/helpers/ZlibHeaderTransformStream.js"
+  ],
+  "lines": 69
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "ce9aa31333e39144c372a0c35e2fc7e29ebecafe",
+  "date": "2026-12-10T21:45:49+01:00",
+  "subject": "fix(request): keep the overridden url on `clone()` of `requestWithURL` (#1667)",
+  "tests": [
+   "test/mount.test.ts",
+   "test/unit/request.test.ts"
+  ],
+  "source": [
+   "src/utils/request.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "cf0808956ffa0cdcf3c2e41a9a4d4d1e072c96fe",
+  "date": "2026-12-12T16:34:18+09:00",
+  "subject": "fix[compat/debounce, compat/throttle]: handle undefined options the same as lodash (#2229)",
+  "tests": [
+   "benchmarks/bundle-size/debounce.spec.ts",
+   "benchmarks/bundle-size/throttle.spec.ts",
+   "src/compat/function/debounce.spec.ts",
+   "src/compat/function/throttle.spec.ts"
+  ],
+  "source": [
+   "src/compat/function/debounce.ts",
+   "src/compat/function/throttle.ts"
+  ],
+  "lines": 12
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "cf60229e1a17cb9faa1e79d0d5fae26efae74f29",
+  "date": "2026-12-28T16:14:29+01:00",
+  "subject": "fix(virtual-core): report a clamped scrollToIndex unreached on prepend (#1500)",
+  "tests": [
+   "packages/virtual-core/tests/scroll-commands.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 98
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "d002831b5fba192879522dc76f5db0cb1a613494",
+  "date": "2026-10-21T08:04:41+02:00",
+  "subject": "fix: resolve the splice start index against the pre-splice length in array-methods plugin (#1315)",
+  "tests": [
+   "__tests__/base.js"
+  ],
+  "source": [
+   "src/plugins/arrayMethods.ts"
+  ],
+  "lines": 8
+ },
+ {
+  "library": "axios/axios",
+  "sha": "d0b4227ce75fd93ff069aecda4b45361db4371cb",
+  "date": "2026-12-15T17:35:43+02:00",
+  "subject": "fix(core): bound AxiosError.toJSON by labeling agents instead of serializing them (#11362)",
+  "tests": [
+   "tests/unit/core/AxiosError.test.js"
+  ],
+  "source": [
+   "lib/core/AxiosError.js",
+   "lib/utils.js"
+  ],
+  "lines": 176
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "d0e9ecbeee66b84463228edf1b777dca7a7659d3",
+  "date": "2026-12-01T19:22:05-08:00",
+  "subject": "fix(v4): make fromJSONSchema reject a key any allOf member rejects (#6789)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/from-json-schema.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/classic/from-json-schema.ts",
+   "packages/zod/src/v4/core/json-schema-processors.ts",
+   "packages/zod/src/v4/core/schemas.ts",
+   "packages/zod/src/v4/core/to-json-schema.ts"
+  ],
+  "lines": 39
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "d1cadf7aa8c19ad9286242e7882fc99eba0d881e",
+  "date": "2026-12-29T11:59:17+09:00",
+  "subject": "fix(langs-precompiled): keep end/while backreference patterns uncompiled (#1414)",
+  "tests": [
+   "packages/engine-javascript/test/raw.test.ts",
+   "packages/langs-precompiled/tests/precompile-backref.test.ts"
+  ],
+  "source": [
+   "packages/engine-javascript/src/engine-raw.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "d1d9863e6697ce36880f51d8ec12b0b4074d202e",
+  "date": "2026-12-22T15:02:42-05:00",
+  "subject": "fix(query): stringify the body when `fetchBaseQuery` sets a custom `jsonContentType` (#5675)",
+  "tests": [
+   "packages/toolkit/src/query/tests/fetchBaseQuery.test.tsx"
+  ],
+  "source": [
+   "packages/toolkit/src/query/fetchBaseQuery.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "d334b2596230ce3660516fed3cd0bd32880fe50b",
+  "date": "2026-12-30T07:11:30+01:00",
+  "subject": "fix(virtual-core): detect scrollend support on the scroll target (#1519)",
+  "tests": [
+   "packages/virtual-core/tests/dom-observers.test.ts"
+  ],
+  "source": [
+   "packages/virtual-core/src/index.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "d40c329910436e528d3c26cb1b9179e05abebf05",
+  "date": "2026-11-22T12:47:41-08:00",
+  "subject": "fix(v4): unwind the memoizer's stack when a parse throws (#6765)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/cyclic-data.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/memoizer.ts"
+  ],
+  "lines": 12
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "d479964b0a70dbbb488a751b4b7d627d14658d96",
+  "date": "2026-12-10T23:50:31+01:00",
+  "subject": "fix(cookie): remove chunks staged earlier in the same request (#1665)",
+  "tests": [
+   "test/cookies.test.ts",
+   "test/session.test.ts"
+  ],
+  "source": [
+   "src/utils/cookie.ts"
+  ],
+  "lines": 43
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "d5a452d978b930557efa67fa3f1cf7af8cf4e9d9",
+  "date": "2026-12-15T12:09:07+01:00",
+  "subject": "fix(cache): ignore `If-Modified-Since` that is not a valid HTTP-date (#1726)",
+  "tests": [
+   "test/static.test.ts",
+   "test/utils.test.ts"
+  ],
+  "source": [
+   "src/utils/internal/cache.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "d67f5d42a2c90cef44149001ad1183a530e9f4b0",
+  "date": "2026-12-21T23:50:43-05:00",
+  "subject": "fix(store): treat a null transaction id as no transaction in undoRedo (#6044)",
+  "tests": [
+   "packages/xstate-store/test/undo.test.ts"
+  ],
+  "source": [
+   "packages/xstate-store/src/undo.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "d6f0dcd630de501aa1e533f42c9cefb4553e498a",
+  "date": "2026-12-13T13:03:03-05:00",
+  "subject": "fix(checkItemsAsync): check empty slots in sparse arrays (#1813)",
+  "tests": [
+   "library/src/actions/checkItems/checkItemsAsync.test.ts"
+  ],
+  "source": [
+   "library/src/actions/checkItems/checkItemsAsync.ts"
+  ],
+  "lines": 15
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "d7eb70b4763a3697e0a6ae7951c9acd803391d0c",
+  "date": "2026-12-18T17:14:35Z",
+  "subject": "fix(experimental): require params on absolute locations (#3062)",
+  "tests": [
+   "packages/router/test-dts/experimental.test-d.ts"
+  ],
+  "source": [
+   "packages/router/src/RouterLink.ts",
+   "packages/router/src/experimental/route-location.ts",
+   "packages/router/src/experimental/router.ts",
+   "packages/router/src/typed-routes/route-location.ts"
+  ],
+  "lines": 71
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "d8df72cf5f736f24f7a0672d3f462b79ec274909",
+  "date": "2026-12-12T11:26:08-08:00",
+  "subject": "fix(v4): check every earlier part before rewriting a template literal's catch-all (#6809)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/template-literal.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/schemas.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "d907154a81a1c38f54c26e25c9a81f41264431c1",
+  "date": "2026-12-08T11:43:24+01:00",
+  "subject": "fix(core): skip paste rules for external drag-handle moves (#8625)",
+  "tests": [
+   "packages/core/src/PasteRule.test.ts"
+  ],
+  "source": [
+   "packages/core/src/PasteRule.ts",
+   "packages/extension-drag-handle/src/helpers/dragHandler.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "d9320a1b78dfd279e8dd1ab47d82e514d9fc030a",
+  "date": "2026-12-29T15:44:37Z",
+  "subject": "fix(css): match property names case-insensitively (#5826)",
+  "tests": [
+   "src/api/css.spec.ts"
+  ],
+  "source": [
+   "src/api/css.ts"
+  ],
+  "lines": 53
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "d941e959d0f537a4a9e650c1eb15b3c771318009",
+  "date": "2026-12-13T22:52:20-08:00",
+  "subject": "fix(v4): merge each pair of intersection outputs once, keeping cycles and shared nodes (#6814)",
+  "tests": [
+   "packages/zod/src/v4/classic/tests/cyclic-data.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/schemas.ts"
+  ],
+  "lines": 38
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "d98f54ed37f73ffb332db6f027d8c4dad6250ce3",
+  "date": "2026-12-12T12:59:40-05:00",
+  "subject": "fix(arrayAsync): validate empty slots in sparse arrays (#1782)",
+  "tests": [
+   "library/src/schemas/array/arrayAsync.test.ts"
+  ],
+  "source": [
+   "library/src/schemas/array/arrayAsync.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "d995487851bca6487bc3c3e97655659516920b59",
+  "date": "2026-12-22T17:36:00-05:00",
+  "subject": "fix(toolkit): pass `{ queryArg, pageParam }` to `transformErrorResponse` for infinite queries (#5667)",
+  "tests": [
+   "packages/toolkit/src/query/tests/infiniteQueries.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/core/buildThunks.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "db7a2d1c6caf3a48b261b8caf9f54cfd2ed5e53e",
+  "date": "2026-12-17T17:05:58+01:00",
+  "subject": "fix(experimental): nested scroll restoration with manual (#3052)",
+  "tests": [
+   "packages/router/src/experimental/scroll-restoration.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/experimental/scroll-restoration.ts"
+  ],
+  "lines": 31
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "de538d85e11286bc2ed0de4398370c4ea983836a",
+  "date": "2026-12-27T07:39:07Z",
+  "subject": "fix(react,vue): keep node view HTML attributes current (#9112)",
+  "tests": [
+   "packages/react/tests/integration/nodeViewAttributes.test.ts",
+   "packages/vue/tests/integration/nodeViewAttributes.test.ts"
+  ],
+  "source": [
+   "packages/core/src/ExtensionManager.ts",
+   "packages/react/src/ReactNodeViewRenderer.tsx",
+   "packages/react/src/lib/utils/removeStaleAttributes.ts",
+   "packages/vue/src/VueNodeViewRenderer.ts"
+  ],
+  "lines": 177
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "de5a7be34f82239ebf69aac4582b7edee956edc2",
+  "date": "2026-12-13T12:51:16-05:00",
+  "subject": "fix(tupleWithRestAsync): validate empty slots in sparse rest items (#1812)",
+  "tests": [
+   "library/src/schemas/tupleWithRest/tupleWithRestAsync.test.ts"
+  ],
+  "source": [
+   "library/src/schemas/tupleWithRest/tupleWithRestAsync.ts"
+  ],
+  "lines": 87
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "de7d70c1d9ae4866174de5234e5a37a4be002f5d",
+  "date": "2026-12-17T21:31:26+01:00",
+  "subject": "fix(angular-virtual): track isAtEnd and getDistanceFromEnd in computed signals (#1486)",
+  "tests": [
+   "packages/angular-virtual/e2e/app/src/app/scroll.component.ts",
+   "packages/angular-virtual/e2e/app/test/scroll.spec.ts"
+  ],
+  "source": [
+   "packages/angular-virtual/src/index.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "de8d5b72a6a695e2829c51215d9c1b0897da0c74",
+  "date": "2026-12-15T14:51:46+01:00",
+  "subject": "fix(markdown)!: give each MarkdownManager its own marked instance (#8317)",
+  "tests": [
+   "packages/markdown/src/MarkdownManager.test.ts",
+   "packages/markdown/tests/integration/marked-instance-isolation.test.ts"
+  ],
+  "source": [
+   "packages/markdown/src/Extension.ts",
+   "packages/markdown/src/MarkdownManager.ts"
+  ],
+  "lines": 31
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "e04b4f2fd72bf9f91b124ad6d422bc7eee39a074",
+  "date": "2026-12-10T14:03:24+09:00",
+  "subject": "fix(linear-router): reject a literal suffix after a regex parameter (#5736)",
+  "tests": [
+   "src/router/linear-router/router.test.ts"
+  ],
+  "source": [
+   "src/router/linear-router/router.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "e15d4f63d2335a62be249f9e5c315047ff5ac5dc",
+  "date": "2026-12-14T17:14:46+09:00",
+  "subject": "fix(serve-static): check the path returned by rewriteRequestPath (#5756)",
+  "tests": [
+   "src/middleware/serve-static/index.test.ts"
+  ],
+  "source": [
+   "src/middleware/serve-static/index.ts"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "e2abf053df53b730d45fc763ce84a24589a34a6f",
+  "date": "2026-12-23T18:29:33+09:00",
+  "subject": "fix(asset): cache built URLs by inlining policy (#24384)",
+  "tests": [
+   "packages/vite/src/node/__tests__/plugins/asset.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/asset.ts"
+  ],
+  "lines": 117
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "e322467f80117f0e69176c662f7a79d5297b78f7",
+  "date": "2026-12-30T13:41:32+01:00",
+  "subject": "fix(query-core): keep a pending mutation in its original scope when options change (#12957)",
+  "tests": [
+   "packages/query-core/src/__tests__/mutation.test.tsx"
+  ],
+  "source": [
+   "packages/query-core/src/mutationObserver.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "colinhacks/zod",
+  "sha": "e328b69964754c751f3d4f5353776cb29463e048",
+  "date": "2026-12-13T22:47:12-08:00",
+  "subject": "fix(v4): match the runtime on rest tuples and a failing catch in z.compile (#6823)",
+  "tests": [
+   "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+   "packages/zod/src/v4/core/tests/compile.test.ts"
+  ],
+  "source": [
+   "packages/zod/src/v4/core/compile.ts"
+  ],
+  "lines": 15
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "e32db1996cfd1f1b308f5a98a1b6ff68028c1e50",
+  "date": "2026-12-22T03:05:49Z",
+  "subject": "fix(preset-wind4): support arbitrary and custom property values for list-style-type (#5575)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/rules/behaviors.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "e35be86add6cd61a22c134072f78914f6445c5ef",
+  "date": "2026-12-30T12:03:19+09:00",
+  "subject": "fix[round]: handle zero and extreme precisions without returning NaN (#2275)",
+  "tests": [
+   "packages/es-toolkit/src/math/round.spec.ts"
+  ],
+  "source": [
+   "packages/es-toolkit/src/math/round.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "e37c4e76296699ac43204c732acedf4cd23ad1ba",
+  "date": "2026-12-24T00:27:25Z",
+  "subject": "fix[exec]: keep the leading ./ of relative commands (#2296)",
+  "tests": [
+   "src/server/exec.spec.ts"
+  ],
+  "source": [
+   "src/server/exec.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "e3eed7e9cc638cec1fa8c4e5a6c0d6768e9d024c",
+  "date": "2026-12-10T22:03:09+01:00",
+  "subject": "fix(handler): don't share a pending lazy handler load between requests (#1705)",
+  "tests": [
+   "test/handler.test.ts"
+  ],
+  "source": [
+   "src/handler.ts"
+  ],
+  "lines": 34
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "e4629ba0cceb80555f481bdacc4d5df2d6850aa2",
+  "date": "2026-12-30T22:20:54+01:00",
+  "subject": "fix(lit-query/useMutationState): propagate generics to the 'select' callback and default the error type to 'Error' (#13001)",
+  "tests": [
+   "packages/lit-query/src/__tests__/useMutationState.test-d.ts"
+  ],
+  "source": [
+   "packages/lit-query/src/useMutationState.ts"
+  ],
+  "lines": 49
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "e46ae51d2f81e39640614a80131e0a73535b8404",
+  "date": "2026-12-22T09:31:15+01:00",
+  "subject": "fix(unplugin): report a missing parser once, on the route that declares it",
+  "tests": [
+   "packages/router/src/unplugin/codegen/generateParamParsers.spec.ts",
+   "packages/router/src/unplugin/codegen/generateResolverModule.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/unplugin/codegen/generateParamParsers.ts",
+   "packages/router/src/unplugin/codegen/generateResolverModule.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "e7c3bdcefbfea48fe4e9266f6081640bee6c75d4",
+  "date": "2026-12-26T11:57:31+09:00",
+  "subject": "fix(trailing-slash): remove all trailing slashes in one redirect (#5820)",
+  "tests": [
+   "src/middleware/trailing-slash/index.test.ts"
+  ],
+  "source": [
+   "src/middleware/trailing-slash/index.ts"
+  ],
+  "lines": 21
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "e7d86d131fd87117e97d25c7c161cd655c2b36b0",
+  "date": "2026-12-30T09:19:18+08:00",
+  "subject": "fix(runtime-dom): fire handlers attached in the same ms as the dispatch (#16909)",
+  "tests": [
+   "packages/runtime-dom/__tests__/patchEvents.spec.ts"
+  ],
+  "source": [
+   "packages/runtime-dom/src/modules/events.ts"
+  ],
+  "lines": 33
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "e80b8384ff72249a2859654738a87596ab6798e4",
+  "date": "2026-12-13T15:03:56-05:00",
+  "subject": "fix(cache): preserve signed zero in LRU cache keys (#1779)",
+  "tests": [
+   "library/src/methods/cache/_LruCache.test.ts",
+   "library/src/methods/cache/cache.test.ts",
+   "library/src/methods/cache/cacheAsync.test.ts"
+  ],
+  "source": [
+   "library/src/methods/cache/_LruCache.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "e85c476c9122ce509be4d42e0f0500d45df02597",
+  "date": "2026-12-19T13:46:21+09:00",
+  "subject": "fix(pattern-router): keep an empty segment of a route (#5766)",
+  "tests": [
+   "src/router/common.case.test.ts"
+  ],
+  "source": [
+   "src/router/pattern-router/router.ts"
+  ],
+  "lines": 34
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "e911e790d353f6849e5861cdea657f1ced694362",
+  "date": "2026-12-22T16:38:01+09:00",
+  "subject": "fix(dev): don't inject `require()` into files without import or export (#24555)",
+  "tests": [
+   "packages/vite/src/node/__tests__/plugins/oxc.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/oxc.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "eb17334e64d2675f57a25a9afd09926f31aaecfa",
+  "date": "2026-12-09T14:55:15+01:00",
+  "subject": "fix(extension-details): preserve attributes when toggling (#8942)",
+  "tests": [
+   "packages/extension-details/tests/integration/details.test.ts"
+  ],
+  "source": [
+   "packages/extension-details/src/details.ts"
+  ],
+  "lines": 1
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "eb909b1453fd8318f443e0082eebddf0362983f4",
+  "date": "2026-12-22T13:01:35Z",
+  "subject": "fix: use the initial state of a curried produceWithPatches (#1407)",
+  "tests": [
+   "__tests__/curry.js"
+  ],
+  "source": [
+   "src/core/immerClass.ts"
+  ],
+  "lines": 11
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "eb93773b968bb561cae6c9e2760720f3733ed917",
+  "date": "2026-11-16T14:54:54-05:00",
+  "subject": "Fix refetch defaults and shared polling preferences (#5593)",
+  "tests": [
+   "packages/toolkit/src/query/tests/polling.test.tsx",
+   "packages/toolkit/src/query/tests/refetchOptions.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/core/buildMiddleware/polling.ts",
+   "packages/toolkit/src/query/core/buildMiddleware/windowEventHandling.ts",
+   "packages/toolkit/src/query/core/buildThunks.ts"
+  ],
+  "lines": 100
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "ebc75cc77b6a55f1517a80700421d32ddc3368bd",
+  "date": "2026-12-23T10:58:36-05:00",
+  "subject": "Fix SCXML conditions that combine In() calls (#6079)",
+  "tests": [
+   "packages/xstate-scxml/test/conversion.test.ts"
+  ],
+  "source": [
+   "packages/xstate-scxml/src/runtime.ts",
+   "packages/xstate-scxml/src/scxml.ts"
+  ],
+  "lines": 20
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "ece0b548e54a932cf5c6a720c89a3dc83aeb8f88",
+  "date": "2026-12-27T16:43:22+01:00",
+  "subject": "fix(eslint-plugin-query): resolve QueryClient aliases in stable-query-client (#12922)",
+  "tests": [
+   "packages/eslint-plugin-query/src/__tests__/stable-query-client.test.ts"
+  ],
+  "source": [
+   "packages/eslint-plugin-query/src/rules/stable-query-client/stable-query-client.rule.ts",
+   "packages/eslint-plugin-query/src/utils/detect-react-query-imports.ts"
+  ],
+  "lines": 62
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "ede97e29f65bf635c08136a35b2b36d0eb6eb23e",
+  "date": "2026-12-16T16:27:39+08:00",
+  "subject": "fix(suspense): drop the leaving branch's out-in afterLeave once it runs (#16710)",
+  "tests": [
+   "packages/runtime-core/__tests__/components/Suspense.spec.ts"
+  ],
+  "source": [
+   "packages/runtime-core/src/components/Suspense.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "ee089794347e66f4925db1419c1ee0844ffe33e0",
+  "date": "2026-12-10T16:04:17+09:00",
+  "subject": "fix(method-override): compare the Content-Type media type without regard to case (#5740)",
+  "tests": [
+   "src/middleware/method-override/index.test.ts"
+  ],
+  "source": [
+   "src/middleware/method-override/index.ts"
+  ],
+  "lines": 6
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "ee72c1bf5f41fc90e2a8456b0c89998b1feb7886",
+  "date": "2026-12-05T15:15:35+01:00",
+  "subject": "fix(core): narrow events behind a generic type parameter in assertEvent (#5985)",
+  "tests": [
+   "packages/core/test/assert.types.test.ts"
+  ],
+  "source": [
+   "packages/core/src/assert.ts"
+  ],
+  "lines": 72
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "ef67e28f6a889d7a9d1b7b26a343867edc72d2d4",
+  "date": "2026-12-28T21:19:44Z",
+  "subject": "fix(forms): normalize lone carriage returns (#5946)",
+  "tests": [
+   "src/api/forms.spec.ts"
+  ],
+  "source": [
+   "src/api/forms.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "f0614f224bdb9e8c7fd6616908ed5a9610853f87",
+  "date": "2026-11-27T19:55:00-05:00",
+  "subject": "fix(ip, ipv6): reject non-ASCII characters accepted by Unicode case folding (#1750)",
+  "tests": [
+   "library/src/actions/ip/ip.test.ts",
+   "library/src/actions/ipv6/ipv6.test.ts"
+  ],
+  "source": [
+   "library/src/regex.ts"
+  ],
+  "lines": 10
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "f0830c5577159a7e37d4ecfab1ad367d3872ade5",
+  "date": "2026-12-06T01:18:51+01:00",
+  "subject": "fix(webmcp): avoid type depth error in tool() context on TS 5.4-5.6 (#5989)",
+  "tests": [
+   "packages/xstate-webmcp/test/types-ts56.test.ts"
+  ],
+  "source": [
+   "packages/xstate-webmcp/src/webmcp.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "vitejs/vite",
+  "sha": "f123b1dcfd4c7a2c18c0e3a317f330989190c4ea",
+  "date": "2026-12-24T13:04:13+09:00",
+  "subject": "fix(dev): lower standard decorators by default (#24557)",
+  "tests": [
+   "packages/vite/src/node/__tests__/plugins/oxc.spec.ts"
+  ],
+  "source": [
+   "packages/vite/src/node/plugins/oxc.ts"
+  ],
+  "lines": 4
+ },
+ {
+  "library": "toss/es-toolkit",
+  "sha": "f135f263f7a93eacc09ef6b6310b6b9cdde5add0",
+  "date": "2026-12-27T09:48:00+09:00",
+  "subject": "fix[compat/groupBy, compat/keyBy]: keep __proto__ as an own property (#2305)",
+  "tests": [
+   "packages/es-toolkit/src/compat/array/groupBy.spec.ts",
+   "packages/es-toolkit/src/compat/array/keyBy.spec.ts"
+  ],
+  "source": [
+   "packages/es-toolkit/src/compat/_internal/assignOwnValue.ts",
+   "packages/es-toolkit/src/compat/array/groupBy.ts",
+   "packages/es-toolkit/src/compat/array/keyBy.ts"
+  ],
+  "lines": 28
+ },
+ {
+  "library": "vuejs/router",
+  "sha": "f1cf6332a71174684df0289d26ba8b89f1f11d7c",
+  "date": "2026-12-17T11:57:26Z",
+  "subject": "fix(experimental): report route names in component warnings (#3045)",
+  "tests": [
+   "packages/router/src/experimental/router.spec.ts"
+  ],
+  "source": [
+   "packages/router/src/diagnostics.ts",
+   "packages/router/src/experimental/navigation-guards.ts",
+   "packages/router/src/experimental/router.ts",
+   "packages/router/src/navigationGuards.ts"
+  ],
+  "lines": 66
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "f1d2de3b6572d5b6fff2b0cfbbb29963c85e5ac1",
+  "date": "2026-11-16T12:11:53-05:00",
+  "subject": "fix(entityAdapter): keep ids order when an update changes an entity id (#5573)",
+  "tests": [
+   "packages/toolkit/src/entities/tests/unsorted_state_adapter.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/entities/unsorted_state_adapter.ts"
+  ],
+  "lines": 13
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "f2406e1683933a0ca0a9aae85dcd5bee556cb894",
+  "date": "2026-12-22T12:19:33Z",
+  "subject": "fix: keep current() snapshots usable when producing from a draft (#1427)",
+  "tests": [
+   "__tests__/current.js"
+  ],
+  "source": [
+   "src/core/current.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "TanStack/query",
+  "sha": "f2510fb27c9725329ee553c362af143fc068c30c",
+  "date": "2026-12-27T11:33:36+01:00",
+  "subject": "fix(query-{sync,async}-storage-persister): drop a pending throttled save when 'removeClient' is called (#12818)",
+  "tests": [
+   "packages/query-async-storage-persister/src/__tests__/removeClient.test.ts",
+   "packages/query-sync-storage-persister/src/__tests__/removeClient.test.ts"
+  ],
+  "source": [
+   "packages/query-async-storage-persister/src/index.ts",
+   "packages/query-sync-storage-persister/src/index.ts"
+  ],
+  "lines": 81
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "f31c552e97ae303bfc5897a864d8d36d180ea12c",
+  "date": "2026-12-22T13:08:35Z",
+  "subject": "fix: keep the same Map when NaN is replaced by NaN (#1444)",
+  "tests": [
+   "__tests__/map-set.js"
+  ],
+  "source": [
+   "src/plugins/mapset.ts"
+  ],
+  "lines": 3
+ },
+ {
+  "library": "unocss/unocss",
+  "sha": "f325006f6f74208ab4039383fa9db9f059be25ec",
+  "date": "2026-12-25T12:28:52Z",
+  "subject": "fix(preset-wind4): track theme variables for word-spacing utilities (#5641)",
+  "tests": [
+   "test/preset-wind4.test.ts"
+  ],
+  "source": [
+   "packages-presets/preset-wind4/src/rules/typography.ts"
+  ],
+  "lines": 24
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "f32e3ae7d0a08e375faf7699c36f94282996f708",
+  "date": "2026-12-30T13:11:24+01:00",
+  "subject": "fix(angular-virtual): allow assigning shouldAdjustScrollPositionOnItemSizeChange (#1503)",
+  "tests": [
+   "packages/angular-virtual/e2e/app/src/app/app.component.ts",
+   "packages/angular-virtual/e2e/app/src/app/app.routes.ts",
+   "packages/angular-virtual/e2e/app/src/app/resize-callback-list.component.ts",
+   "packages/angular-virtual/e2e/app/src/app/resize-callback.component.ts",
+   "packages/angular-virtual/e2e/app/test/resize-callback.spec.ts"
+  ],
+  "source": [
+   "packages/angular-virtual/src/index.ts",
+   "packages/angular-virtual/src/proxy.ts"
+  ],
+  "lines": 35
+ },
+ {
+  "library": "honojs/hono",
+  "sha": "f8b1c11319ec7ff5843cd3967a51cc8a558d4bb1",
+  "date": "2026-12-30T19:55:46+09:00",
+  "subject": "fix(method-override): keep repeated form fields (#5851)",
+  "tests": [
+   "src/middleware/method-override/index.test.ts"
+  ],
+  "source": [
+   "src/middleware/method-override/index.ts"
+  ],
+  "lines": 9
+ },
+ {
+  "library": "ueberdosis/tiptap",
+  "sha": "f988c605362293abf96961a290852a95de79ad61",
+  "date": "2026-12-28T15:48:15+01:00",
+  "subject": "fix(extension-code-block): use a fence longer than backtick runs in Markdown (#9070)",
+  "tests": [
+   "packages/markdown/tests/integration/conversion.test.ts"
+  ],
+  "source": [
+   "packages/extension-code-block/src/code-block.ts"
+  ],
+  "lines": 16
+ },
+ {
+  "library": "open-circle/valibot",
+  "sha": "fa85defea73ce790cb567432f2267102c54bb6f2",
+  "date": "2026-11-29T23:14:45-05:00",
+  "subject": "fix(jwsCompact): avoid RangeError on long strings in V8 (#1774)",
+  "tests": [
+   "library/src/actions/jwsCompact/jwsCompact.test.ts"
+  ],
+  "source": [
+   "library/src/regex.ts"
+  ],
+  "lines": 5
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "fcbe8efcd3e1f10946fee0d3e7a5cb2bfda0b89d",
+  "date": "2026-11-28T15:04:05-05:00",
+  "subject": "fix(toolkit): keep the hook's `initialPageParam` on infinite query refetch and `fetchNextPage` (#5627)",
+  "tests": [
+   "packages/toolkit/src/query/tests/infiniteQueries.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/core/apiState.ts",
+   "packages/toolkit/src/query/core/buildSlice.ts",
+   "packages/toolkit/src/query/core/buildThunks.ts"
+  ],
+  "lines": 24
+ },
+ {
+  "library": "TanStack/virtual",
+  "sha": "fcdad9382319320e17292052b61f29bb6eb68a71",
+  "date": "2026-12-18T10:38:32+01:00",
+  "subject": "fix(angular-virtual): track getVirtualIndexes in computed signals (#1488)",
+  "tests": [
+   "packages/angular-virtual/e2e/app/src/app/scroll.component.ts",
+   "packages/angular-virtual/e2e/app/test/scroll.spec.ts"
+  ],
+  "source": [
+   "packages/angular-virtual/src/index.ts"
+  ],
+  "lines": 2
+ },
+ {
+  "library": "shikijs/shiki",
+  "sha": "fd017c5b30f83397ca14bbdd44ac44bbaab8b0df",
+  "date": "2026-12-29T11:56:34+09:00",
+  "subject": "fix(monaco): use high-contrast base for high-contrast themes (#1402)",
+  "tests": [
+   "packages/monaco/test/high-contrast.test.ts"
+  ],
+  "source": [
+   "packages/monaco/src/index.ts"
+  ],
+  "lines": 14
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "fd88356585b04a6fc682a44eef24bcffc5e73802",
+  "date": "2026-12-22T12:10:08Z",
+  "subject": "fix: preserve removed drafts with optimized array methods (#1349)",
+  "tests": [
+   "__tests__/array-methods-removed.js"
+  ],
+  "source": [
+   "src/plugins/arrayMethods.ts"
+  ],
+  "lines": 85
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "fdab6944bdeedcf5a4dfd0d74a82d70f209be3f1",
+  "date": "2026-12-10T21:48:18+01:00",
+  "subject": "fix(cache): type the `withCacheIsolation` result as a promise (#1671)",
+  "tests": [
+   "test/unit/types.test-d.ts"
+  ],
+  "source": [
+   "src/utils/cache.ts"
+  ],
+  "lines": 12
+ },
+ {
+  "library": "statelyai/xstate",
+  "sha": "fdcd5a6e0350e46a7bcfa04347203e8ee5d77230",
+  "date": "2026-12-05T09:31:39+01:00",
+  "subject": "fix(core): keep __proto__ child in persisted snapshot (#6014)",
+  "tests": [
+   "packages/core/test/rehydration.test.ts"
+  ],
+  "source": [
+   "packages/core/src/State.ts",
+   "packages/core/src/persist/index.ts"
+  ],
+  "lines": 52
+ },
+ {
+  "library": "h3js/h3",
+  "sha": "fe8b15006ff39a6216db73e7391289496d9d25c5",
+  "date": "2026-12-10T23:51:24+01:00",
+  "subject": "fix(session): vary cookie-backed session responses by cookie (#1680)",
+  "tests": [
+   "test/session.test.ts"
+  ],
+  "source": [
+   "src/utils/session.ts"
+  ],
+  "lines": 24
+ },
+ {
+  "library": "immerjs/immer",
+  "sha": "fee2c4fa1585d5131fc28a991853c692647632f7",
+  "date": "2026-10-20T17:13:41+02:00",
+  "subject": "fix: skip nested patches for children of shifted or reordered arrays (#1316)",
+  "tests": [
+   "__tests__/base.js"
+  ],
+  "source": [
+   "src/plugins/patches.ts"
+  ],
+  "lines": 12
+ },
+ {
+  "library": "vuejs/core",
+  "sha": "ff3fca47ec364d2b381a9f0c4bc3cef95bdf08f9",
+  "date": "2026-12-24T13:43:31+08:00",
+  "subject": "fix(server-renderer): handle teleport vnode without children (#16800)",
+  "tests": [
+   "packages/server-renderer/__tests__/ssrTeleport.spec.ts"
+  ],
+  "source": [
+   "packages/server-renderer/src/render.ts"
+  ],
+  "lines": 14
+ },
+ {
+  "library": "axios/axios",
+  "sha": "ff6f62894640782779f6aeefdc752f02acbed3b4",
+  "date": "2026-12-20T19:35:30+02:00",
+  "subject": "fix(http): release pooled socket ownership when the agent frees the socket (#11542)",
+  "tests": [
+   "tests/unit/adapters/http.test.js"
+  ],
+  "source": [
+   "lib/adapters/http.js"
+  ],
+  "lines": 11
+ },
+ {
+  "library": "reduxjs/redux-toolkit",
+  "sha": "ffc0a44e3b077c9b662a18c7415033d46dc6b18c",
+  "date": "2026-11-16T14:56:28-05:00",
+  "subject": "fix(toolkit): `retry.fail()` in a `backoff` function nesting the error in `{ error, meta }` (#5612)",
+  "tests": [
+   "packages/toolkit/src/query/tests/retry.test.ts"
+  ],
+  "source": [
+   "packages/toolkit/src/query/retry.ts"
+  ],
+  "lines": 56
+ },
+ {
+  "library": "cheeriojs/cheerio",
+  "sha": "ffe8a97f952da4657ef6389f3b747da14a02f36b",
+  "date": "2026-12-28T00:00:04Z",
+  "subject": "fix(attributes): leave attributes unchanged when attr() is given undefined (#5928)",
+  "tests": [
+   "src/api/attributes.spec.ts"
+  ],
+  "source": [
+   "src/api/attributes.ts"
+  ],
+  "lines": 15
+ }
+]

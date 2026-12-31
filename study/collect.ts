@@ -1,0 +1,105 @@
+/**
+ * Finds the fixes to look at. It only reads the history of each library: nothing of theirs runs here.
+ *   node study/collect.ts          writes study/data/fixes.json
+ *   node study/collect.ts --count  only says how many each library has
+ */
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { split, type Split } from '../src/check.ts'
+import { ask, git, type Change } from '../src/git.ts'
+import { LIBRARIES, WINDOW, type Library } from './libraries.ts'
+
+export interface Fix {
+  library: string
+  sha: string
+  date: string
+  subject: string
+  tests: string[]
+  source: string[]
+  /** Lines added and removed outside the tests. */
+  lines: number
+}
+
+const CACHE = fileURLToPath(new URL('../.cache/', import.meta.url))
+const OUT = fileURLToPath(new URL('./data/fixes.json', import.meta.url))
+/** A library with many fixes must not decide the result alone. */
+const MOST_PER_LIBRARY = 20
+const MOST_FILES = 5
+const MOST_LINES = 200
+
+const FIX = /^(fix|bugfix)(\([^)]*\))?!?:|^fix(es|ed)?\b/i
+/** Fixes of something that is not the behaviour of the library. */
+const OTHER = /^\w+\((docs?|ci|test|tests|deps|deps-dev|types?|build|release|examples?|www|website|lint|jsr|bench(marks?)?|playground)\)|\b(typos?|lint(er|ing)?|flaky|changelog|readme|jsdoc|types? only|type error|typings?|typecheck)\b/i
+const CODE = /\.[cm]?[jt]sx?$|\.vue$/
+
+function history(library: Library): string {
+  const folder = `${CACHE}${library.repo.replace('/', '__')}.git`
+  // Without the contents of the files, which are downloaded only if somebody asks for them.
+  if (!existsSync(folder)) {
+    mkdirSync(CACHE, { recursive: true })
+    execFileSync('git', ['clone', '-q', '--bare', '--filter=blob:none', `https://github.com/${library.repo}.git`, folder], { stdio: 'inherit' })
+  }
+  return folder
+}
+
+/** `git log --raw` names the files of every commit without reading them, so this takes one call and not hundreds. */
+export function candidates(library: Library): Fix[] {
+  const folder = history(library)
+  const log = git(folder, 'log', library.head, '--first-parent', '--no-merges', '--no-renames', '--raw', '-z', `--since=${WINDOW.from}T00:00:00Z`, `--until=${WINDOW.to}T23:59:59Z`, '--format=%x01%H%x02%cI%x02%s')
+  const found: Fix[] = []
+  for (const entry of log.split('\x01').slice(1)) {
+    const end = entry.search(/\0/)
+    const [sha = '', date = '', subject = ''] = (end < 0 ? entry : entry.slice(0, end)).split('\x02')
+    if (!FIX.test(subject) || OTHER.test(subject)) continue
+    const parts = end < 0 ? [] : entry.slice(end + 1).split('\0').map((p) => p.replace(/^\n/, '')).filter(Boolean)
+    const files: Change[] = []
+    for (let i = 0; i + 1 < parts.length; i += 2) {
+      const letter = parts[i]!.at(-1)
+      files.push({ path: parts[i + 1]!, kind: letter === 'A' ? 'added' : letter === 'D' ? 'deleted' : 'modified' })
+    }
+    const { tests, fix }: Split = split(files)
+    const source = fix.filter((c) => CODE.test(c.path) && library.source.test(c.path)).map((c) => c.path)
+    const ours = tests.filter((t) => CODE.test(t) && library.tests.test(t))
+    if (ours.length && source.length && source.length <= MOST_FILES) found.push({ library: library.repo, sha, date, subject, tests: ours, source, lines: 0 })
+  }
+  return found
+}
+
+/** Downloads in one request the files that are about to be compared. Git would ask for them one by one. */
+function download(folder: string, fixes: Fix[]): void {
+  const files = fixes.flatMap((f) => git(folder, 'diff', '--raw', '--no-abbrev', '--no-renames', `${f.sha}~1`, f.sha, '--', ...f.source).trim().split('\n'))
+  const wanted = new Set(files.flatMap((row) => row.split(' ').slice(2, 4)).filter((id) => !/^0+$/.test(id)))
+  ask(folder, ['-c', 'fetch.negotiationAlgorithm=noop', 'fetch', 'origin', '--no-tags', '--no-write-fetch-head', '--filter=blob:none', '--stdin'], [...wanted].join('\n') + '\n')
+}
+
+function withSize(fix: Fix, folder: string): Fix {
+  const rows = git(folder, 'diff', '--numstat', '--no-renames', `${fix.sha}~1`, fix.sha, '--', ...fix.source).trim().split('\n')
+  return { ...fix, lines: rows.reduce((sum, row) => sum + row.split('\t').slice(0, 2).reduce((a, n) => a + (Number(n) || 0), 0), 0) }
+}
+
+/** Always the same order for the same commits, and an order that has nothing to do with date or library. */
+export const shuffled = <T extends { sha: string }>(all: T[]): T[] => [...all].sort((a, b) => (a.sha < b.sha ? -1 : 1))
+
+if (import.meta.main) {
+  const all: Fix[] = []
+  for (const library of LIBRARIES) {
+    const found = candidates(library)
+    if (process.argv.includes('--count')) { console.log(`${String(found.length).padStart(4)}  ${library.repo}`); all.push(...found); continue }
+    const folder = history(library)
+    const kept: Fix[] = []
+    download(folder, found.slice(0, MOST_PER_LIBRARY * 2))
+    for (const fix of found) {
+      if (kept.length === MOST_PER_LIBRARY) break
+      const sized = withSize(fix, folder)
+      if (sized.lines <= MOST_LINES) kept.push(sized)
+    }
+    console.log(`${String(kept.length).padStart(4)} of ${found.length}  ${library.repo}`)
+    all.push(...kept)
+  }
+  console.log(`${all.length} fixes`)
+  if (!process.argv.includes('--count')) {
+    mkdirSync(fileURLToPath(new URL('./data/', import.meta.url)), { recursive: true })
+    writeFileSync(OUT, JSON.stringify(shuffled(all), null, 1) + '\n')
+  }
+}
