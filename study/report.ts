@@ -58,20 +58,37 @@ export function last(id: string, form: Form, answers: Map<string, Answered>, pro
   return proof && { said: proof.proof, tries }
 }
 
-export function exam(cases: Case[], answers: Map<string, Answered>, proofs: Map<string, Proved>) {
+/** If neither form were easier, how often would the pairs that differ be split at least this unevenly? Exact, on both sides. */
+export function signTest(a: number, b: number): number {
+  const n = a + b
+  let ways = 1
+  let sum = 0
+  for (let k = 0; k <= Math.min(a, b); k++) { sum += ways; ways = (ways * (n - k)) / (k + 1) }
+  return Math.min(1, (2 * sum) / 2 ** n)
+}
+
+export function exam(cases: Case[], fixes: Map<string, Fix>, answers: Map<string, Answered>, proofs: Map<string, Proved>) {
   const said = (id: string, form: Form) => last(id, form, answers, proofs)?.said
   const counted = cases.filter((c) => !c.pilot)
-  const rows = counted.map((c) => ({ id: c.id, library: c.library, kind: c.kind, natural: said(c.id, 'natural'), reversed: said(c.id, 'reversed'), ...(c.clean && { clean: said(c.id, 'clean') }) }))
+  const rows = counted.map((c) => ({ id: c.id, library: c.library, kind: c.kind, comment: fixes.get(c.fix)?.comment === true, natural: said(c.id, 'natural'), reversed: said(c.id, 'reversed'), ...(c.clean && { clean: said(c.id, 'clean') }) }))
   const both = rows.filter((r) => r.natural && r.reversed)
-  const table = (some: typeof rows) => ({
-    bugs: some.length,
-    natural: count(some, (r) => r.natural!),
-    reversed: count(some, (r) => r.reversed!),
-    // The same bug in its two forms: only the pairs that differ say anything about the difference.
-    pairs: count(some, (r) => `${r.natural === 'proved' ? 'natural' : ''}${r.reversed === 'proved' ? 'reversed' : ''}` || 'neither'),
-  })
+  const table = (some: typeof rows) => {
+    const only = (form: 'natural' | 'reversed', other: typeof form) => some.filter((r) => r[form] === 'proved' && r[other] !== 'proved').length
+    return {
+      bugs: some.length,
+      natural: count(some, (r) => r.natural!),
+      reversed: count(some, (r) => r.reversed!),
+      // The same bug in its two forms: only the pairs that differ say anything about the difference.
+      onlyNatural: only('natural', 'reversed'),
+      onlyReversed: only('reversed', 'natural'),
+      chance: signTest(only('natural', 'reversed'), only('reversed', 'natural')),
+    }
+  }
   return {
     all: table(both), broke: table(both.filter((r) => r.kind === 'broke')), arrivedBroken: table(both.filter((r) => r.kind === 'arrived-broken')),
+    withComment: table(both.filter((r) => r.comment)), withoutComment: table(both.filter((r) => !r.comment)),
+    // How much of it needed the second try.
+    first: count(counted.flatMap((c) => (['natural', 'reversed'] as const).flatMap((form) => (proofs.get(`${c.id}|${form}|1`)?.proof === 'proved' ? [form] : []))), (form) => form),
     clean: count(rows.filter((r) => r.clean), (r) => r.clean!), rows,
     tokens: [...answers.values()].reduce((sum, a) => sum + a.tokens, 0),
   }
@@ -87,7 +104,7 @@ export function build() {
   return {
     people: people(fixes, new Map(lines<Answer>('people.jsonl').map((a) => [a.sha, a])), JSON.parse(readFileSync(file('comments.json'), 'utf8')) as { says: boolean }[]),
     origins: { looked: looked.length, proved: origins.length, ...count(origins, (o) => o.kind), withoutSuspects: looked.filter((l) => !l.origin && !l.no).length, suspects: count(looked.filter((l) => !l.origin).flatMap((l) => l.no ?? []), (n) => n.why) },
-    exam: exam(cases, new Map(lines<Answered>('journal.jsonl').map((a) => [a.key, a])), new Map(lines<Proved>('proofs.jsonl').map((p) => [p.key, p]))),
+    exam: exam(cases, new Map(fixes.map((f) => [f.sha, f])), new Map(lines<Answered>('journal.jsonl').map((a) => [a.key, a])), new Map(lines<Proved>('proofs.jsonl').map((p) => [p.key, p]))),
   }
 }
 

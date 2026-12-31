@@ -2,10 +2,11 @@ import '@fontsource-variable/red-hat-display/wght.css'
 import '@fontsource-variable/red-hat-text/wght.css'
 import '@fontsource-variable/red-hat-mono/wght.css'
 import './styles.css'
-import type { Example, Twice } from './example.ts'
+import type { Asked, Example, Twice } from './example.ts'
 import { bench } from './bench.ts'
 import { COPY, type Language } from './copy.ts'
 import data from './data.json'
+import { exam } from './exam.ts'
 import { h } from './html.ts'
 import { rounds } from './rounds.ts'
 import { people, use } from './sections.ts'
@@ -15,6 +16,8 @@ const REPO = 'https://github.com/tivogi/fails-without'
 const asked = new URLSearchParams(location.search).get('l')
 let language: Language = asked === 'es' || asked === 'en' ? asked : navigator.language.startsWith('es') ? 'es' : 'en'
 const examples = data.examples as Example[]
+/** The exam is shown when there are results. */
+const bugs = data.asked as Asked[]
 
 function render(): void {
   const t = COPY[language]
@@ -42,6 +45,7 @@ function render(): void {
           h('p', {}, t.hero)),
         first.element),
       twice(data.twice as Twice, data.results.people.comments, t, language, n),
+      bugs.length > 0 && exam(bugs, t, n),
       people(data.results.people.pool, t, n),
       rounds(examples.slice(1), t, language, n),
       use(t)),

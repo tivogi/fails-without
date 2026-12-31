@@ -97,173 +97,234 @@
    "bugs": 0,
    "natural": {},
    "reversed": {},
-   "pairs": {}
+   "onlyNatural": 0,
+   "onlyReversed": 0,
+   "chance": 1
   },
   "broke": {
    "bugs": 0,
    "natural": {},
    "reversed": {},
-   "pairs": {}
+   "onlyNatural": 0,
+   "onlyReversed": 0,
+   "chance": 1
   },
   "arrivedBroken": {
    "bugs": 0,
    "natural": {},
    "reversed": {},
-   "pairs": {}
+   "onlyNatural": 0,
+   "onlyReversed": 0,
+   "chance": 1
   },
+  "withComment": {
+   "bugs": 0,
+   "natural": {},
+   "reversed": {},
+   "onlyNatural": 0,
+   "onlyReversed": 0,
+   "chance": 1
+  },
+  "withoutComment": {
+   "bugs": 0,
+   "natural": {},
+   "reversed": {},
+   "onlyNatural": 0,
+   "onlyReversed": 0,
+   "chance": 1
+  },
+  "first": {},
   "clean": {},
   "rows": [
    {
     "id": "axios-2b8e022",
     "library": "axios/axios",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": true,
+    "natural": "found nothing"
    },
    {
     "id": "virtual-38ca5d9",
     "library": "TanStack/virtual",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": true,
+    "natural": "found nothing"
    },
    {
     "id": "router-3ffae5c",
     "library": "vuejs/router",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": true,
+    "natural": "found nothing"
    },
    {
     "id": "hono-43379d9",
     "library": "honojs/hono",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": false
    },
    {
     "id": "axios-4417c7e",
     "library": "axios/axios",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": true
    },
    {
     "id": "router-457fabe",
     "library": "vuejs/router",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": false
    },
    {
     "id": "recharts-48e1125",
     "library": "recharts/recharts",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": false
    },
    {
     "id": "router-4c1f1fb",
     "library": "vuejs/router",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": true
    },
    {
     "id": "zod-4fb18a3",
     "library": "colinhacks/zod",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": false
    },
    {
     "id": "axios-530adb0",
     "library": "axios/axios",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": true
    },
    {
     "id": "virtual-54a3f7d",
     "library": "TanStack/virtual",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": true,
+    "natural": "found nothing"
    },
    {
     "id": "router-57b2ad6",
     "library": "vuejs/router",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": false
    },
    {
     "id": "query-67705fd",
     "library": "TanStack/query",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": false
    },
    {
     "id": "valibot-68b75a9",
     "library": "open-circle/valibot",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": true
    },
    {
     "id": "virtual-6936d2f",
     "library": "TanStack/virtual",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": false
    },
    {
     "id": "core-7824fe4",
     "library": "vuejs/core",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": true
    },
    {
     "id": "zod-81e6314",
     "library": "colinhacks/zod",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": true,
+    "natural": "found nothing"
    },
    {
     "id": "valibot-81f2fce",
     "library": "open-circle/valibot",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": false
    },
    {
     "id": "axios-85ffbaf",
     "library": "axios/axios",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": true,
+    "natural": "found nothing"
    },
    {
     "id": "redux-toolkit-87f9aa7",
     "library": "reduxjs/redux-toolkit",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": false
    },
    {
     "id": "recharts-8c8ebc7",
     "library": "recharts/recharts",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": true,
+    "natural": "found nothing"
    },
    {
     "id": "valibot-8d2b5c2",
     "library": "open-circle/valibot",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": false
    },
    {
     "id": "valibot-8d7bd75",
     "library": "open-circle/valibot",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": false
    },
    {
     "id": "axios-a07c81a",
     "library": "axios/axios",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": true
    },
    {
     "id": "solid-aa9ad1e",
     "library": "solidjs/solid",
-    "kind": "broke"
+    "kind": "broke",
+    "comment": true
    },
    {
     "id": "cheerio-b101cb7",
     "library": "cheeriojs/cheerio",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": true
    },
    {
     "id": "zod-b539e16",
     "library": "colinhacks/zod",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": false,
+    "natural": "found nothing"
    },
    {
     "id": "recharts-b65a04e",
     "library": "recharts/recharts",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": false
    },
    {
     "id": "hono-c0fd46e",
     "library": "honojs/hono",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": false
    },
    {
     "id": "zod-c2f7775",
     "library": "colinhacks/zod",
-    "kind": "arrived-broken"
+    "kind": "arrived-broken",
+    "comment": true
    }
   ],
-  "tokens": 0
+  "tokens": 1679980
  }
 }

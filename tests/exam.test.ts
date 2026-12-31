@@ -5,6 +5,7 @@ import { type Case, choose } from '../study/cases.ts'
 import type { Fix } from '../study/collect.ts'
 import type { Origin } from '../study/origins.ts'
 import { prove, type Proved } from '../study/prove.ts'
+import { exam, signTest } from '../study/report.ts'
 
 describe('what the test of the model proves', () => {
   const one = (cases: Record<string, 'passed' | 'failed'>): Run => ({
@@ -70,5 +71,18 @@ describe('the questions', () => {
     expect(text).toContain('This is what it printed:\n\nnot a function\n')
     expect(text).not.toMatch(/correct(ed)? version|both/)
     expect(again('The question', answered(true), ran('does-not-fail'))).toContain('It passed.')
+  })
+})
+
+describe('the report', () => {
+  it.each([[0, 0, 1], [0, 5, 0.0625], [0, 6, 0.03125], [2, 10, 0.03857421875], [3, 3, 1]])('the sign test of %i against %i', (a, b, p) => expect(signTest(a, b)).toBeCloseTo(p, 10))
+  it('counts the last try of each bug, and leaves the pilot out', () => {
+    const cases = ['a', 'b', 'pilot'].map((id) => ({ id, fix: id, library: 'x/y', kind: 'broke', pilot: id === 'pilot', clean: false }) as Case)
+    const said = (key: string, bug = true) => [key, { key, tokens: 10, answer: { bug } } as Answered] as const
+    const ran = (key: string, proof: Proved['proof']): [string, Proved] => [key, { key, proof, failed: [], output: '' }]
+    const made = exam(cases, new Map(), new Map([said('a|natural|1'), said('a|natural|2', false), said('a|reversed|1'), said('a|reversed|2'), said('b|natural|1', false), said('b|reversed|1'), said('pilot|natural|1'), said('pilot|reversed|1')]),
+      new Map([ran('a|natural|1', 'does-not-fail'), ran('a|reversed|1', 'does-not-load'), ran('a|reversed|2', 'proved'), ran('b|reversed|1', 'proved'), ran('pilot|natural|1', 'proved'), ran('pilot|reversed|1', 'proved')]))
+    expect(made.all).toEqual({ bugs: 2, natural: { 'found nothing': 2 }, reversed: { proved: 2 }, onlyNatural: 0, onlyReversed: 2, chance: 0.5 })
+    expect([made.first, made.tokens]).toEqual([{ reversed: 1 }, 80])
   })
 })

@@ -16,6 +16,13 @@ export interface Example {
   why: Words
 }
 
+export type Said = 'proved' | 'fails-in-both' | 'does-not-fail' | 'does-not-load' | 'changes-its-mind' | 'found nothing' | 'no answer'
+export type Form = 'natural' | 'reversed' | 'clean'
+/** What the model said about one change, and what running its test said. */
+export interface Reply { said: Said; what: string; tries: number }
+/** One bug of the exam. `clean` is only asked for some. */
+export interface Asked { id: string; library: string; title: string; origin: string; fix: string; forms: { natural: Reply; reversed: Reply; clean?: Reply } }
+
 /** One bug in its two forms: the change that brought it, and its fix undone. */
 export interface Twice {
   library: string
