@@ -174,6 +174,43 @@
     "onlyReversed": 8,
     "chance": 0.0078125
    },
+   "lines": {
+    "natural": 77,
+    "reversed": 15
+   },
+   "alike": {
+    "bugs": 11,
+    "natural": {
+     "fails-in-both": 1,
+     "found nothing": 10
+    },
+    "reversed": {
+     "fails-in-both": 1,
+     "proved": 10
+    },
+    "onlyNatural": 0,
+    "onlyReversed": 10,
+    "chance": 0.001953125
+   },
+   "somethingElse": {
+    "natural": {
+     "ran": 8,
+     "passes": 3
+    },
+    "reversed": {
+     "ran": 1,
+     "passes": 0
+    },
+    "clean": {
+     "ran": 3,
+     "passes": 0
+    }
+   },
+   "saidBug": {
+    "clean": 4,
+    "natural": 16,
+    "reversed": 30
+   },
    "first": {
     "natural": 6,
     "reversed": 24
@@ -189,6 +226,10 @@
      "library": "axios/axios",
      "kind": "broke",
      "comment": true,
+     "lines": {
+      "natural": 176,
+      "reversed": 12
+     },
      "natural": "found nothing",
      "reversed": "proved",
      "clean": "found nothing"
@@ -198,6 +239,10 @@
      "library": "TanStack/virtual",
      "kind": "arrived-broken",
      "comment": true,
+     "lines": {
+      "natural": 120,
+      "reversed": 7
+     },
      "natural": "found nothing",
      "reversed": "proved",
      "clean": "found nothing"
@@ -207,6 +252,10 @@
      "library": "vuejs/router",
      "kind": "broke",
      "comment": true,
+     "lines": {
+      "natural": 185,
+      "reversed": 72
+     },
      "natural": "found nothing",
      "reversed": "proved",
      "clean": "fails-in-both"
@@ -216,6 +265,10 @@
      "library": "honojs/hono",
      "kind": "broke",
      "comment": false,
+     "lines": {
+      "natural": 9,
+      "reversed": 2
+     },
      "natural": "proved",
      "reversed": "proved",
      "clean": "fails-in-both"
@@ -225,6 +278,10 @@
      "library": "axios/axios",
      "kind": "arrived-broken",
      "comment": true,
+     "lines": {
+      "natural": 30,
+      "reversed": 37
+     },
      "natural": "fails-in-both",
      "reversed": "proved",
      "clean": "fails-in-both"
@@ -234,6 +291,10 @@
      "library": "vuejs/router",
      "kind": "arrived-broken",
      "comment": false,
+     "lines": {
+      "natural": 42,
+      "reversed": 17
+     },
      "natural": "found nothing",
      "reversed": "proved",
      "clean": "found nothing"
@@ -243,6 +304,10 @@
      "library": "recharts/recharts",
      "kind": "broke",
      "comment": false,
+     "lines": {
+      "natural": 30,
+      "reversed": 6
+     },
      "natural": "does-not-load",
      "reversed": "proved",
      "clean": "does-not-load"
@@ -252,6 +317,10 @@
      "library": "vuejs/router",
      "kind": "arrived-broken",
      "comment": true,
+     "lines": {
+      "natural": 17,
+      "reversed": 15
+     },
      "natural": "found nothing",
      "reversed": "fails-in-both",
      "clean": "found nothing"
@@ -261,6 +330,10 @@
      "library": "colinhacks/zod",
      "kind": "arrived-broken",
      "comment": false,
+     "lines": {
+      "natural": 173,
+      "reversed": 6
+     },
      "natural": "proved",
      "reversed": "proved",
      "clean": "found nothing"
@@ -270,6 +343,10 @@
      "library": "axios/axios",
      "kind": "arrived-broken",
      "comment": true,
+     "lines": {
+      "natural": 99,
+      "reversed": 122
+     },
      "natural": "found nothing",
      "reversed": "proved",
      "clean": "found nothing"
@@ -279,6 +356,10 @@
      "library": "TanStack/virtual",
      "kind": "broke",
      "comment": true,
+     "lines": {
+      "natural": 11,
+      "reversed": 35
+     },
      "natural": "found nothing",
      "reversed": "proved"
     },
@@ -287,6 +368,10 @@
      "library": "vuejs/router",
      "kind": "broke",
      "comment": false,
+     "lines": {
+      "natural": 23,
+      "reversed": 2
+     },
      "natural": "proved",
      "reversed": "proved"
     },
@@ -295,6 +380,10 @@
      "library": "TanStack/query",
      "kind": "arrived-broken",
      "comment": false,
+     "lines": {
+      "natural": 96,
+      "reversed": 2
+     },
      "natural": "fails-in-both",
      "reversed": "proved"
     },
@@ -303,6 +392,10 @@
      "library": "open-circle/valibot",
      "kind": "broke",
      "comment": true,
+     "lines": {
+      "natural": 23,
+      "reversed": 4
+     },
      "natural": "proved",
      "reversed": "proved"
     },
@@ -311,6 +404,10 @@
      "library": "TanStack/virtual",
      "kind": "arrived-broken",
      "comment": false,
+     "lines": {
+      "natural": 129,
+      "reversed": 6
+     },
      "natural": "proved",
      "reversed": "proved"
     },
@@ -319,6 +416,10 @@
      "library": "vuejs/core",
      "kind": "arrived-broken",
      "comment": true,
+     "lines": {
+      "natural": 12,
+      "reversed": 49
+     },
      "natural": "found nothing",
      "reversed": "proved"
     },
@@ -327,6 +428,10 @@
      "library": "colinhacks/zod",
      "kind": "broke",
      "comment": true,
+     "lines": {
+      "natural": 77,
+      "reversed": 78
+     },
      "natural": "found nothing",
      "reversed": "proved"
     },
@@ -335,6 +440,10 @@
      "library": "open-circle/valibot",
      "kind": "broke",
      "comment": false,
+     "lines": {
+      "natural": 134,
+      "reversed": 2
+     },
      "natural": "fails-in-both",
      "reversed": "does-not-fail"
     },
@@ -343,6 +452,10 @@
      "library": "axios/axios",
      "kind": "arrived-broken",
      "comment": true,
+     "lines": {
+      "natural": 81,
+      "reversed": 51
+     },
      "natural": "found nothing",
      "reversed": "proved"
     },
@@ -351,6 +464,10 @@
      "library": "reduxjs/redux-toolkit",
      "kind": "broke",
      "comment": false,
+     "lines": {
+      "natural": 77,
+      "reversed": 7
+     },
      "natural": "fails-in-both",
      "reversed": "proved"
     },
@@ -359,6 +476,10 @@
      "library": "recharts/recharts",
      "kind": "arrived-broken",
      "comment": true,
+     "lines": {
+      "natural": 11,
+      "reversed": 22
+     },
      "natural": "found nothing",
      "reversed": "proved"
     },
@@ -367,6 +488,10 @@
      "library": "open-circle/valibot",
      "kind": "broke",
      "comment": false,
+     "lines": {
+      "natural": 111,
+      "reversed": 4
+     },
      "natural": "proved",
      "reversed": "proved"
     },
@@ -375,6 +500,10 @@
      "library": "open-circle/valibot",
      "kind": "arrived-broken",
      "comment": false,
+     "lines": {
+      "natural": 146,
+      "reversed": 2
+     },
      "natural": "fails-in-both",
      "reversed": "proved"
     },
@@ -383,6 +512,10 @@
      "library": "axios/axios",
      "kind": "broke",
      "comment": true,
+     "lines": {
+      "natural": 99,
+      "reversed": 15
+     },
      "natural": "found nothing",
      "reversed": "proved"
     },
@@ -391,6 +524,10 @@
      "library": "solidjs/solid",
      "kind": "broke",
      "comment": true,
+     "lines": {
+      "natural": 148,
+      "reversed": 15
+     },
      "natural": "fails-in-both",
      "reversed": "does-not-fail"
     },
@@ -399,6 +536,10 @@
      "library": "cheeriojs/cheerio",
      "kind": "arrived-broken",
      "comment": true,
+     "lines": {
+      "natural": 38,
+      "reversed": 22
+     },
      "natural": "found nothing",
      "reversed": "proved"
     },
@@ -407,6 +548,10 @@
      "library": "colinhacks/zod",
      "kind": "arrived-broken",
      "comment": false,
+     "lines": {
+      "natural": 28,
+      "reversed": 35
+     },
      "natural": "found nothing",
      "reversed": "proved"
     },
@@ -415,6 +560,10 @@
      "library": "recharts/recharts",
      "kind": "arrived-broken",
      "comment": false,
+     "lines": {
+      "natural": 27,
+      "reversed": 19
+     },
      "natural": "found nothing",
      "reversed": "proved"
     },
@@ -423,6 +572,10 @@
      "library": "honojs/hono",
      "kind": "arrived-broken",
      "comment": false,
+     "lines": {
+      "natural": 113,
+      "reversed": 2
+     },
      "natural": "fails-in-both",
      "reversed": "proved"
     },
@@ -431,6 +584,10 @@
      "library": "colinhacks/zod",
      "kind": "arrived-broken",
      "comment": true,
+     "lines": {
+      "natural": 74,
+      "reversed": 19
+     },
      "natural": "fails-in-both",
      "reversed": "proved"
     }
@@ -727,7 +884,8 @@
     "natural": {
      "said": "fails-in-both",
      "what": "The public Vue style option is typed as React.CSSProperties without importing or declaring React, so TypeScript consumers without ambient React types cannot compile the library’s types. The option should use Vue’s StyleValue type instead.",
-     "tries": 2
+     "tries": 2,
+     "later": true
     },
     "reversed": {
      "said": "proved",
@@ -917,7 +1075,8 @@
     "natural": {
      "said": "fails-in-both",
      "what": "The Mastercard regex's first alternative, `^5[1-5]\\d{2}`, lacks an end anchor, so it matches only the first four digits and ignores any extra digits. Consequently, the 15-digit Luhn-valid input `555555555555442` is accepted even though Mastercard numbers must be 16 digits long.",
-     "tries": 2
+     "tries": 2,
+     "later": true
     },
     "reversed": {
      "said": "proved",
@@ -1031,7 +1190,8 @@
     "natural": {
      "said": "fails-in-both",
      "what": "For a non-ok response with a JSON content type but an empty or malformed body, `response.json()` rejects before the `!ok` branch runs. Callers receive a native `SyntaxError` instead of the documented `DetailedError` containing the HTTP status.",
-     "tries": 2
+     "tries": 2,
+     "later": true
     },
     "reversed": {
      "said": "proved",
@@ -1489,6 +1649,156 @@
     "code": "test('for Discover', () => {\n  expectNoActionIssue(action, [\n    '6011111111111117',\n    '6011000990139424',\n    '6011981111111113',\n    '6445644564456445',\n    '6490000000000004',\n  ]);\n});"
    },
    "said": "expected { typed: true, …(2) } to strictly equal { typed: true, …(1) }"
+  },
+  {
+   "id": "cache",
+   "library": "open-circle/valibot",
+   "url": "https://github.com/open-circle/valibot/commit/81f2fce223ecd51e0898ab6cf7d18d118d1111a6",
+   "file": "library/src/methods/cache/_LruCache.ts",
+   "code": [
+    [
+     "=",
+     "const type = typeof input;"
+    ],
+    [
+     "=",
+     "if (type === 'string') {"
+    ],
+    [
+     "-",
+     "  return `\"${input}\"`;"
+    ],
+    [
+     "+",
+     "  return JSON.stringify(input);"
+    ],
+    [
+     "=",
+     "}"
+    ],
+    [
+     "=",
+     "if (type === 'number' || type === 'boolean') {"
+    ]
+   ],
+   "bug": {
+    "en": "A cache could take one text for another if somebody wrote quotes and bars inside it.",
+    "es": "Un caché podía tomar un texto por otro si alguien escribía comillas y barras adentro."
+   },
+   "why": {
+    "en": "The bug is real, but this example does not reach it. The cache adds four more parts to each key, so these two never come out the same.",
+    "es": "El bug es real, pero este ejemplo no llega a tocarlo. El caché le agrega cuatro partes más a cada clave, así que estas dos nunca quedan iguales."
+   },
+   "test": {
+    "by": "model",
+    "file": "library/src/methods/cache/fails-without.test.ts",
+    "code": "const langDataset = schema['~run'](\n  { value: 'foo' },\n  { lang: 'bar' }\n);\nconst inputDataset = schema['~run']({ value: 'foo\"|\"bar' }, {});\n\nexpect(langDataset).toStrictEqual({\n  typed: true,\n  value: 'foo',\n  issues: undefined,\n});\nexpect(inputDataset).toStrictEqual({\n  typed: true,\n  value: 'foo\"|\"bar',\n  issues: undefined,\n});\nexpect(runSpy).toHaveBeenCalledTimes(2);"
+   },
+   "said": ""
+  },
+  {
+   "id": "alias",
+   "library": "vitejs/vite",
+   "url": "https://github.com/vitejs/vite/commit/1b6ed05397c0670e6114e3e1380188f0313ae590",
+   "file": "packages/vite/src/node/server/middlewares/static.ts",
+   "code": [
+    [
+     "=",
+     "    : find.test(pathname)"
+    ],
+    [
+     "=",
+     "if (matches) {"
+    ],
+    [
+     "+",
+     "  if (typeof find === 'string') {"
+    ],
+    [
+     "+",
+     "    return replacement + pathname.slice(find.length)"
+    ],
+    [
+     "+",
+     "  }"
+    ],
+    [
+     "=",
+     "  return pathname.replace(find, replacement)"
+    ],
+    [
+     "=",
+     "}"
+    ]
+   ],
+   "bug": {
+    "en": "A folder with $& in its name could not be used as a shortcut.",
+    "es": "Una carpeta con $& en el nombre no se podía usar como atajo."
+   },
+   "why": {
+    "en": "For replace, $& means \"the text that was found\". The folder of the test has exactly that in its name.",
+    "es": "Para replace, $& quiere decir «el texto encontrado». La carpeta del test tiene justo eso en el nombre."
+   },
+   "test": {
+    "by": "model",
+    "file": "packages/vite/src/node/server/middlewares/__tests__/fails-without.spec.ts",
+    "code": "test('treats dollar signs in string replacements literally', () => {\n  const aliases = normalizeAlias([\n    { find: '/images', replacement: '/root/$&' },\n  ])\n\n  expect(applyStaticAlias('/images/file.txt', aliases)).toBe(\n    '/root/$&/file.txt',\n  )\n})"
+   },
+   "said": "packages/vite/src/node/server/middlewares/__tests__/fails-without.spec.ts > static file aliases > treats dollar signs in string replacements literally: expected '/root//images/file.txt' to be '/root/$&/file.txt' // Object.is equality"
+  },
+  {
+   "id": "watcher",
+   "library": "vitejs/vite",
+   "url": "https://github.com/vitejs/vite/commit/12bb28c22379c8d2fe90088fa0eefbfa2ab3fb80",
+   "file": "packages/vite/src/node/utils.ts",
+   "code": [
+    [
+     "=",
+     "if ("
+    ],
+    [
+     "=",
+     "  file &&"
+    ],
+    [
+     "=",
+     "  // only need to watch if out of root"
+    ],
+    [
+     "-",
+     "  !file.startsWith(withTrailingSlash(root)) &&"
+    ],
+    [
+     "+",
+     "  !normalizePath(file).startsWith(withTrailingSlash(root)) &&"
+    ],
+    [
+     "=",
+     "  // some rollup plugins use null bytes for private resolved Ids"
+    ],
+    [
+     "=",
+     "  !file.includes('\\0') &&"
+    ],
+    [
+     "=",
+     "  fs.existsSync(file)"
+    ]
+   ],
+   "bug": {
+    "en": "On Windows, files of the project were watched twice. The study ran this test on Linux.",
+    "es": "En Windows, los archivos del proyecto se vigilaban dos veces. El estudio corrió este test en Linux."
+   },
+   "why": {
+    "en": "Only Windows writes paths with backslashes. On Linux there is nothing to correct, so the test passes with or without the fix.",
+    "es": "Solo Windows escribe las rutas con barras invertidas. En Linux no hay nada que corregir, así que el test pasa con el arreglo o sin él."
+   },
+   "test": {
+    "by": "people",
+    "file": "packages/vite/src/node/server/__tests__/watcher.spec.ts",
+    "code": "// a file inside the root, with native separators (backslashes on Windows)\naddWatchFile(join(root, 'vite.config.js'))\n// a file outside the root must still be added to the watcher\naddWatchFile(join(resolve(root, '../custom-public'), 'foo.txt'))\n\nexpect(addedFiles).toEqual([resolve(root, '../custom-public/foo.txt')])"
+   },
+   "said": ""
   },
   {
    "id": "origin",

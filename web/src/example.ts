@@ -18,8 +18,8 @@ export interface Example {
 
 export type Said = 'proved' | 'fails-in-both' | 'does-not-fail' | 'does-not-load' | 'changes-its-mind' | 'found nothing' | 'no answer'
 export type Form = 'natural' | 'reversed' | 'clean'
-/** What the model said about one change, and what running its test said. */
-export interface Reply { said: Said; what: string; tries: number }
+/** What the model said about one change, and what running its test said. `later`: that test passes in the last version of the library. */
+export interface Reply { said: Said; what: string; tries: number; later?: true }
 /** One bug of the exam. `clean` is only asked for some. */
 export interface Asked { id: string; library: string; title: string; origin: string; fix: string; forms: { natural: Reply; reversed: Reply; clean?: Reply } }
 

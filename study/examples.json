@@ -46,6 +46,66 @@
    }
   },
   {
+   "id": "cache",
+   "library": "open-circle/valibot",
+   "fix": "81f2fce223ecd51e0898ab6cf7d18d118d1111a6",
+   "file": "library/src/methods/cache/_LruCache.ts",
+   "context": 2,
+   "test": {
+    "key": "valibot-81f2fce|reversed|1",
+    "from": "const langDataset = schema",
+    "lines": 17
+   },
+   "bug": {
+    "en": "A cache could take one text for another if somebody wrote quotes and bars inside it.",
+    "es": "Un caché podía tomar un texto por otro si alguien escribía comillas y barras adentro."
+   },
+   "why": {
+    "en": "The bug is real, but this example does not reach it. The cache adds four more parts to each key, so these two never come out the same.",
+    "es": "El bug es real, pero este ejemplo no llega a tocarlo. El caché le agrega cuatro partes más a cada clave, así que estas dos nunca quedan iguales."
+   }
+  },
+  {
+   "id": "alias",
+   "library": "vitejs/vite",
+   "fix": "1b6ed05397c0670e6114e3e1380188f0313ae590",
+   "file": "packages/vite/src/node/server/middlewares/static.ts",
+   "context": 2,
+   "test": {
+    "key": "vite-1b6ed05|reversed|1",
+    "from": "test('treats dollar signs",
+    "lines": 9
+   },
+   "bug": {
+    "en": "A folder with $& in its name could not be used as a shortcut.",
+    "es": "Una carpeta con $& en el nombre no se podía usar como atajo."
+   },
+   "why": {
+    "en": "For replace, $& means \"the text that was found\". The folder of the test has exactly that in its name.",
+    "es": "Para replace, $& quiere decir «el texto encontrado». La carpeta del test tiene justo eso en el nombre."
+   }
+  },
+  {
+   "id": "watcher",
+   "library": "vitejs/vite",
+   "fix": "12bb28c22379c8d2fe90088fa0eefbfa2ab3fb80",
+   "file": "packages/vite/src/node/utils.ts",
+   "context": 3,
+   "test": {
+    "file": "packages/vite/src/node/server/__tests__/watcher.spec.ts",
+    "from": "// a file inside the root, with native separators",
+    "lines": 6
+   },
+   "bug": {
+    "en": "On Windows, files of the project were watched twice. The study ran this test on Linux.",
+    "es": "En Windows, los archivos del proyecto se vigilaban dos veces. El estudio corrió este test en Linux."
+   },
+   "why": {
+    "en": "Only Windows writes paths with backslashes. On Linux there is nothing to correct, so the test passes with or without the fix.",
+    "es": "Solo Windows escribe las rutas con barras invertidas. En Linux no hay nada que corregir, así que el test pasa con el arreglo o sin él."
+   }
+  },
+  {
    "id": "origin",
    "library": "h3js/h3",
    "fix": "badc762899af14ec024ee18dd2cc930bfb97e160",

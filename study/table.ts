@@ -20,7 +20,7 @@ export function table(asked: Asked[], notes: Record<string, string>): string {
     const said = (['natural', 'reversed', 'clean'] as const).flatMap((form) => {
       const reply = forms[form]
       const note = notes[`${id}|${form}`]
-      return reply?.what ? [`- **${form}, ${short(reply).toLowerCase()}.** ${plain(reply.what)}${note ? ` *Read afterwards: ${note}*` : ''}`] : []
+      return reply?.what ? [`- **${form}, ${short(reply).toLowerCase()}.** ${plain(reply.what)}${reply.later ? ' *Its test passes in the last version of the library: the project ended up changing that too.*' : ''}${note ? ` *Read afterwards: ${note}*` : ''}`] : []
     })
     return said.length ? [`### ${library}: ${plain(title)}\n\n\`${id}\`\n\n${said.join('\n')}`] : []
   })

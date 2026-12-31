@@ -45,7 +45,7 @@ function render(): void {
           h('p', {}, t.hero)),
         first.element),
       twice(data.twice as Twice, data.results.people.comments, t, language, n),
-      bugs.length > 0 && exam(bugs, t, n),
+      bugs.length > 0 && exam(bugs, data.results.exam, t, n),
       people(data.results.people.pool, t, n),
       rounds(examples.slice(1), t, language, n),
       use(t)),

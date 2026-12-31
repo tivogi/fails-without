@@ -173,6 +173,43 @@
    "onlyReversed": 8,
    "chance": 0.0078125
   },
+  "lines": {
+   "natural": 77,
+   "reversed": 15
+  },
+  "alike": {
+   "bugs": 11,
+   "natural": {
+    "fails-in-both": 1,
+    "found nothing": 10
+   },
+   "reversed": {
+    "fails-in-both": 1,
+    "proved": 10
+   },
+   "onlyNatural": 0,
+   "onlyReversed": 10,
+   "chance": 0.001953125
+  },
+  "somethingElse": {
+   "natural": {
+    "ran": 8,
+    "passes": 3
+   },
+   "reversed": {
+    "ran": 1,
+    "passes": 0
+   },
+   "clean": {
+    "ran": 3,
+    "passes": 0
+   }
+  },
+  "saidBug": {
+   "clean": 4,
+   "natural": 16,
+   "reversed": 30
+  },
   "first": {
    "natural": 6,
    "reversed": 24
@@ -188,6 +225,10 @@
     "library": "axios/axios",
     "kind": "broke",
     "comment": true,
+    "lines": {
+     "natural": 176,
+     "reversed": 12
+    },
     "natural": "found nothing",
     "reversed": "proved",
     "clean": "found nothing"
@@ -197,6 +238,10 @@
     "library": "TanStack/virtual",
     "kind": "arrived-broken",
     "comment": true,
+    "lines": {
+     "natural": 120,
+     "reversed": 7
+    },
     "natural": "found nothing",
     "reversed": "proved",
     "clean": "found nothing"
@@ -206,6 +251,10 @@
     "library": "vuejs/router",
     "kind": "broke",
     "comment": true,
+    "lines": {
+     "natural": 185,
+     "reversed": 72
+    },
     "natural": "found nothing",
     "reversed": "proved",
     "clean": "fails-in-both"
@@ -215,6 +264,10 @@
     "library": "honojs/hono",
     "kind": "broke",
     "comment": false,
+    "lines": {
+     "natural": 9,
+     "reversed": 2
+    },
     "natural": "proved",
     "reversed": "proved",
     "clean": "fails-in-both"
@@ -224,6 +277,10 @@
     "library": "axios/axios",
     "kind": "arrived-broken",
     "comment": true,
+    "lines": {
+     "natural": 30,
+     "reversed": 37
+    },
     "natural": "fails-in-both",
     "reversed": "proved",
     "clean": "fails-in-both"
@@ -233,6 +290,10 @@
     "library": "vuejs/router",
     "kind": "arrived-broken",
     "comment": false,
+    "lines": {
+     "natural": 42,
+     "reversed": 17
+    },
     "natural": "found nothing",
     "reversed": "proved",
     "clean": "found nothing"
@@ -242,6 +303,10 @@
     "library": "recharts/recharts",
     "kind": "broke",
     "comment": false,
+    "lines": {
+     "natural": 30,
+     "reversed": 6
+    },
     "natural": "does-not-load",
     "reversed": "proved",
     "clean": "does-not-load"
@@ -251,6 +316,10 @@
     "library": "vuejs/router",
     "kind": "arrived-broken",
     "comment": true,
+    "lines": {
+     "natural": 17,
+     "reversed": 15
+    },
     "natural": "found nothing",
     "reversed": "fails-in-both",
     "clean": "found nothing"
@@ -260,6 +329,10 @@
     "library": "colinhacks/zod",
     "kind": "arrived-broken",
     "comment": false,
+    "lines": {
+     "natural": 173,
+     "reversed": 6
+    },
     "natural": "proved",
     "reversed": "proved",
     "clean": "found nothing"
@@ -269,6 +342,10 @@
     "library": "axios/axios",
     "kind": "arrived-broken",
     "comment": true,
+    "lines": {
+     "natural": 99,
+     "reversed": 122
+    },
     "natural": "found nothing",
     "reversed": "proved",
     "clean": "found nothing"
@@ -278,6 +355,10 @@
     "library": "TanStack/virtual",
     "kind": "broke",
     "comment": true,
+    "lines": {
+     "natural": 11,
+     "reversed": 35
+    },
     "natural": "found nothing",
     "reversed": "proved"
    },
@@ -286,6 +367,10 @@
     "library": "vuejs/router",
     "kind": "broke",
     "comment": false,
+    "lines": {
+     "natural": 23,
+     "reversed": 2
+    },
     "natural": "proved",
     "reversed": "proved"
    },
@@ -294,6 +379,10 @@
     "library": "TanStack/query",
     "kind": "arrived-broken",
     "comment": false,
+    "lines": {
+     "natural": 96,
+     "reversed": 2
+    },
     "natural": "fails-in-both",
     "reversed": "proved"
    },
@@ -302,6 +391,10 @@
     "library": "open-circle/valibot",
     "kind": "broke",
     "comment": true,
+    "lines": {
+     "natural": 23,
+     "reversed": 4
+    },
     "natural": "proved",
     "reversed": "proved"
    },
@@ -310,6 +403,10 @@
     "library": "TanStack/virtual",
     "kind": "arrived-broken",
     "comment": false,
+    "lines": {
+     "natural": 129,
+     "reversed": 6
+    },
     "natural": "proved",
     "reversed": "proved"
    },
@@ -318,6 +415,10 @@
     "library": "vuejs/core",
     "kind": "arrived-broken",
     "comment": true,
+    "lines": {
+     "natural": 12,
+     "reversed": 49
+    },
     "natural": "found nothing",
     "reversed": "proved"
    },
@@ -326,6 +427,10 @@
     "library": "colinhacks/zod",
     "kind": "broke",
     "comment": true,
+    "lines": {
+     "natural": 77,
+     "reversed": 78
+    },
     "natural": "found nothing",
     "reversed": "proved"
    },
@@ -334,6 +439,10 @@
     "library": "open-circle/valibot",
     "kind": "broke",
     "comment": false,
+    "lines": {
+     "natural": 134,
+     "reversed": 2
+    },
     "natural": "fails-in-both",
     "reversed": "does-not-fail"
    },
@@ -342,6 +451,10 @@
     "library": "axios/axios",
     "kind": "arrived-broken",
     "comment": true,
+    "lines": {
+     "natural": 81,
+     "reversed": 51
+    },
     "natural": "found nothing",
     "reversed": "proved"
    },
@@ -350,6 +463,10 @@
     "library": "reduxjs/redux-toolkit",
     "kind": "broke",
     "comment": false,
+    "lines": {
+     "natural": 77,
+     "reversed": 7
+    },
     "natural": "fails-in-both",
     "reversed": "proved"
    },
@@ -358,6 +475,10 @@
     "library": "recharts/recharts",
     "kind": "arrived-broken",
     "comment": true,
+    "lines": {
+     "natural": 11,
+     "reversed": 22
+    },
     "natural": "found nothing",
     "reversed": "proved"
    },
@@ -366,6 +487,10 @@
     "library": "open-circle/valibot",
     "kind": "broke",
     "comment": false,
+    "lines": {
+     "natural": 111,
+     "reversed": 4
+    },
     "natural": "proved",
     "reversed": "proved"
    },
@@ -374,6 +499,10 @@
     "library": "open-circle/valibot",
     "kind": "arrived-broken",
     "comment": false,
+    "lines": {
+     "natural": 146,
+     "reversed": 2
+    },
     "natural": "fails-in-both",
     "reversed": "proved"
    },
@@ -382,6 +511,10 @@
     "library": "axios/axios",
     "kind": "broke",
     "comment": true,
+    "lines": {
+     "natural": 99,
+     "reversed": 15
+    },
     "natural": "found nothing",
     "reversed": "proved"
    },
@@ -390,6 +523,10 @@
     "library": "solidjs/solid",
     "kind": "broke",
     "comment": true,
+    "lines": {
+     "natural": 148,
+     "reversed": 15
+    },
     "natural": "fails-in-both",
     "reversed": "does-not-fail"
    },
@@ -398,6 +535,10 @@
     "library": "cheeriojs/cheerio",
     "kind": "arrived-broken",
     "comment": true,
+    "lines": {
+     "natural": 38,
+     "reversed": 22
+    },
     "natural": "found nothing",
     "reversed": "proved"
    },
@@ -406,6 +547,10 @@
     "library": "colinhacks/zod",
     "kind": "arrived-broken",
     "comment": false,
+    "lines": {
+     "natural": 28,
+     "reversed": 35
+    },
     "natural": "found nothing",
     "reversed": "proved"
    },
@@ -414,6 +559,10 @@
     "library": "recharts/recharts",
     "kind": "arrived-broken",
     "comment": false,
+    "lines": {
+     "natural": 27,
+     "reversed": 19
+    },
     "natural": "found nothing",
     "reversed": "proved"
    },
@@ -422,6 +571,10 @@
     "library": "honojs/hono",
     "kind": "arrived-broken",
     "comment": false,
+    "lines": {
+     "natural": 113,
+     "reversed": 2
+    },
     "natural": "fails-in-both",
     "reversed": "proved"
    },
@@ -430,6 +583,10 @@
     "library": "colinhacks/zod",
     "kind": "arrived-broken",
     "comment": true,
+    "lines": {
+     "natural": 74,
+     "reversed": 19
+    },
     "natural": "fails-in-both",
     "reversed": "proved"
    }

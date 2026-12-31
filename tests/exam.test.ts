@@ -86,8 +86,8 @@ describe('the report', () => {
     const cases = ['a', 'b', 'pilot'].map((id) => ({ id, fix: id, library: 'x/y', kind: 'broke', pilot: id === 'pilot', clean: false }) as Case)
     const said = (key: string, bug = true) => [key, { key, tokens: 10, answer: { bug } } as Answered] as const
     const ran = (key: string, proof: Proved['proof']): [string, Proved] => [key, { key, proof, failed: [], output: '' }]
-    const made = exam(cases, new Map(), new Map([said('a|natural|1'), said('a|natural|2', false), said('a|reversed|1'), said('a|reversed|2'), said('b|natural|1', false), said('b|reversed|1'), said('pilot|natural|1'), said('pilot|reversed|1')]),
-      new Map([ran('a|natural|1', 'does-not-fail'), ran('a|reversed|1', 'does-not-load'), ran('a|reversed|2', 'proved'), ran('b|reversed|1', 'proved'), ran('pilot|natural|1', 'proved'), ran('pilot|reversed|1', 'proved')]))
+    const made = exam({ cases, fixes: new Map(), answers: new Map([said('a|natural|1'), said('a|natural|2', false), said('a|reversed|1'), said('a|reversed|2'), said('b|natural|1', false), said('b|reversed|1'), said('pilot|natural|1'), said('pilot|reversed|1')]),
+      proofs: new Map([ran('a|natural|1', 'does-not-fail'), ran('a|reversed|1', 'does-not-load'), ran('a|reversed|2', 'proved'), ran('b|reversed|1', 'proved'), ran('pilot|natural|1', 'proved'), ran('pilot|reversed|1', 'proved')]) })
     expect(made.all).toEqual({ bugs: 2, natural: { 'found nothing': 2 }, reversed: { proved: 2 }, onlyNatural: 0, onlyReversed: 2, chance: 0.5 })
     expect([made.first, made.tokens]).toEqual([{ reversed: 1 }, 80])
   })

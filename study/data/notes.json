@@ -1,1 +1,14 @@
-{}
+{
+ "axios-4417c7e|natural": "it does happen with a sealed response, and it still does in the last version.",
+ "axios-4417c7e|clean": "it does happen with a sealed response, and it still does in the last version.",
+ "hono-43379d9|clean": "it does happen, and it still does in the last version. Whether it is a bug is for the project to say.",
+ "redux-toolkit-87f9aa7|natural": "it does happen: that check is outside the try. It is still there in the last version.",
+ "valibot-81f2fce|natural": "it does happen, and a test of the project expects that same key for every symbol.",
+ "zod-c2f7775|natural": "the model is wrong. abortEarly is not an option that zod offers.",
+ "solid-aa9ad1e|natural": "the test does not show what it says. It expected the reader to run twice, and it ran once.",
+ "router-3ffae5c|clean": "the position is looked up by the address where the redirect ends, as it says, and that is still so in the last version.",
+ "recharts-48e1125|natural": "the first try had the same idea and its test ran, but failed in both versions. This one has a space inside the name of a package.",
+ "recharts-48e1125|clean": "the first try had the same idea and its test ran, but failed in both versions. This one has a space inside the name of a package.",
+ "valibot-81f2fce|reversed": "it points to the line with the bug, but the two texts of its example do not give the same key.",
+ "router-4c1f1fb|reversed": "it points to the line with the bug, but its test does not pass with the fix either."
+}

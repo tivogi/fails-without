@@ -11,13 +11,15 @@ const count = (all: Asked[], form: Form, said: Said) => all.filter((a) => a.form
 const rank = ({ forms: { natural, reversed } }: Asked): number =>
   (natural.said === 'proved' ? 0 : 200) + (reversed.said === 'proved' ? 0 : 100) + ORDER.indexOf(natural.said) * 10 + ORDER.indexOf(reversed.said)
 
-export function exam(all: Asked[], t: Copy, n: (value: number) => string): HTMLElement {
+export interface Totals { lines: { natural: number; reversed: number }; alike: { bugs: number; natural: Partial<Record<Said, number>>; reversed: Partial<Record<Said, number>> } }
+
+export function exam(all: Asked[], { lines, alike }: Totals, t: Copy, n: (value: number) => string): HTMLElement {
   const sorted = [...all].sort((a, b) => rank(a) - rank(b))
   const total = n(all.length)
   const mark = (said: Said) => h('i', { class: LOOK[said], 'aria-hidden': 'true' })
 
-  const reply = (title: string, url: string, { said, what, tries }: Reply) => h('div', {},
-    h('h3', { class: 'kind' }, mark(said), title), h('p', {}, h('strong', {}, t.said[said]), tries === 2 && ` ${t.second}`, ' ', h('a', { href: url }, t.seeChange)), what && h('blockquote', {}, what))
+  const reply = (title: string, url: string, { said, what, tries, later }: Reply) => h('div', {},
+    h('h3', { class: 'kind' }, mark(said), title), h('p', {}, h('strong', {}, t.said[said]), tries === 2 && ` ${t.second}`, ' ', h('a', { href: url }, t.seeChange)), what && h('blockquote', { lang: 'en' }, ...what.split('`').map((piece, i) => (i % 2 ? h('code', {}, piece) : piece))), later && h('p', {}, t.later))
   const detail = h('div', { class: 'detail', 'aria-live': 'polite' })
   const buttons = sorted.map((one) => h('button', {
     type: 'button', class: 'both', 'aria-pressed': 'false', title: `${one.library}: ${one.title}`,
@@ -45,7 +47,11 @@ export function exam(all: Asked[], t: Copy, n: (value: number) => string): HTMLE
       h('table', {},
         h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, t.table), h('th', { scope: 'col' }, t.natural), h('th', { scope: 'col' }, t.undone), h('th', { scope: 'col' }, t.clean(n(clean.length))))),
         h('tbody', {}, ...kinds.map(row)))),
-    h('p', { class: 'measure' }, t.examLimits))
-  show(sorted[0]!)
+    h('div', { class: 'words' },
+      h('p', { class: 'measure' }, t.size(n(lines.natural), n(lines.reversed), n(alike.bugs), n(alike.natural.proved ?? 0), n(alike.reversed.proved ?? 0))),
+      h('p', { class: 'measure' }, t.others(n(count(all, 'natural', 'fails-in-both')), n(all.filter((a) => a.forms.natural.later).length))),
+      h('p', { class: 'measure' }, t.examLimits)))
+  // It starts with one where the model saw something that the project changed later.
+  show(sorted.find((a) => a.forms.natural.later) ?? sorted[0]!)
   return section
 }

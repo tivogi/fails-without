@@ -8,6 +8,7 @@ import { NEVER_READ } from '../src/check.ts'
 import type { Answered } from './ask.ts'
 import type { Case, Form } from './cases.ts'
 import type { Fix } from './collect.ts'
+import type { Later } from './later.ts'
 import type { Looked } from './origins.ts'
 import type { Answer } from './people.ts'
 import type { Proof, Proved } from './prove.ts'
@@ -67,10 +68,16 @@ export function signTest(a: number, b: number): number {
   return Math.min(1, (2 * sum) / 2 ** n)
 }
 
-export function exam(cases: Case[], fixes: Map<string, Fix>, answers: Map<string, Answered>, proofs: Map<string, Proved>) {
+const median = (all: number[]): number => {
+  const sorted = [...all].sort((a, b) => a - b)
+  return ((sorted[(all.length - 1) >> 1] ?? 0) + (sorted[all.length >> 1] ?? 0)) / 2
+}
+
+export interface Exam { cases: Case[]; fixes: Map<string, Fix>; answers: Map<string, Answered>; proofs: Map<string, Proved>; later?: Map<string, Later>; originLines?: Map<string, number> }
+export function exam({ cases, fixes, answers, proofs, later = new Map(), originLines = new Map() }: Exam) {
   const said = (id: string, form: Form) => last(id, form, answers, proofs)?.said
   const counted = cases.filter((c) => !c.pilot)
-  const rows = counted.map((c) => ({ id: c.id, library: c.library, kind: c.kind, comment: fixes.get(c.fix)?.comment === true, natural: said(c.id, 'natural'), reversed: said(c.id, 'reversed'), ...(c.clean && { clean: said(c.id, 'clean') }) }))
+  const rows = counted.map((c) => ({ id: c.id, library: c.library, kind: c.kind, comment: fixes.get(c.fix)?.comment === true, lines: { natural: originLines.get(c.fix) ?? 0, reversed: fixes.get(c.fix)?.lines ?? 0 }, natural: said(c.id, 'natural'), reversed: said(c.id, 'reversed'), ...(c.clean && { clean: said(c.id, 'clean') }) }))
   const both = rows.filter((r) => r.natural && r.reversed)
   const table = (some: typeof rows) => {
     const only = (form: 'natural' | 'reversed', other: typeof form) => some.filter((r) => r[form] === 'proved' && r[other] !== 'proved').length
@@ -87,6 +94,16 @@ export function exam(cases: Case[], fixes: Map<string, Fix>, answers: Map<string
   return {
     all: table(both), broke: table(both.filter((r) => r.kind === 'broke')), arrivedBroken: table(both.filter((r) => r.kind === 'arrived-broken')),
     withComment: table(both.filter((r) => r.comment)), withoutComment: table(both.filter((r) => !r.comment)),
+    // Looked at afterwards: is it only that the real change is longer?
+    lines: { natural: median(both.map((r) => r.lines.natural)), reversed: median(both.map((r) => r.lines.reversed)) },
+    alike: table(both.filter((r) => r.lines.natural <= 2 * r.lines.reversed)),
+    // Of the tests that fail in both versions, the ones that pass in the last version of the library.
+    somethingElse: Object.fromEntries((['natural', 'reversed', 'clean'] as const).map((form) => {
+      const ran = counted.flatMap((c) => later.get(`${c.id}|${form}|2`) ?? later.get(`${c.id}|${form}|1`) ?? [])
+      return [form, { ran: ran.length, passes: ran.filter((l) => l.passes).length }]
+    })),
+    // What it said the first time, before seeing any test run.
+    saidBug: count(counted.flatMap((c) => (['natural', 'reversed', 'clean'] as const).filter((form) => answers.get(`${c.id}|${form}|1`)?.answer?.bug)), (form) => form),
     // How much of it needed the second try.
     first: count(counted.flatMap((c) => (['natural', 'reversed'] as const).flatMap((form) => (proofs.get(`${c.id}|${form}|1`)?.proof === 'proved' ? [form] : []))), (form) => form),
     clean: count(rows.filter((r) => r.clean), (r) => r.clean!), rows,
@@ -104,7 +121,14 @@ export function build() {
   return {
     people: people(fixes, new Map(lines<Answer>('people.jsonl').map((a) => [a.sha, a])), JSON.parse(readFileSync(file('comments.json'), 'utf8')) as { says: boolean }[]),
     origins: { looked: looked.length, proved: origins.length, ...count(origins, (o) => o.kind), withoutSuspects: looked.filter((l) => !l.origin && !l.no).length, suspects: count(looked.filter((l) => !l.origin).flatMap((l) => l.no ?? []), (n) => n.why) },
-    exam: exam(cases, new Map(fixes.map((f) => [f.sha, f])), new Map(lines<Answered>('journal.jsonl').map((a) => [a.key, a])), new Map(lines<Proved>('proofs.jsonl').map((p) => [p.key, p]))),
+    exam: exam({
+      cases,
+      fixes: new Map(fixes.map((f) => [f.sha, f])),
+      answers: new Map(lines<Answered>('journal.jsonl').map((a) => [a.key, a])),
+      proofs: new Map(lines<Proved>('proofs.jsonl').map((p) => [p.key, p])),
+      later: new Map(lines<Later>('later.jsonl').map((l) => [l.key, l])),
+      originLines: new Map(origins.map((o) => [o.fix, o.lines])),
+    }),
   }
 }
 

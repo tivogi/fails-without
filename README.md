@@ -2,6 +2,8 @@
 
 A test only counts if it fails without the fix. This tool checks that for you, and the study behind it takes the same rule to 1,091 fixes of 17 well-known libraries, and to the exams that say how good an AI is at finding bugs.
 
+**An AI reviewer proved 6 of 30 real bugs as they arrived, and 27 of the same 30 when each one was made by undoing its fix.** [What that means](#what-the-study-found).
+
 ```
 npx github:tivogi/fails-without --test "npm test"
 ```
@@ -40,9 +42,26 @@ It ends with 0 if the test catches the bug, 1 if it does not, and 2 if it could 
 
 ## What the study found
 
+**A bug made by undoing its fix is much easier to find.** Some exams for AI reviewers make their bugs that way ([Sevra-Bench](https://arxiv.org/abs/2606.13757) says so: `git apply -R`). Real bugs arrive in another way: inside a change that somebody wanted. We gave the same 30 bugs in both forms to Matilda Code, by Maincode, without saying that there was one. To count, it had to write a test that fails with the bug and passes without it.
+
+| | As it arrived | Fix undone |
+|---|---|---|
+| Proved the bug | **6** | **27** |
+| Its test fails in the corrected version too | 8 | 1 |
+| Its test does not fail, or does not start | 1 | 2 |
+| Found nothing | 15 | 0 |
+
+No bug was proved only as it arrived, and 21 were proved only with the fix undone.
+
+- **It is not only that real changes are longer.** They are: 77 lines in the middle one, against 15. But in the 11 bugs where the real change is at most twice as long, it proved 0 and 10. We looked at this after seeing the results.
+- **It found other things on the way.** Of the 8 tests that also fail in the corrected version, 3 pass in the last version of the library: the project ended up changing that too.
+- **When the bug was already corrected**, it still named one in 4 of 10 changes. Three of its four tests run, and what they complain about does happen. We do not know if the projects would call those bugs.
+
+This is one model, that could read and not run anything, and 30 bugs that somebody noticed and fixed. It does not say how good the whole agent is. [Every bug, and what it said](docs/RESULTS.md).
+
 **The tests of these libraries do their job.** Of 1,091 fixes, 874 gave a clear answer, and in 868 the test fails without the fix. Five pass anyway: three of those bugs only exist on Windows and one only in Safari, and the study ran on Linux. The fifth fix moved a warning, and its test did not see the difference. One more does not even start.
 
-**Undoing a fix is not the same as the bug that people met.** Some exams for AI reviewers make their bugs that way ([Sevra-Bench](https://arxiv.org/abs/2606.13757) says so: `git apply -R`). But the fix usually came with a comment, and undoing it leaves the comment in the change, as a deleted line that the model can read. That happens in 577 of 868. We read 40 of them, drawn at random: 30 say what goes wrong or what should happen.
+**Undoing a fix often leaves the answer in sight.** The fix usually came with a comment, and undoing it leaves the comment in the change, as a deleted line that the model can read. That happens in 577 of 868. We read 40 of them, drawn at random: 30 say what goes wrong or what should happen. This does not explain the exam: in the 14 bugs without a comment, it proved 5 as they arrived and 13 undone.
 
 ## How it works
 
@@ -51,8 +70,10 @@ flowchart LR
   H[History of 17 libraries] --> C[collect<br/>1,091 fixes]
   C --> P[people<br/>does each test fail<br/>without its fix?]
   P --> O[origins<br/>which change brought<br/>the bug? run and see]
-  O --> K[cases<br/>closed list]
-  P & O & K --> R[report] --> W[Page and README]
+  O --> K[cases<br/>30 bugs, closed list]
+  K --> A[ask<br/>Matilda Code, both forms]
+  A --> V[prove<br/>does its test fail<br/>with the bug only?]
+  P & O & V --> R[report] --> W[Page and README]
 ```
 
 The tool and the study share one piece, `src/check.ts`. It works in place, on a repository without pending changes, and puts everything back even if you stop it halfway.

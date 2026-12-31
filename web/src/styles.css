@@ -82,6 +82,7 @@ section + section { padding-block: clamp(2.5rem, 7vh, 4.5rem); border-top: 1px s
 .detail .pair > div { display: grid; gap: 0.6rem; align-content: start; }
 .kind { display: flex; align-items: center; gap: 0.6rem; }
 .exam blockquote { margin: 0; padding: 0.8rem 1.1rem; background: var(--sheet); border-radius: 0.4rem; overflow-wrap: anywhere; }
+.exam blockquote code { font: 450 0.875em 'Red Hat Mono Variable', monospace; }
 .scroll { overflow-x: auto; }
 .exam table { border-collapse: collapse; }
 .exam th { font-weight: 450; text-align: left; vertical-align: bottom; }

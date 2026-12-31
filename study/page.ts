@@ -9,6 +9,7 @@ import { git } from '../src/git.ts'
 import type { Answered } from './ask.ts'
 import type { Case, Form } from './cases.ts'
 import type { Fix } from './collect.ts'
+import type { Later } from './later.ts'
 import type { Looked, Origin } from './origins.ts'
 import type { Answer } from './people.ts'
 import type { Proved } from './prove.ts'
@@ -78,11 +79,12 @@ function example(chosen: Chosen, people: Map<string, Answer>, model: Map<string,
 }
 
 /** The bugs of the exam that were asked in both forms, with what the model said the last time. */
-export function asked(cases: Case[], fixes: Map<string, Fix>, model: Map<string, Answered>, proofs: Map<string, Proved>): Asked[] {
+export function asked(cases: Case[], fixes: Map<string, Fix>, model: Map<string, Answered>, proofs: Map<string, Proved>, later = new Map<string, Later>()): Asked[] {
   return cases.filter((c) => !c.pilot).flatMap((c): Asked[] => {
     const reply = (form: Form): Reply | undefined => {
       const found = last(c.id, form, model, proofs)
-      return found && { said: found.said, what: model.get(`${c.id}|${form}|${found.tries}`)?.answer?.what ?? '', tries: found.tries }
+      const key = `${c.id}|${form}|${found?.tries}`
+      return found && { said: found.said, what: model.get(key)?.answer?.what ?? '', tries: found.tries, ...(later.get(key)?.passes && { later: true }) }
     }
     const [natural, reversed, clean] = [reply('natural'), reply('reversed'), c.clean ? reply('clean') : undefined]
     if (!natural || !reversed) return []
@@ -100,5 +102,5 @@ if (import.meta.main) {
   const results = JSON.parse(readFileSync(at('./results.json'), 'utf8')) as object
   const json = <T>(name: string) => JSON.parse(readFileSync(at(`./data/${name}`), 'utf8')) as T
   const fixes = new Map(json<Fix[]>('fixes.json').map((f) => [f.sha, f]))
-  writeFileSync(at('../web/src/data.json'), JSON.stringify({ results, asked: asked(json<Case[]>('cases.json'), fixes, model, proofs), twice: twice(chosen.twice, origins), examples: chosen.examples.map((c) => example(c, people, model, proofs)) }, null, 1) + '\n')
+  writeFileSync(at('../web/src/data.json'), JSON.stringify({ results, asked: asked(json<Case[]>('cases.json'), fixes, model, proofs, new Map(lines<Later>('later.jsonl').map((l) => [l.key, l]))), twice: twice(chosen.twice, origins), examples: chosen.examples.map((c) => example(c, people, model, proofs)) }, null, 1) + '\n')
 }
