@@ -60,4 +60,4 @@ Everything below was decided on 31 December 2026, during trials with a few libra
 
 - es-toolkit, shiki, tiptap and nitro left the list: the first could not be installed, and the others need the whole project built before each test. None left because of its results. zod stayed, and recharts, Effect and Solid took the free places.
 - At first one broken test discarded the whole file. Now tests are compared one by one, because many files hold a test that needs a browser.
-- The first idea of part 2 accepted only changes that broke something that worked. In the first trial that was 5 of 94 bugs: most arrive together with new code. The second kind was added then.
+- The first idea of part 2 accepted only changes that broke something that worked. In the first trial that was 5 of 95 bugs: most arrive together with new code. The second kind was added then.

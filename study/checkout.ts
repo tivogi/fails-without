@@ -1,5 +1,5 @@
 /** A copy of a library that can be taken to any of its commits, installed there and tested. Only for GitHub Actions. */
-import { execSync } from 'node:child_process'
+import { execFileSync, execSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, posix, resolve } from 'node:path'
 import { git } from '../src/git.ts'
@@ -49,7 +49,7 @@ export class Checkout {
     const wanted = this.git('ls-tree', '-r', sha).split('\n').filter((row) => row.endsWith(`\t${lock}`) || /[\t/]package\.json$|pnpm-workspace\.yaml$/.test(row)).join('\n')
     if (wanted !== this.#installed) {
       this.#installed = ''
-      this.#shell([this.#library.first, command].filter(Boolean).join(' && '), 'It could not be installed.')
+      this.#shell(this.#library.install ?? command, 'It could not be installed.')
       this.#installed = wanted
     }
     if (this.#library.build) this.#shell(this.#library.build, 'It could not be built.')
@@ -79,4 +79,14 @@ export class Checkout {
     const home = this.home(tests)
     return run(VITEST, resolve(this.path, home), tests.map((t) => posix.relative(home, t)), TIMEOUT)
   }
+}
+
+/** Applies part of a commit to what is on disk. False when it does not fit. */
+export function apply(library: Checkout, sha: string, paths: string[]): boolean {
+  if (!paths.length) return true
+  const patch = library.git('diff', '--binary', '--no-renames', '--no-ext-diff', '--no-color', `${sha}~1`, sha, '--', ...paths)
+  try {
+    execFileSync('git', ['apply', '--3way', '--whitespace=nowarn', '-'], { cwd: library.path, input: patch, stdio: ['pipe', 'pipe', 'pipe'] })
+    return true
+  } catch { return false }
 }

@@ -11,13 +11,12 @@
  * It runs code of other people, so it only runs in GitHub Actions.
  *   node study/origins.ts honojs/hono work out
  */
-import { execFileSync } from 'node:child_process'
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { looksLikeTest, split } from '../src/check.ts'
 import { changes } from '../src/git.ts'
 import type { Report } from '../src/junit.ts'
 import type { Fix } from './collect.ts'
-import { Checkout, LeftOut, onlyInActions } from './checkout.ts'
+import { apply, Checkout, LeftOut, onlyInActions } from './checkout.ts'
 import type { Answer } from './people.ts'
 import { suspects } from './trace.ts'
 
@@ -41,16 +40,6 @@ const MOST_SUSPECTS = 3
 const MOST_FILES = 5
 const MOST_LINES = 200
 const CODE = /\.[cm]?[jt]sx?$|\.vue$/
-
-/** Applies part of a commit to what is on disk. False when it does not fit. */
-function apply(library: Checkout, sha: string, paths: string[]): boolean {
-  if (!paths.length) return true
-  const patch = library.git('diff', '--binary', '--no-renames', '--no-ext-diff', '--no-color', `${sha}~1`, sha, '--', ...paths)
-  try {
-    execFileSync('git', ['apply', '--3way', '--whitespace=nowarn', '-'], { cwd: library.path, input: patch, stdio: ['pipe', 'pipe', 'pipe'] })
-    return true
-  } catch { return false }
-}
 
 const outcomes = (report: Report | undefined, names: string[], wanted: 'passed' | 'failed') => names.filter((n) => report?.get(n)?.outcome === wanted)
 
