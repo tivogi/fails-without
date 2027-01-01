@@ -7,7 +7,7 @@
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import type { Answered } from './ask.ts'
-import type { Case } from './cases.ts'
+import { type Case, counts } from './cases.ts'
 import { Checkout, LeftOut, onlyInActions } from './checkout.ts'
 import { Journal } from './lib/journal.ts'
 import { LIBRARIES } from './libraries.ts'
@@ -19,7 +19,7 @@ if (import.meta.main) {
   onlyInActions()
   const [name = '', work = '', out = ''] = process.argv.slice(2)
   const at = (file: string) => new URL(`./data/${file}`, import.meta.url)
-  const cases = new Set((JSON.parse(readFileSync(at('cases.json'), 'utf8')) as Case[]).filter((c) => c.library === name && !c.pilot).map((c) => c.id))
+  const cases = new Set((JSON.parse(readFileSync(at('cases.json'), 'utf8')) as Case[]).filter((c) => c.library === name && counts(c)).map((c) => c.id))
   const proofs = new Journal<Proved>(at('proofs.jsonl').pathname)
   const done = new Journal<Later>(at('later.jsonl').pathname)
   const model = new Journal<Answered>(at('journal.jsonl').pathname)

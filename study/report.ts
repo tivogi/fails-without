@@ -4,9 +4,8 @@
  *   node study/report.ts        writes study/results.json
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { NEVER_READ } from '../src/check.ts'
 import type { Answered } from './ask.ts'
-import type { Case, Form } from './cases.ts'
+import { apart, type Case, counts, type Form } from './cases.ts'
 import type { Fix } from './collect.ts'
 import type { Later } from './later.ts'
 import type { Looked } from './origins.ts'
@@ -23,19 +22,17 @@ const count = <T>(all: T[], by: (one: T) => string): Record<string, number> => {
   return Object.fromEntries(Object.entries(found).sort(([a], [b]) => (a < b ? -1 : 1)))
 }
 
-/** A test that never read the changed files may be looking at a compiled copy, so it is not a finding. */
-const settled = (a: Answer): Answer['verdict'] => (a.verdict === 'passes-anyway' && a.why === NEVER_READ ? 'cannot-tell' : a.verdict)
 const DECIDED = ['catches', 'passes-anyway', 'does-not-load']
 
 export function people(fixes: Fix[], answers: Map<string, Answer>, read: { says: boolean }[] = []) {
   const of = (some: Fix[]) => {
     const said = some.map((f) => answers.get(f.sha)).filter((a) => a !== undefined)
-    const decided = said.filter((a) => DECIDED.includes(settled(a)))
-    return { fixes: some.length, decided: decided.length, ...count(said, settled), leftOut: count(said.filter((a) => a.verdict === 'left-out'), (a) => a.why) }
+    const decided = said.filter((a) => DECIDED.includes(a.verdict))
+    return { fixes: some.length, decided: decided.length, ...count(said, (a) => a.verdict), leftOut: count(said.filter((a) => a.verdict === 'left-out'), (a) => a.why) }
   }
   const sample = fixes.filter((f) => f.sample)
-  const first = sample.map((f) => answers.get(f.sha)).filter((a) => a && DECIDED.includes(settled(a))).slice(0, FIRST)
-  const firstAnyway = first.filter((a) => settled(a!) === 'passes-anyway').length
+  const first = sample.map((f) => answers.get(f.sha)).filter((a) => a && DECIDED.includes(a.verdict)).slice(0, FIRST)
+  const firstAnyway = first.filter((a) => a!.verdict === 'passes-anyway').length
   return {
     sample: of(sample),
     pool: of(fixes),
@@ -43,7 +40,7 @@ export function people(fixes: Fix[], answers: Map<string, Answer>, read: { says:
     // Of the fixes with a test that catches the bug, the ones that exams are made of.
     comments: { fixes: fixes.filter((f) => answers.get(f.sha)?.verdict === 'catches').length, withComment: fixes.filter((f) => f.comment && answers.get(f.sha)?.verdict === 'catches').length, read: read.length, says: read.filter((r) => r.says).length },
     first: { decided: first.length, passesAnyway: firstAnyway, leads: first.length > 0 && firstAnyway / first.length >= LEADS },
-    passesAnyway: fixes.filter((f) => { const a = answers.get(f.sha); return a && settled(a) === 'passes-anyway' }).map(({ library, sha, subject }) => ({ library, sha, subject })),
+    passesAnyway: fixes.filter((f) => { const a = answers.get(f.sha); return a && a.verdict === 'passes-anyway' }).map(({ library, sha, subject }) => ({ library, sha, subject })),
   }
 }
 
@@ -76,8 +73,9 @@ const median = (all: number[]): number => {
 export interface Exam { cases: Case[]; fixes: Map<string, Fix>; answers: Map<string, Answered>; proofs: Map<string, Proved>; later?: Map<string, Later>; originLines?: Map<string, number> }
 export function exam({ cases, fixes, answers, proofs, later = new Map(), originLines = new Map() }: Exam) {
   const said = (id: string, form: Form) => last(id, form, answers, proofs)?.said
-  const counted = cases.filter((c) => !c.pilot)
-  const rows = counted.map((c) => ({ id: c.id, library: c.library, kind: c.kind, comment: fixes.get(c.fix)?.comment === true, lines: { natural: originLines.get(c.fix) ?? 0, reversed: fixes.get(c.fix)?.lines ?? 0 }, natural: said(c.id, 'natural'), reversed: said(c.id, 'reversed'), ...(c.clean && { clean: said(c.id, 'clean') }) }))
+  const counted = cases.filter(counts)
+  const row = (c: Case) => ({ id: c.id, library: c.library, kind: c.kind, comment: fixes.get(c.fix)?.comment === true, lines: { natural: originLines.get(c.fix) ?? 0, reversed: fixes.get(c.fix)?.lines ?? 0 }, natural: said(c.id, 'natural'), reversed: said(c.id, 'reversed'), ...(c.clean && { clean: said(c.id, 'clean') }) })
+  const rows = counted.map(row)
   const both = rows.filter((r) => r.natural && r.reversed)
   const table = (some: typeof rows) => {
     const only = (form: 'natural' | 'reversed', other: typeof form) => some.filter((r) => r[form] === 'proved' && r[other] !== 'proved').length
@@ -92,7 +90,9 @@ export function exam({ cases, fixes, answers, proofs, later = new Map(), originL
     }
   }
   return {
-    all: table(both), broke: table(both.filter((r) => r.kind === 'broke')), arrivedBroken: table(both.filter((r) => r.kind === 'arrived-broken')),
+    all: table(both),
+    // Asked before finding out that nothing proves which change brought them.
+    apart: table(cases.filter(apart).map(row)),
     withComment: table(both.filter((r) => r.comment)), withoutComment: table(both.filter((r) => !r.comment)),
     // Looked at afterwards: is it only that the real change is longer?
     lines: { natural: median(both.map((r) => r.lines.natural)), reversed: median(both.map((r) => r.lines.reversed)) },

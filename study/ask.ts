@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { git } from '../src/git.ts'
-import { type Case, corrected, type Form } from './cases.ts'
+import { type Case, corrected, counts, type Form } from './cases.ts'
 import { Budget } from './lib/budget.ts'
 import { Journal } from './lib/journal.ts'
 import { ask, NoService } from './lib/matilda.ts'
@@ -33,8 +33,8 @@ export interface Answered {
 export interface Question { one: Case; form: Form; attempt: 1 | 2; first?: Answered; proved?: Proved }
 
 const PER_CASE = 80_000
-/** The free plan gives 5 million once and 2 more each week. This stays inside the first part. */
-const LIMIT = 4_800_000
+/** The free plan gives 5 million once and 2 more each week. 80,000 for each of the 70 questions that were planned. */
+const LIMIT = 5_600_000
 
 /** Half of the bugs are asked first in one form and half in the other. */
 export function questions(cases: Case[], asked: (key: string) => Answered | undefined, proof: (key: string) => Proved | undefined): Question[] {
@@ -75,7 +75,7 @@ if (import.meta.main) {
   const proofs = new Journal<Proved>(at('./data/proofs.jsonl'))
   const budget = new Budget(LIMIT, PER_CASE)
   for (const a of journal.all()) budget.spend(a.tokens)
-  const pending = questions(all.filter((c) => c.pilot === (which === 'pilot')), (k) => journal.get(k), (k) => proofs.get(k))
+  const pending = questions(all.filter((c) => (which === 'pilot' ? c.pilot : counts(c))), (k) => journal.get(k), (k) => proofs.get(k))
   console.log(`${pending.length} questions left, ${budget.spent} tokens spent`)
   for (const { one, form, attempt, first, proved } of pending.slice(0, Number(most))) {
     if (budget.closed) { console.log('The limit of tokens is close. It stops here.'); break }

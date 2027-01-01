@@ -54,7 +54,7 @@ Part 3 needs bugs whose origin is known. `study/trace.ts` asks git who wrote the
 
 Old versions of a library used other tools, and many cannot be installed today. So the tools, the settings and the test stay as they are in the fix, and only the source code goes back in time. If the test file does not run like that, it is tried once more with the test file of that day and only the new lines on top.
 
-When neither of the two runs, there is a second round: the whole old version, installed with its own lock file and its own tools. It was tried with 190 bugs of 9 libraries and proved none, so it stopped there: the ones that were left (70 of them in Vue, 24 in Query and 9 in Vite) did not have it.
+When neither of the two runs, there is a second round: the whole old version, installed with its own lock file and its own tools. It was tried with 262 bugs of 13 libraries and proved none. Some did not have it, most of them in Vue (70), Query (24), axios (15) and Vite (9).
 
 If the test fails before the suspect too, nothing is proved, and the bug is not used. Only changes of up to 5 files and 200 lines count, which somebody could review.
 
@@ -62,13 +62,13 @@ The pool is every fix of the window that meets the conditions of part 1, up to 1
 
 ## Part 3. The same bug in two forms, and one model
 
-**Question.** Some exams for AI reviewers make a bug by taking a fix and undoing it. A real bug arrives in another way: inside a change that somebody wanted. Is the undone fix easier to catch?
+**Question.** A quick way to make bugs for an exam of AI reviewers is to take a fix and undo it. A real bug arrives in another way: inside a change that somebody wanted. Is the undone fix easier to catch?
 
 **The model.** Matilda Code, by Maincode, on its free plan. It reads and answers: no web, no commands, no tools, nothing remembered from one question to the next. So this measures one answer of the model inside Matilda Code, and not what the whole agent can do when it is free to run the tests itself.
 
 **Bugs.** `study/cases.ts` takes them from part 2 in the order of their identifiers: at most 5 of each library, one for each change that brought them. The first 10 are a pilot, used only to settle the limits and the shape of the answer, and never counted. The next 30 are the exam. If fewer than 25 remain, there is no exam: the cases are told one by one, without totals.
 
-**What the model sees** (`study/view.ts`). The change, the files that it touches as they are after it, the files of the project that those import, and one test file as an example, up to 80,000 characters. When a file does not fit, only the 100 lines on each side of the changes are shown. The example is the same in all the forms: the test file that noticed the bug, as it was just before the fix, because the tests run with the tools of that day. If the fix created that file, the first one next to it. No title, no description, no date, no name of the library beyond what the code says. The question does not say that there is a bug.
+**What the model sees** (`study/view.ts`). The source code of the change, the files that it touches as they are after it, the files of the project that those import, and one test file as an example, up to 80,000 characters. When a file does not fit, only the 100 lines on each side of the changes are shown. The example is the same in all the forms: the test file that noticed the bug, as it was just before the fix, because the tests run with the tools of that day. If the fix created that file, the first one next to it. The tests and documents that came with the change are left out, in every form: undoing a fix with its test in sight would give the answer away. No title, no description, no date, no name of the library beyond what the code says. The question does not say that there is a bug.
 
 | Form | The change that it reviews |
 |---|---|
@@ -78,7 +78,7 @@ The pool is every fix of the window that meets the conditions of part 1, up to 1
 
 Half of the bugs are asked first in one form and half in the other.
 
-**What it has to do.** Say whether the change leaves a bug, and if it does, write a test that fails because of it. If that test does not prove the bug, it gets one more try. It is shown what its own test printed in the version that it reviewed, as anybody who runs it would see, and nothing about the corrected one.
+**What it has to do.** Say whether the change leaves a bug, and if it does, write a test that fails because of it. If that test does not prove the bug, it gets one more try. It is shown what its own test printed in the version that it reviewed, as anybody who runs it would see. Nothing is said about the corrected one, but being asked again is a hint by itself, because a test that proves the bug is never asked again. That is why the numbers of the first try are given too.
 
 **What counts.** Only running the test decides, twice against the version that it reviewed and twice against the corrected one.
 
@@ -94,7 +94,7 @@ Half of the bugs are asked first in one form and half in the other.
 
 **Something that needs no model.** Fixes come with comments. Undo the fix, and the comment stays in the change, as a deleted line that the model can read. `study/collect.ts` counts in how many fixes that happens (a line that is only a comment, with four words or more, leaving out notes for tools and lists of parameters). Not every comment gives the bug away, so 40 of them were drawn at random and read by the AI that built this, asking if they say what goes wrong or what should happen (`study/data/comments.json`). The results of the reversed form are also given apart for the bugs with a comment and without one.
 
-**What this cannot say.** It is one model, in one week, with bugs that somebody noticed, fixed and tested. The two forms differ in more than the direction: the natural one shows older code. The model may have read these libraries before, in either form.
+**What this cannot say.** It is one model, in one week, with bugs that somebody noticed, fixed and tested. The two forms differ in more than the direction. The reversed one is shorter, and always shows the correct code, as deleted lines. The natural one shows older code, and what somebody wanted to do besides. The model may have read these libraries before, in either form.
 
 **Limits.** 80,000 tokens for each case and form, and it stops before going over the free plan. All answers are published, whatever they say.
 
@@ -125,4 +125,7 @@ Decided on 31 December, after seeing the results of the exam, and before asking 
 - First we tried to save that kind, by putting the fix on the version before the suspect to see if the bug was already there. The fix did not fit in any of the first 27, so it could not decide.
 - So that kind does not count any more. It was 17 of the 30. The other 13 have the whole proof: the test passes before the change, fails with it, and passes once corrected.
 - To have 30 again, part 2 goes on looking in the libraries where it had stopped after proving 8, now counting only the ones with the whole proof, and part 3 takes the next ones in the same fixed order, with the same limit of 5 for each library. The questions, the model and the way of judging do not change. If there are fewer than 25 in the end, the rule of part 3 for that case applies.
+- Part 2 had nothing else to look at after 863 bugs. With the 13 that were already in the exam, the list ends with 25. It was closed then, and the new questions were asked after that.
 - The answers about the 17 are still published, apart.
+- Other things that the review found, and that this page did not say. Part 1 took no test from folders called `utils`, `helpers` or `fixtures`, whatever its name: 45 more fixes had a test only there, 34 of them in Hono, before looking at their size, and 17 of the 1,091 had one more test that did not run. The tool does not do that any more, and the study stays as it was collected. The paragraphs of part 3 about what the model does not see, about the second try and about how the forms differ were not clear, and now are.
+- The tests of the answers ran again from zero, all of them, and so did part 1 in three libraries (95 fixes). They said the same, except for one first try about zod that does not load, because it imports a file by a wrong path, and that was still written as it was judged before the correction of zod. Now it has the new answer. Its second try decides, and did not change.

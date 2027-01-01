@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { build } from '../study/report.ts'
-import { table } from '../study/table.ts'
+import { written } from '../study/table.ts'
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const results = JSON.parse(read('study/results.json')) as ReturnType<typeof build>
@@ -45,6 +45,6 @@ it('the exam adds up: no bug is missing and none was proved only as it arrived',
   expect(all.onlyNatural).toBe(0)
 })
 
-it('the list of bugs is written from the same data as the page', () => {
-  expect(read('docs/RESULTS.md')).toBe(table(JSON.parse(read('web/src/data.json')).asked, JSON.parse(read('study/data/notes.json'))))
+it('the list of bugs is up to date', () => {
+  expect(read('docs/RESULTS.md')).toBe(written())
 })

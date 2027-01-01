@@ -7,7 +7,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { git } from '../src/git.ts'
 import type { Answered } from './ask.ts'
-import type { Case, Form } from './cases.ts'
+import { apart, type Case, counts, type Form } from './cases.ts'
 import type { Fix } from './collect.ts'
 import type { Later } from './later.ts'
 import type { Looked, Origin } from './origins.ts'
@@ -78,9 +78,9 @@ function example(chosen: Chosen, people: Map<string, Answer>, model: Map<string,
   return { ...shown, test: { by: 'people', file: test.file, code: cut(git(repo, 'show', `${fix}:${test.file}`), test.from, test.lines) }, said: found?.message.split('\n')[0]!.replace(' // Object.is equality', '') ?? '' }
 }
 
-/** The bugs of the exam that were asked in both forms, with what the model said the last time. */
-export function asked(cases: Case[], fixes: Map<string, Fix>, model: Map<string, Answered>, proofs: Map<string, Proved>, later = new Map<string, Later>()): Asked[] {
-  return cases.filter((c) => !c.pilot).flatMap((c): Asked[] => {
+/** The bugs that were asked in both forms, with what the model said the last time. */
+function asked(cases: Case[], fixes: Map<string, Fix>, model: Map<string, Answered>, proofs: Map<string, Proved>, later = new Map<string, Later>()): Asked[] {
+  return cases.flatMap((c): Asked[] => {
     const reply = (form: Form): Reply | undefined => {
       const found = last(c.id, form, model, proofs)
       const key = `${c.id}|${form}|${found?.tries}`
@@ -93,14 +93,16 @@ export function asked(cases: Case[], fixes: Map<string, Fix>, model: Map<string,
   })
 }
 
+const json = <T>(name: string) => JSON.parse(readFileSync(at(`./data/${name}`), 'utf8')) as T
+const byKey = <T extends { key: string }>(name: string) => new Map(lines<T>(name).map((one) => [one.key, one]))
+/** The bugs of the exam, or the ones that were taken out of it. */
+export const answersOf = (which: 'exam' | 'apart'): Asked[] =>
+  asked(json<Case[]>('cases.json').filter(which === 'exam' ? counts : apart), new Map(json<Fix[]>('fixes.json').map((f) => [f.sha, f])), byKey('journal.jsonl'), byKey('proofs.jsonl'), byKey('later.jsonl'))
+
 if (import.meta.main) {
   const people = new Map(lines<Answer>('people.jsonl').map((a) => [a.sha, a]))
-  const model = new Map(lines<Answered>('journal.jsonl').map((a) => [a.key, a]))
-  const proofs = new Map(lines<Proved>('proofs.jsonl').map((p) => [p.key, p]))
   const origins = lines<Looked>('origins.jsonl').flatMap((l) => l.origin ?? [])
   const chosen = JSON.parse(readFileSync(at('./examples.json'), 'utf8')) as { twice: Parameters<typeof twice>[0]; examples: Chosen[] }
   const results = JSON.parse(readFileSync(at('./results.json'), 'utf8')) as object
-  const json = <T>(name: string) => JSON.parse(readFileSync(at(`./data/${name}`), 'utf8')) as T
-  const fixes = new Map(json<Fix[]>('fixes.json').map((f) => [f.sha, f]))
-  writeFileSync(at('../web/src/data.json'), JSON.stringify({ results, asked: asked(json<Case[]>('cases.json'), fixes, model, proofs, new Map(lines<Later>('later.jsonl').map((l) => [l.key, l]))), twice: twice(chosen.twice, origins), examples: chosen.examples.map((c) => example(c, people, model, proofs)) }, null, 1) + '\n')
+  writeFileSync(at('../web/src/data.json'), JSON.stringify({ results, asked: answersOf('exam'), twice: twice(chosen.twice, origins), examples: chosen.examples.map((c) => example(c, people, byKey('journal.jsonl'), byKey('proofs.jsonl'))) }, null, 1) + '\n')
 }

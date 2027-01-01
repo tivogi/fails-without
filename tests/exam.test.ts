@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Run } from '../src/run.ts'
 import { again, type Answered, questions } from '../study/ask.ts'
-import { type Case, choose } from '../study/cases.ts'
+import { type Case, choose, more } from '../study/cases.ts'
 import type { Fix } from '../study/collect.ts'
 import type { Origin } from '../study/origins.ts'
 import { prove, type Proved } from '../study/prove.ts'
@@ -51,6 +51,15 @@ describe('the choice of cases', () => {
     expect(choose([one], new Map([[one.fix, fix]]))[0]!.example).toBe('packages/z/src/b.test.ts')
   })
   it('does not depend on the order in which the origins arrive', () => expect(choose([...all].reverse(), fixes)).toEqual(cases))
+  it('completes the list in the same order, without taking anything out', () => {
+    const doubtful = cases.map((c, i): Case => (i % 3 ? c : { ...c, kind: 'arrived-broken' }))
+    const full = more(doubtful, all, fixes)
+    expect(full.slice(0, 40).map((c) => [c.id, c.kind, c.pilot])).toEqual(doubtful.map((c) => [c.id, c.kind, c.pilot]))
+    const exam = full.filter((c) => !c.pilot && c.kind === 'broke')
+    expect([exam.length, exam.filter((c) => c.clean).length, new Set(full.map((c) => c.fix)).size]).toEqual([30, 10, full.length])
+    expect(full.slice(40).map((c) => c.fix)).toEqual(full.slice(40).map((c) => c.fix).sort())
+    expect(more(full, all, fixes)).toEqual(full)
+  })
   it('takes at most five of a library, and one of each change', () => {
     const many = [...Array(20)].map((_, i) => origin('x/one', i)).concat(origin('x/two', 30, 99), origin('x/two', 31, 99))
     const fixesOf = new Map(many.map((o) => [o.fix, fixes.get(all[0]!.fix)!]))
