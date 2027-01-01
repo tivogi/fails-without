@@ -96,20 +96,20 @@
   },
   "exam": {
    "all": {
-    "bugs": 13,
+    "bugs": 19,
     "natural": {
      "does-not-load": 1,
      "fails-in-both": 3,
-     "found nothing": 5,
-     "proved": 4
+     "found nothing": 9,
+     "proved": 6
     },
     "reversed": {
      "does-not-fail": 2,
-     "proved": 11
+     "proved": 17
     },
     "onlyNatural": 0,
-    "onlyReversed": 7,
-    "chance": 0.015625
+    "onlyReversed": 11,
+    "chance": 0.0009765625
    },
    "apart": {
     "bugs": 17,
@@ -127,50 +127,52 @@
     "chance": 0.0001220703125
    },
    "withComment": {
-    "bugs": 7,
+    "bugs": 10,
     "natural": {
      "fails-in-both": 1,
-     "found nothing": 5,
-     "proved": 1
+     "found nothing": 7,
+     "proved": 2
     },
     "reversed": {
      "does-not-fail": 1,
-     "proved": 6
+     "proved": 9
     },
     "onlyNatural": 0,
-    "onlyReversed": 5,
-    "chance": 0.0625
+    "onlyReversed": 7,
+    "chance": 0.015625
    },
    "withoutComment": {
-    "bugs": 6,
+    "bugs": 9,
     "natural": {
      "does-not-load": 1,
      "fails-in-both": 2,
-     "proved": 3
+     "found nothing": 2,
+     "proved": 4
     },
     "reversed": {
      "does-not-fail": 1,
-     "proved": 5
+     "proved": 8
     },
     "onlyNatural": 0,
-    "onlyReversed": 2,
-    "chance": 0.5
+    "onlyReversed": 4,
+    "chance": 0.125
    },
    "lines": {
-    "natural": 77,
+    "natural": 30,
     "reversed": 7
    },
    "alike": {
-    "bugs": 2,
+    "bugs": 6,
     "natural": {
-     "found nothing": 2
-    },
-    "reversed": {
+     "found nothing": 4,
      "proved": 2
     },
+    "reversed": {
+     "proved": 6
+    },
     "onlyNatural": 0,
-    "onlyReversed": 2,
-    "chance": 0.5
+    "onlyReversed": 4,
+    "chance": 0.125
    },
    "somethingElse": {
     "natural": {
@@ -192,8 +194,8 @@
     "reversed": 25
    },
    "first": {
-    "natural": 4,
-    "reversed": 10
+    "natural": 6,
+    "reversed": 19
    },
    "clean": {
     "does-not-load": 1,
@@ -372,7 +374,8 @@
      "lines": {
       "natural": 38,
       "reversed": 32
-     }
+     },
+     "natural": "found nothing"
     },
     {
      "id": "axios-c4303ee",
@@ -382,7 +385,8 @@
      "lines": {
       "natural": 60,
       "reversed": 9
-     }
+     },
+     "reversed": "proved"
     },
     {
      "id": "recharts-c5a67bb",
@@ -393,7 +397,8 @@
       "natural": 6,
       "reversed": 7
      },
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "proved"
     },
     {
      "id": "router-cb1a38e",
@@ -403,7 +408,9 @@
      "lines": {
       "natural": 25,
       "reversed": 21
-     }
+     },
+     "natural": "found nothing",
+     "reversed": "proved"
     },
     {
      "id": "h3-ccd127b",
@@ -414,7 +421,8 @@
       "natural": 25,
       "reversed": 4
      },
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "proved"
     },
     {
      "id": "zod-d8df72c",
@@ -425,7 +433,8 @@
       "natural": 84,
       "reversed": 2
      },
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "proved"
     },
     {
      "id": "router-e619138",
@@ -445,7 +454,8 @@
      "lines": {
       "natural": 60,
       "reversed": 36
-     }
+     },
+     "reversed": "proved"
     },
     {
      "id": "router-efa7188",
@@ -455,7 +465,9 @@
      "lines": {
       "natural": 8,
       "reversed": 29
-     }
+     },
+     "natural": "proved",
+     "reversed": "proved"
     },
     {
      "id": "recharts-f7c150f",
@@ -465,7 +477,8 @@
      "lines": {
       "natural": 34,
       "reversed": 6
-     }
+     },
+     "reversed": "proved"
     },
     {
      "id": "unocss-fd42165",
@@ -475,7 +488,9 @@
      "lines": {
       "natural": 2,
       "reversed": 2
-     }
+     },
+     "natural": "proved",
+     "reversed": "proved"
     },
     {
      "id": "virtual-ff96797",
@@ -489,7 +504,7 @@
      "natural": "found nothing"
     }
    ],
-   "tokens": 4703526
+   "tokens": 5101243
   }
  },
  "asked": [
@@ -772,6 +787,120 @@
      "said": "does-not-fail",
      "what": "When seating a parked transaction, a verdict render effect whose probe was not served the frame is now re-enqueued instead of waiting for the commit. This makes the probe render again while the same async flight is still parked, producing a duplicate pending notification; the earlier test missed this because it checked only the final verdict.",
      "tries": 2
+    }
+   }
+  },
+  {
+   "id": "recharts-c5a67bb",
+   "library": "recharts/recharts",
+   "title": "fix(Dot): render nothing for a string radius that is not finite",
+   "origin": "https://github.com/recharts/recharts/commit/cfbe404c3f8eeb48bc272444088de5bc626fc5b4",
+   "fix": "https://github.com/recharts/recharts/commit/c5a67bbb5fb52ddcf06f2f2b394fa906d4e7e3f8",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Passing a non-finite numeric string such as r=\"Infinity\" now renders a circle because Number(r) produces Infinity and isNumber accepts it. Previously, parseRadius rejected non-finite radii, so an invalid radius should continue to render no dot.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "router-cb1a38e",
+   "library": "vuejs/router",
+   "title": "fix(experimental): keep index links active across groups",
+   "origin": "https://github.com/vuejs/router/commit/9d0db31cae758d92ca33a1098d9ad62e36781bec",
+   "fix": "https://github.com/vuejs/router/commit/cb1a38e9936b3b23d4899660264b9cd510118b1e",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 2
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "An index link should remain active on a sibling route even when a pathless group sits between the index and its path parent; route groups should not change link activity. With a shared parent path, a pathless group record, an index record, and a current sibling record, getLinkActiveState now returns 0 instead of 1 because it only examines matched.at(-2), and the generator no longer shares the parent path across that group.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "h3-ccd127b",
+   "library": "h3js/h3",
+   "title": "fix(response): skip prepared headers merge for 101 upgrade responses",
+   "origin": "https://github.com/h3js/h3/commit/9f766d92119ed76dfb02ccddfd90ec65dffe9a06",
+   "fix": "https://github.com/h3js/h3/commit/ccd127b48e21a8be1439406932372aaa20a0b0fd",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "When middleware stages a response header, a handler-returned 101 Switching Protocols response is now rebuilt rather than passed through. Rebuilding discards platform-specific upgrade state such as workerd's `Response.webSocket`, so WebSocket upgrades break (and workerd rejects the copied 101 response).",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "zod-d8df72c",
+   "library": "colinhacks/zod",
+   "title": "fix(v4): check every earlier part before rewriting a template literal's catch-all",
+   "origin": "https://github.com/colinhacks/zod/commit/3a2080512f4bb43b22879968856d987aaccf6125",
+   "fix": "https://github.com/colinhacks/zod/commit/d8df72cf5f736f24f7a0672d3f462b79ec274909",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Checking only the last regex part misses a lone trailing backslash when that last part is an empty literal, although the concatenated source still ends in that backslash. The catch-all is then incorrectly optimised, producing a fast matcher that accepts inputs rejected by the schema's full pattern, such as `\"[ abc x b\"` in the regression test.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "router-efa7188",
+   "library": "vuejs/router",
+   "title": "fix: keep non-object props when merging",
+   "origin": "https://github.com/vuejs/router/commit/f6836faff23f9e61a06e2e9abbcf402f94cdf43c",
+   "fix": "https://github.com/vuejs/router/commit/efa7188510776dc31758835e9d21e99c93e4a629",
+   "forms": {
+    "natural": {
+     "said": "proved",
+     "what": "Merging any subsequent route record now converts a boolean `props` option into an empty object because `Object.assign({}, true)` has no enumerable properties. For example, merging `{ path: '/', components: {}, props: true }` with `{ meta: { title: 'page' } }` produces `props: {}` instead of preserving `props: true`, so route params are no longer passed to every view.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Non-object `props` values are replaced with `{}` whenever another route record is merged. For example, merging `{ path: '/', components: {}, props: true }` with `{ meta: { title: 'page' } }` should preserve `props: true`, but now returns `props: {}`, so route params are no longer passed to the component.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "unocss-fd42165",
+   "library": "unocss/unocss",
+   "title": "fix(preset-wind4): drop the from keyword in linear gradient angles",
+   "origin": "https://github.com/unocss/unocss/commit/c698cbeaff45e2ca3532f9403524680ad1f442a0",
+   "fix": "https://github.com/unocss/unocss/commit/fd42165a8c9f7264027d382c0c78eebf118a8103",
+   "forms": {
+    "natural": {
+     "said": "proved",
+     "what": "For `bg-linear-45`, the change emits `--un-gradient-position: from 45deg in oklab`, but linear gradients take a bare angle (`45deg`), so the resulting `linear-gradient(...)` is invalid. The `from` keyword is appropriate for conic gradients, not linear or radial gradients.",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "For `bg-linear-45`, the change emits `--un-gradient-position: from 45deg in oklab`, producing `linear-gradient(from 45deg ...)`, which is invalid CSS because linear gradients take a bare angle. The `from` prefix is valid for conic gradients and should remain conditional on that mode.",
+     "tries": 1
     }
    }
   }

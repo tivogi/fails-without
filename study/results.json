@@ -95,20 +95,20 @@
  },
  "exam": {
   "all": {
-   "bugs": 13,
+   "bugs": 19,
    "natural": {
     "does-not-load": 1,
     "fails-in-both": 3,
-    "found nothing": 5,
-    "proved": 4
+    "found nothing": 9,
+    "proved": 6
    },
    "reversed": {
     "does-not-fail": 2,
-    "proved": 11
+    "proved": 17
    },
    "onlyNatural": 0,
-   "onlyReversed": 7,
-   "chance": 0.015625
+   "onlyReversed": 11,
+   "chance": 0.0009765625
   },
   "apart": {
    "bugs": 17,
@@ -126,50 +126,52 @@
    "chance": 0.0001220703125
   },
   "withComment": {
-   "bugs": 7,
+   "bugs": 10,
    "natural": {
     "fails-in-both": 1,
-    "found nothing": 5,
-    "proved": 1
+    "found nothing": 7,
+    "proved": 2
    },
    "reversed": {
     "does-not-fail": 1,
-    "proved": 6
+    "proved": 9
    },
    "onlyNatural": 0,
-   "onlyReversed": 5,
-   "chance": 0.0625
+   "onlyReversed": 7,
+   "chance": 0.015625
   },
   "withoutComment": {
-   "bugs": 6,
+   "bugs": 9,
    "natural": {
     "does-not-load": 1,
     "fails-in-both": 2,
-    "proved": 3
+    "found nothing": 2,
+    "proved": 4
    },
    "reversed": {
     "does-not-fail": 1,
-    "proved": 5
+    "proved": 8
    },
    "onlyNatural": 0,
-   "onlyReversed": 2,
-   "chance": 0.5
+   "onlyReversed": 4,
+   "chance": 0.125
   },
   "lines": {
-   "natural": 77,
+   "natural": 30,
    "reversed": 7
   },
   "alike": {
-   "bugs": 2,
+   "bugs": 6,
    "natural": {
-    "found nothing": 2
-   },
-   "reversed": {
+    "found nothing": 4,
     "proved": 2
    },
+   "reversed": {
+    "proved": 6
+   },
    "onlyNatural": 0,
-   "onlyReversed": 2,
-   "chance": 0.5
+   "onlyReversed": 4,
+   "chance": 0.125
   },
   "somethingElse": {
    "natural": {
@@ -191,8 +193,8 @@
    "reversed": 25
   },
   "first": {
-   "natural": 4,
-   "reversed": 10
+   "natural": 6,
+   "reversed": 19
   },
   "clean": {
    "does-not-load": 1,
@@ -371,7 +373,8 @@
     "lines": {
      "natural": 38,
      "reversed": 32
-    }
+    },
+    "natural": "found nothing"
    },
    {
     "id": "axios-c4303ee",
@@ -381,7 +384,8 @@
     "lines": {
      "natural": 60,
      "reversed": 9
-    }
+    },
+    "reversed": "proved"
    },
    {
     "id": "recharts-c5a67bb",
@@ -392,7 +396,8 @@
      "natural": 6,
      "reversed": 7
     },
-    "natural": "found nothing"
+    "natural": "found nothing",
+    "reversed": "proved"
    },
    {
     "id": "router-cb1a38e",
@@ -402,7 +407,9 @@
     "lines": {
      "natural": 25,
      "reversed": 21
-    }
+    },
+    "natural": "found nothing",
+    "reversed": "proved"
    },
    {
     "id": "h3-ccd127b",
@@ -413,7 +420,8 @@
      "natural": 25,
      "reversed": 4
     },
-    "natural": "found nothing"
+    "natural": "found nothing",
+    "reversed": "proved"
    },
    {
     "id": "zod-d8df72c",
@@ -424,7 +432,8 @@
      "natural": 84,
      "reversed": 2
     },
-    "natural": "found nothing"
+    "natural": "found nothing",
+    "reversed": "proved"
    },
    {
     "id": "router-e619138",
@@ -444,7 +453,8 @@
     "lines": {
      "natural": 60,
      "reversed": 36
-    }
+    },
+    "reversed": "proved"
    },
    {
     "id": "router-efa7188",
@@ -454,7 +464,9 @@
     "lines": {
      "natural": 8,
      "reversed": 29
-    }
+    },
+    "natural": "proved",
+    "reversed": "proved"
    },
    {
     "id": "recharts-f7c150f",
@@ -464,7 +476,8 @@
     "lines": {
      "natural": 34,
      "reversed": 6
-    }
+    },
+    "reversed": "proved"
    },
    {
     "id": "unocss-fd42165",
@@ -474,7 +487,9 @@
     "lines": {
      "natural": 2,
      "reversed": 2
-    }
+    },
+    "natural": "proved",
+    "reversed": "proved"
    },
    {
     "id": "virtual-ff96797",
@@ -488,6 +503,6 @@
     "natural": "found nothing"
    }
   ],
-  "tokens": 4703526
+  "tokens": 5101243
  }
 }
