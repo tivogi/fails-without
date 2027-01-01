@@ -141,6 +141,8 @@ describe.concurrent('the files of the person', () => {
     git(r.path, 'config', 'core.autocrlf', 'true')
     expect((await ask(r)).verdict).toBe('catches')
     expect(readFileSync(join(r.path, 'src/add.mjs'), 'utf8')).toBe(RIGHT)
+    expect(git(r.path, 'status', '--porcelain')).toBe('')
+    expect((await ask(r)).verdict).toBe('catches')
   })
 
   it('leave a build with the fix in it', async () => {

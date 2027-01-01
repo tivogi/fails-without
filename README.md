@@ -2,7 +2,7 @@
 
 A test only counts if it fails without the fix. This tool checks that for you, and the study behind it takes the same rule to 1,091 fixes of 17 well-known libraries, and to the exams that say how good an AI is at finding bugs.
 
-**An AI reviewer proved 6 of 25 real bugs as they arrived, and 21 of the same 25 when each one was made by undoing its fix.** [What that means](#what-the-study-found).
+**An AI reviewer proved 6 of 25 real bugs as they arrived, and 21 of the same 25 when each one was made by undoing its fix.** [What that means](#what-the-study-found). You can also [see it happen, and guess five of them](https://tivogi.github.io/fails-without/).
 
 ```
 npx github:tivogi/fails-without --test "npm test"

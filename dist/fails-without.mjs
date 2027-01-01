@@ -7,7 +7,7 @@ import { parseArgs } from "node:util";
 // package.json
 var package_default = {
   name: "fails-without",
-  version: "0.1.0",
+  version: "1.0.0",
   description: "Checks that the test of a fix fails without the fix.",
   license: "MIT",
   repository: "github:tivogi/fails-without",
@@ -68,6 +68,9 @@ var untracked = (repo) => git(repo, "ls-files", "--others", "--exclude-standard"
 var hidden = (repo, paths) => git(repo, "--literal-pathspecs", "ls-files", "-v", "-z", "--", ...paths).split("\0").filter((row) => /^[a-zS] /.test(row)).map((row) => row.slice(2));
 function restore(repo, source, paths) {
   ask(repo, ["--literal-pathspecs", "restore", `--source=${source}`, "--staged", "--worktree", "--pathspec-from-file=-", "--pathspec-file-nul"], paths.join("\0"));
+}
+function look(repo, paths) {
+  ask(repo, ["--literal-pathspecs", "-c", "core.safecrlf=false", "add", "--pathspec-from-file=-", "--pathspec-file-nul"], paths.join("\0"));
 }
 
 // src/run.ts
@@ -257,7 +260,8 @@ async function examine(options, ifStopped) {
   if (!withFix.built) return { verdict: "cannot-tell", why: "The build fails with the fix in place too.", tests, undone, caught: [], output: withFix.done[0].tail };
   const broken = withFix.done.find((r) => !r.ok);
   if (broken && !steady(withFix.done).length) return { ...judge(withFix.done, []), tests, undone, output: explain(broken) };
-  const found = new Map(undone.map((path) => `${root}/${path}`).filter((path) => existsSync(path) && lstatSync(path).isFile()).map((path) => [path, readFileSync2(path)]));
+  const isFile = (path) => existsSync(path) && lstatSync(path).isFile();
+  const found = new Map(undone.filter((path) => isFile(`${root}/${path}`)).map((path) => [path, readFileSync2(`${root}/${path}`)]));
   const putBack = () => {
     try {
       try {
@@ -270,8 +274,13 @@ async function examine(options, ifStopped) {
   ${BACK}
 ${error.message}`);
     }
-    for (const [path, bytes] of found) if (!readFileSync2(path).equals(bytes)) writeFileSync(path, bytes);
+    const other = [...found].filter(([path, bytes]) => !readFileSync2(`${root}/${path}`).equals(bytes));
+    for (const [path, bytes] of other) writeFileSync(`${root}/${path}`, bytes);
     rmSync2(mark, { force: true });
+    try {
+      if (other.length) look(root, other.map(([path]) => path));
+    } catch {
+    }
   };
   let built = false;
   ifStopped(() => {

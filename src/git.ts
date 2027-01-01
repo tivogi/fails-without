@@ -47,3 +47,8 @@ export const hidden = (repo: string, paths: string[]): string[] =>
 export function restore(repo: string, source: string, paths: string[]): void {
   ask(repo, ['--literal-pathspecs', 'restore', `--source=${source}`, '--staged', '--worktree', '--pathspec-from-file=-', '--pathspec-file-nul'], paths.join('\0'))
 }
+
+/** Makes git look again at files that were written by hand. Git remembers their size, and it changes with the line endings. */
+export function look(repo: string, paths: string[]): void {
+  ask(repo, ['--literal-pathspecs', '-c', 'core.safecrlf=false', 'add', '--pathspec-from-file=-', '--pathspec-file-nul'], paths.join('\0'))
+}

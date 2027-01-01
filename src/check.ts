@@ -10,7 +10,7 @@
  */
 import { existsSync, lstatSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
-import { changes, commit, dirty, git, GitError, hidden, restore, untracked, type Change } from './git.ts'
+import { changes, commit, dirty, git, GitError, hidden, look, restore, untracked, type Change } from './git.ts'
 import { run, stopAll, type Run } from './run.ts'
 
 export type Verdict =
@@ -186,15 +186,19 @@ async function examine(options: Options, ifStopped: (todo: () => void) => void):
   if (broken && !steady(withFix.done).length) return { ...judge(withFix.done, []), tests, undone, output: explain(broken) }
 
   // Git may write other line endings than the ones that were there, so the files come back byte by byte.
-  const found = new Map(undone.map((path) => `${root}/${path}`).filter((path) => existsSync(path) && lstatSync(path).isFile()).map((path) => [path, readFileSync(path)]))
+  const isFile = (path: string) => existsSync(path) && lstatSync(path).isFile()
+  const found = new Map(undone.filter((path) => isFile(`${root}/${path}`)).map((path) => [path, readFileSync(`${root}/${path}`)]))
   const putBack = () => {
     try {
       try { restore(root, after, undone) } catch { restore(root, after, undone) }
     } catch (error) {
       throw new Unusable(`Your files are still without the fix, because git could not bring them back. Do not commit them. Try this, from ${root}:\n  ${BACK}\n${(error as Error).message}`)
     }
-    for (const [path, bytes] of found) if (!readFileSync(path).equals(bytes)) writeFileSync(path, bytes)
+    const other = [...found].filter(([path, bytes]) => !readFileSync(`${root}/${path}`).equals(bytes))
+    for (const [path, bytes] of other) writeFileSync(`${root}/${path}`, bytes)
     rmSync(mark, { force: true })
+    // The files are right already. Without this, git would show them as changed, with nothing in the diff.
+    try { if (other.length) look(root, other.map(([path]) => path)) } catch {}
   }
   let built = false
   ifStopped(() => {

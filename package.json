@@ -1,6 +1,6 @@
 {
   "name": "fails-without",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Checks that the test of a fix fails without the fix.",
   "license": "MIT",
   "repository": "github:tivogi/fails-without",
