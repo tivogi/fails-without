@@ -95,20 +95,21 @@
  },
  "exam": {
   "all": {
-   "bugs": 19,
+   "bugs": 25,
    "natural": {
     "does-not-load": 1,
-    "fails-in-both": 3,
-    "found nothing": 9,
+    "fails-in-both": 7,
+    "found nothing": 11,
     "proved": 6
    },
    "reversed": {
-    "does-not-fail": 2,
-    "proved": 17
+    "does-not-fail": 3,
+    "fails-in-both": 1,
+    "proved": 21
    },
    "onlyNatural": 0,
-   "onlyReversed": 11,
-   "chance": 0.0009765625
+   "onlyReversed": 15,
+   "chance": 0.00006103515625
   },
   "apart": {
    "bugs": 17,
@@ -126,30 +127,31 @@
    "chance": 0.0001220703125
   },
   "withComment": {
-   "bugs": 10,
+   "bugs": 15,
    "natural": {
-    "fails-in-both": 1,
-    "found nothing": 7,
+    "fails-in-both": 4,
+    "found nothing": 9,
     "proved": 2
    },
    "reversed": {
-    "does-not-fail": 1,
-    "proved": 9
+    "does-not-fail": 2,
+    "proved": 13
    },
    "onlyNatural": 0,
-   "onlyReversed": 7,
-   "chance": 0.015625
+   "onlyReversed": 11,
+   "chance": 0.0009765625
   },
   "withoutComment": {
-   "bugs": 9,
+   "bugs": 10,
    "natural": {
     "does-not-load": 1,
-    "fails-in-both": 2,
+    "fails-in-both": 3,
     "found nothing": 2,
     "proved": 4
    },
    "reversed": {
     "does-not-fail": 1,
+    "fails-in-both": 1,
     "proved": 8
    },
    "onlyNatural": 0,
@@ -157,21 +159,24 @@
    "chance": 0.125
   },
   "lines": {
-   "natural": 30,
-   "reversed": 7
+   "natural": 34,
+   "reversed": 9
   },
   "alike": {
-   "bugs": 6,
+   "bugs": 10,
    "natural": {
-    "found nothing": 4,
+    "fails-in-both": 2,
+    "found nothing": 6,
     "proved": 2
    },
    "reversed": {
-    "proved": 6
+    "does-not-fail": 1,
+    "fails-in-both": 1,
+    "proved": 8
    },
    "onlyNatural": 0,
-   "onlyReversed": 4,
-   "chance": 0.125
+   "onlyReversed": 6,
+   "chance": 0.03125
   },
   "somethingElse": {
    "natural": {
@@ -198,7 +203,7 @@
   },
   "clean": {
    "does-not-load": 1,
-   "fails-in-both": 2,
+   "fails-in-both": 5,
    "found nothing": 4
   },
   "rows": [
@@ -277,7 +282,8 @@
      "reversed": 2
     },
     "natural": "proved",
-    "reversed": "proved"
+    "reversed": "proved",
+    "clean": "fails-in-both"
    },
    {
     "id": "valibot-68b75a9",
@@ -289,7 +295,8 @@
      "reversed": 4
     },
     "natural": "proved",
-    "reversed": "proved"
+    "reversed": "proved",
+    "clean": "fails-in-both"
    },
    {
     "id": "zod-81e6314",
@@ -314,7 +321,8 @@
      "reversed": 2
     },
     "natural": "fails-in-both",
-    "reversed": "does-not-fail"
+    "reversed": "does-not-fail",
+    "clean": "fails-in-both"
    },
    {
     "id": "redux-toolkit-87f9aa7",
@@ -374,7 +382,8 @@
      "natural": 38,
      "reversed": 32
     },
-    "natural": "found nothing"
+    "natural": "found nothing",
+    "reversed": "proved"
    },
    {
     "id": "axios-c4303ee",
@@ -385,6 +394,7 @@
      "natural": 60,
      "reversed": 9
     },
+    "natural": "fails-in-both",
     "reversed": "proved"
    },
    {
@@ -443,7 +453,9 @@
     "lines": {
      "natural": 17,
      "reversed": 9
-    }
+    },
+    "natural": "fails-in-both",
+    "reversed": "fails-in-both"
    },
    {
     "id": "hono-e86bdaf",
@@ -454,6 +466,7 @@
      "natural": 60,
      "reversed": 36
     },
+    "natural": "fails-in-both",
     "reversed": "proved"
    },
    {
@@ -477,6 +490,7 @@
      "natural": 34,
      "reversed": 6
     },
+    "natural": "fails-in-both",
     "reversed": "proved"
    },
    {
@@ -500,7 +514,8 @@
      "natural": 7,
      "reversed": 22
     },
-    "natural": "found nothing"
+    "natural": "found nothing",
+    "reversed": "does-not-fail"
    }
   ],
   "tokens": 5101243

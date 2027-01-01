@@ -96,20 +96,21 @@
   },
   "exam": {
    "all": {
-    "bugs": 19,
+    "bugs": 25,
     "natural": {
      "does-not-load": 1,
-     "fails-in-both": 3,
-     "found nothing": 9,
+     "fails-in-both": 7,
+     "found nothing": 11,
      "proved": 6
     },
     "reversed": {
-     "does-not-fail": 2,
-     "proved": 17
+     "does-not-fail": 3,
+     "fails-in-both": 1,
+     "proved": 21
     },
     "onlyNatural": 0,
-    "onlyReversed": 11,
-    "chance": 0.0009765625
+    "onlyReversed": 15,
+    "chance": 0.00006103515625
    },
    "apart": {
     "bugs": 17,
@@ -127,30 +128,31 @@
     "chance": 0.0001220703125
    },
    "withComment": {
-    "bugs": 10,
+    "bugs": 15,
     "natural": {
-     "fails-in-both": 1,
-     "found nothing": 7,
+     "fails-in-both": 4,
+     "found nothing": 9,
      "proved": 2
     },
     "reversed": {
-     "does-not-fail": 1,
-     "proved": 9
+     "does-not-fail": 2,
+     "proved": 13
     },
     "onlyNatural": 0,
-    "onlyReversed": 7,
-    "chance": 0.015625
+    "onlyReversed": 11,
+    "chance": 0.0009765625
    },
    "withoutComment": {
-    "bugs": 9,
+    "bugs": 10,
     "natural": {
      "does-not-load": 1,
-     "fails-in-both": 2,
+     "fails-in-both": 3,
      "found nothing": 2,
      "proved": 4
     },
     "reversed": {
      "does-not-fail": 1,
+     "fails-in-both": 1,
      "proved": 8
     },
     "onlyNatural": 0,
@@ -158,21 +160,24 @@
     "chance": 0.125
    },
    "lines": {
-    "natural": 30,
-    "reversed": 7
+    "natural": 34,
+    "reversed": 9
    },
    "alike": {
-    "bugs": 6,
+    "bugs": 10,
     "natural": {
-     "found nothing": 4,
+     "fails-in-both": 2,
+     "found nothing": 6,
      "proved": 2
     },
     "reversed": {
-     "proved": 6
+     "does-not-fail": 1,
+     "fails-in-both": 1,
+     "proved": 8
     },
     "onlyNatural": 0,
-    "onlyReversed": 4,
-    "chance": 0.125
+    "onlyReversed": 6,
+    "chance": 0.03125
    },
    "somethingElse": {
     "natural": {
@@ -199,7 +204,7 @@
    },
    "clean": {
     "does-not-load": 1,
-    "fails-in-both": 2,
+    "fails-in-both": 5,
     "found nothing": 4
    },
    "rows": [
@@ -278,7 +283,8 @@
       "reversed": 2
      },
      "natural": "proved",
-     "reversed": "proved"
+     "reversed": "proved",
+     "clean": "fails-in-both"
     },
     {
      "id": "valibot-68b75a9",
@@ -290,7 +296,8 @@
       "reversed": 4
      },
      "natural": "proved",
-     "reversed": "proved"
+     "reversed": "proved",
+     "clean": "fails-in-both"
     },
     {
      "id": "zod-81e6314",
@@ -315,7 +322,8 @@
       "reversed": 2
      },
      "natural": "fails-in-both",
-     "reversed": "does-not-fail"
+     "reversed": "does-not-fail",
+     "clean": "fails-in-both"
     },
     {
      "id": "redux-toolkit-87f9aa7",
@@ -375,7 +383,8 @@
       "natural": 38,
       "reversed": 32
      },
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "proved"
     },
     {
      "id": "axios-c4303ee",
@@ -386,6 +395,7 @@
       "natural": 60,
       "reversed": 9
      },
+     "natural": "fails-in-both",
      "reversed": "proved"
     },
     {
@@ -444,7 +454,9 @@
      "lines": {
       "natural": 17,
       "reversed": 9
-     }
+     },
+     "natural": "fails-in-both",
+     "reversed": "fails-in-both"
     },
     {
      "id": "hono-e86bdaf",
@@ -455,6 +467,7 @@
       "natural": 60,
       "reversed": 36
      },
+     "natural": "fails-in-both",
      "reversed": "proved"
     },
     {
@@ -478,6 +491,7 @@
       "natural": 34,
       "reversed": 6
      },
+     "natural": "fails-in-both",
      "reversed": "proved"
     },
     {
@@ -501,7 +515,8 @@
       "natural": 7,
       "reversed": 22
      },
-     "natural": "found nothing"
+     "natural": "found nothing",
+     "reversed": "does-not-fail"
     }
    ],
    "tokens": 5101243
@@ -644,6 +659,11 @@
      "said": "proved",
      "what": "Removing the last child page of a `_parent.vue` layout now deletes the layout node because its conventional `name: false` makes it non-matchable, even though it still has a component. If another child page is added later, the recreated parent has lost that layout, so the new route no longer renders it.",
      "tries": 1
+    },
+    "clean": {
+     "said": "fails-in-both",
+     "what": "Repeated deletion is not a no-op for a detached node whose path segment is empty, such as the node for `index.vue`. After `removeChild('index.vue')` detaches it, `isRoot()` misclassifies it as the root because it has no parent or components and its `fullPath` is `/`, so another `delete()` throws `Cannot delete the root node.`",
+     "tries": 2
     }
    }
   },
@@ -663,6 +683,11 @@
      "said": "proved",
      "what": "Adding the `i` flag together with `u` makes `[a-z]` also match non-ASCII characters via Unicode case folding, notably long s (U+017F) and the Kelvin sign (U+212A). Consequently, the Base64 action wrongly accepts strings such as `Zm9ſ` and `Zm9K`, even though Base64 uses an ASCII-only alphabet.",
      "tries": 1
+    },
+    "clean": {
+     "said": "fails-in-both",
+     "what": "The new `iu` flags make the scope-ID class `[a-z]` match Unicode case-folding characters, so the invalid IPv6 address `fe80::1%ethK` (containing the Kelvin sign) is now accepted. The previous ASCII-only character classes rejected it; the fix should preserve ASCII case-insensitive matching without admitting non-ASCII characters.",
+     "tries": 2
     }
    }
   },
@@ -705,6 +730,11 @@
     "reversed": {
      "said": "does-not-fail",
      "what": "Raw interpolation leaves quotes and pipes unescaped, so different input/config combinations produce identical cache keys. For example, input 'foo' with config.lang 'bar' collides with input 'foo\"|\"bar' under the default config, so a cached parse can be returned for the wrong input.",
+     "tries": 2
+    },
+    "clean": {
+     "said": "fails-in-both",
+     "what": "`key` returns the constant string `'symbol'` for every symbol input, so distinct symbols share one cache entry. With a cached schema that accepts symbols, parsing a second distinct symbol returns the output cached for the first symbol instead of running the schema for the second input.",
      "tries": 2
     }
    }
@@ -791,6 +821,44 @@
    }
   },
   {
+   "id": "virtual-b5dc193",
+   "library": "TanStack/virtual",
+   "title": "fix(virtual-core): keep the resize batch fast path with a custom shouldAdjust",
+   "origin": "https://github.com/TanStack/virtual/commit/c8ec72d15cb0bf91dd61d27f4470896beeebf481",
+   "fix": "https://github.com/TanStack/virtual/commit/b5dc193fbbabf121bb189ee21256d20273088533",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 2
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "When shouldAdjustScrollPositionOnItemSizeChange is supplied, resizeItem now prefers measurementsCache[index] even when a pending resize has made that entry stale. After resizeItem(1, 100) and then resizeItem(1, 120) without an intervening getMeasurements(), the second predicate call receives size 50 instead of the item's current size of 100, so consumers cannot anchor correctly using the item's current size.",
+     "tries": 2
+    }
+   }
+  },
+  {
+   "id": "axios-c4303ee",
+   "library": "axios/axios",
+   "title": "fix(core): preserve short reconstructed request stacks",
+   "origin": "https://github.com/axios/axios/commit/363185461b90b1b78845dc8a99a1f103d9b122a1",
+   "fix": "https://github.com/axios/axios/commit/c4303eeb601d3d5914a0f425cc7539616fdc7ea7",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "When Error.prepareStackTrace returns a non-string stack, the stack-formatting code calls dummy.stack.indexOf outside the protective try block. The resulting TypeError replaces the original request error, so a caller whose adapter rejects with `failure` receives the formatting error instead of `failure`.",
+     "tries": 2
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "When the reconstructed stack has fewer than two newlines, `stackWithoutTwoTopLines` becomes an empty string. Since every string ends with an empty string, axios then skips appending the reconstructed stack to an existing error stack, losing the request context.",
+     "tries": 1
+    }
+   }
+  },
+  {
    "id": "recharts-c5a67bb",
    "library": "recharts/recharts",
    "title": "fix(Dot): render nothing for a string radius that is not finite",
@@ -867,6 +935,44 @@
    }
   },
   {
+   "id": "router-e619138",
+   "library": "vuejs/router",
+   "title": "fix(experimental): compare query values element by element in R0123",
+   "origin": "https://github.com/vuejs/router/commit/57a205713470c4396f2b3d68d2313c3be9c11a5b",
+   "fix": "https://github.com/vuejs/router/commit/e61913816b3e6b96996c1239391804b10c9a59b6",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "The new diagnostic compares the normalized query array with the raw input using String(), so a scalar null query value is reported as ignored even when no query param overrides it and the resolved URL correctly contains `?page`. Resolving `{ name: 'list', params: {}, query: { page: null } }` therefore emits a spurious VUE_ROUTER_R0123 warning.",
+     "tries": 2
+    },
+    "reversed": {
+     "said": "fails-in-both",
+     "what": "The raw/null query comparison conflates different representations: a named navigation with `query: { page: null }` and no `page` param resolves correctly to `/?page`, but emits `VUE_ROUTER_R0123` because `String([null])` is `''` while `String(null)` is `'null'`. This spuriously reports that the supplied query value was ignored even though it was used.",
+     "tries": 2
+    }
+   }
+  },
+  {
+   "id": "hono-e86bdaf",
+   "library": "honojs/hono",
+   "title": "fix(jsx/dom): restore the useActionState changes removed by #5636",
+   "origin": "https://github.com/honojs/hono/commit/354836132e32d87637b30e8c3a60fd2d997ba2a8",
+   "fix": "https://github.com/honojs/hono/commit/e86bdaf4c98035b6a0fa8b76e84061e518813ce1",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "Removing the action queue makes overlapping form submissions run concurrently against the same captured state instead of sequentially against the latest state. If two actions are submitted before the first resolves, the second receives the initial state rather than the state produced by the first action, so state updates can be lost.",
+     "tries": 2
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "The returned action closes over the state from its render and starts every action immediately. Two actions dispatched before a re-render both receive the same state, so updates are lost instead of actions running sequentially with each receiving the previous result; submitting increments of 1 and 2 to state 0 produces 2 rather than 3.",
+     "tries": 1
+    }
+   }
+  },
+  {
    "id": "router-efa7188",
    "library": "vuejs/router",
    "title": "fix: keep non-object props when merging",
@@ -881,6 +987,25 @@
     "reversed": {
      "said": "proved",
      "what": "Non-object `props` values are replaced with `{}` whenever another route record is merged. For example, merging `{ path: '/', components: {}, props: true }` with `{ meta: { title: 'page' } }` should preserve `props: true`, but now returns `props: {}`, so route params are no longer passed to the component.",
+     "tries": 1
+    }
+   }
+  },
+  {
+   "id": "recharts-f7c150f",
+   "library": "recharts/recharts",
+   "title": "fix(a11y): leave arrow keys with Alt, Ctrl or Meta to the browser",
+   "origin": "https://github.com/recharts/recharts/commit/e32f775baa43686d7b0e09f8b06e93ea1f5425e3",
+   "fix": "https://github.com/recharts/recharts/commit/f7c150f9e1791f3b80bf9501f70b57afcb0ed213",
+   "forms": {
+    "natural": {
+     "said": "fails-in-both",
+     "what": "The guard only recognises an event whose target is the chart’s root SVG. When Enter is pressed on a native link nested inside that surface, the keyboard middleware still toggles the tooltip but the link’s browser default is not consumed, so the link can also navigate or activate unexpectedly.",
+     "tries": 2
+    },
+    "reversed": {
+     "said": "proved",
+     "what": "Removing the modifier-key guard makes Alt/Ctrl/Meta+ArrowLeft call preventDefault and dispatch keyboard navigation. As a result, browser/OS shortcuts such as Alt+ArrowLeft (Back) are suppressed and can also move the chart tooltip instead of being left to the browser.",
      "tries": 1
     }
    }
@@ -901,6 +1026,25 @@
      "said": "proved",
      "what": "For `bg-linear-45`, the change emits `--un-gradient-position: from 45deg in oklab`, producing `linear-gradient(from 45deg ...)`, which is invalid CSS because linear gradients take a bare angle. The `from` prefix is valid for conic gradients and should remain conditional on that mode.",
      "tries": 1
+    }
+   }
+  },
+  {
+   "id": "virtual-ff96797",
+   "library": "TanStack/virtual",
+   "title": "fix(virtual-core): rebuild cleared measurements before resizeItem after measure()",
+   "origin": "https://github.com/TanStack/virtual/commit/38ca5d9cf968f4d9581509bd553c4aee2fdafc78",
+   "fix": "https://github.com/TanStack/virtual/commit/ff967974a7b906cb9e483ffafde89f585f8149a6",
+   "forms": {
+    "natural": {
+     "said": "found nothing",
+     "what": "",
+     "tries": 1
+    },
+    "reversed": {
+     "said": "does-not-fail",
+     "what": "After measure() clears the size cache and invalidates the built measurements, resizeItem no longer rebuilds them before reading measurementsCache. With no intervening getMeasurements(), the cache entry is absent, so resizeItem returns early and silently drops the resize; an item estimated at 50 remains 50 after resizeItem(0, 150), instead of becoming 150.",
+     "tries": 2
     }
    }
   }
