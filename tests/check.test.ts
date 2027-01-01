@@ -151,14 +151,16 @@ describe.concurrent('the files of the person', () => {
 
   // Windows ends the process at once when another one sends this signal, so there it was tried by hand.
   it.skipIf(process.platform === 'win32')('come back when somebody stops it halfway', async () => {
-    const slow = "import { readFileSync, writeFileSync } from 'node:fs'\nif (readFileSync('src/add.mjs', 'utf8').includes('-')) { writeFileSync('waiting', ''); setTimeout(() => {}, 60_000) }\n"
-    const r = repo({ 'src/add.mjs': WRONG, '.gitignore': 'waiting\n' }, { 'src/add.mjs': RIGHT, 'test/add.test.mjs': GOOD, 'slow.mjs': slow })
+    const slow = "import { readFileSync, writeFileSync } from 'node:fs'\nif (readFileSync('src/add.mjs', 'utf8').includes('-')) { writeFileSync('waiting', String(process.pid)); setTimeout(() => {}, 60_000) }\n"
+    const r = repo({ 'src/add.mjs': WRONG, '.gitignore': 'waiting\n', 'slow.mjs': slow }, { 'src/add.mjs': RIGHT, 'test/add.test.mjs': GOOD })
     const tool = spawn(process.execPath, [fileURLToPath(new URL('../src/cli.ts', import.meta.url)), '--test', 'node slow.mjs'], { cwd: r.path })
     const ended = new Promise((done) => tool.on('close', done))
     while (!existsSync(join(r.path, 'waiting'))) await new Promise((next) => setTimeout(next, 50))
     expect(readFileSync(join(r.path, 'src/add.mjs'), 'utf8')).toBe(WRONG)
     tool.kill('SIGINT')
     expect(await ended).toBe(130)
+    const pid = Number(readFileSync(join(r.path, 'waiting'), 'utf8'))
+    await expect.poll(() => { try { return process.kill(pid, 0) } catch { return 'ended' } }, { timeout: 5_000 }).toBe('ended')
     expect(readFileSync(join(r.path, 'src/add.mjs'), 'utf8')).toBe(RIGHT)
     expect(git(r.path, 'status', '--porcelain')).toBe('')
   })

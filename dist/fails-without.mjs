@@ -107,6 +107,8 @@ function stop(pid) {
   } catch {
   }
 }
+var running = /* @__PURE__ */ new Set();
+var stopAll = () => running.forEach(stop);
 async function run(command, cwd, tests, timeoutMs) {
   const folder = mkdtempSync(join(tmpdir(), "fails-without-"));
   const reportFile = join(folder, "report.xml");
@@ -114,6 +116,7 @@ async function run(command, cwd, tests, timeoutMs) {
   try {
     return await new Promise((done, fail) => {
       const child = spawn(line, { cwd, shell: true, detached: process.platform !== "win32", stdio: ["ignore", "pipe", "pipe"] });
+      if (child.pid) running.add(child.pid);
       let tail = "";
       let timedOut = false;
       const keep = (text) => {
@@ -128,6 +131,7 @@ async function run(command, cwd, tests, timeoutMs) {
       child.on("error", fail);
       child.on("close", (code) => {
         clearTimeout(clock);
+        running.delete(child.pid);
         let report;
         try {
           report = readReport(readFileSync(reportFile, "utf8"));
@@ -184,6 +188,24 @@ var explain = (run2) => [...[...run2.report ?? []].filter(([, c]) => c.outcome =
 var CUT = "fails-without-running";
 var BACK = "git restore --staged --worktree .";
 async function check(options) {
+  let tidy = () => {
+  };
+  const interrupted = () => {
+    stopAll();
+    tidy();
+    process.exit(130);
+  };
+  const signals = ["SIGINT", "SIGTERM", "SIGHUP"];
+  signals.forEach((signal) => process.once(signal, interrupted));
+  try {
+    return await examine(options, (todo) => {
+      tidy = todo;
+    });
+  } finally {
+    signals.forEach((signal) => process.off(signal, interrupted));
+  }
+}
+async function examine(options, ifStopped) {
   const { cwd, test, build, runs = 2, timeoutMs = 6e5, onStep = () => {
   } } = options;
   const root = git(cwd, "rev-parse", "--show-toplevel").trim();
@@ -252,13 +274,10 @@ ${error.message}`);
     rmSync2(mark, { force: true });
   };
   let built = false;
-  const interrupted = () => {
+  ifStopped(() => {
     putBack();
     if (built) console.error("Your files are back. Build again: the last build was without the fix.");
-    process.exit(130);
-  };
-  const signals = ["SIGINT", "SIGTERM", "SIGHUP"];
-  signals.forEach((signal) => process.once(signal, interrupted));
+  });
   try {
     writeFileSync(mark, `${after}
 `);
@@ -275,7 +294,6 @@ ${error.message}`);
     const read = !nonsense.built || nonsense.done.some((r) => !r.ok);
     return { ...answer, ...!read && { verdict: "cannot-tell", why: NEVER_READ }, tests, undone };
   } finally {
-    signals.forEach((signal) => process.off(signal, interrupted));
     putBack();
     if (build && built) {
       onStep("Building again, with the fix");

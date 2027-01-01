@@ -25,6 +25,10 @@ function stop(pid: number): void {
   else try { process.kill(-pid, 'SIGKILL') } catch { /* it ended by itself */ }
 }
 
+const running = new Set<number>()
+/** Each command has a group of its own, so it does not hear when somebody stops this tool. */
+export const stopAll = (): void => running.forEach(stop)
+
 /** `{tests}` becomes the test files, and `{report}` a file where the command can leave its JUnit report. */
 export async function run(command: string, cwd: string, tests: string[], timeoutMs: number): Promise<Run> {
   const folder = mkdtempSync(join(tmpdir(), 'fails-without-'))
@@ -34,6 +38,7 @@ export async function run(command: string, cwd: string, tests: string[], timeout
   try {
     return await new Promise<Run>((done, fail) => {
       const child = spawn(line, { cwd, shell: true, detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] })
+      if (child.pid) running.add(child.pid)
       let tail = ''
       let timedOut = false
       const keep = (text: Buffer) => { tail = (tail + text.toString()).slice(-TAIL) }
@@ -43,6 +48,7 @@ export async function run(command: string, cwd: string, tests: string[], timeout
       child.on('error', fail)
       child.on('close', (code) => {
         clearTimeout(clock)
+        running.delete(child.pid!)
         let report: Report | undefined
         try { report = readReport(readFileSync(reportFile, 'utf8')) } catch { /* the command wrote none */ }
         done({ ok: code === 0 && !timedOut, timedOut, tail, ...(report && { report }) })

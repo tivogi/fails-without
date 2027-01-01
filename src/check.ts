@@ -11,7 +11,7 @@
 import { existsSync, lstatSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
 import { changes, commit, dirty, git, GitError, hidden, restore, untracked, type Change } from './git.ts'
-import { run, type Run } from './run.ts'
+import { run, stopAll, type Run } from './run.ts'
 
 export type Verdict =
   /** The test passes with the fix and fails without it. */
@@ -119,6 +119,18 @@ const CUT = 'fails-without-running'
 const BACK = 'git restore --staged --worktree .'
 
 export async function check(options: Options): Promise<Result> {
+  let tidy = () => {}
+  const interrupted = () => { stopAll(); tidy(); process.exit(130) }
+  const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'] as const
+  signals.forEach((signal) => process.once(signal, interrupted))
+  try {
+    return await examine(options, (todo) => { tidy = todo })
+  } finally {
+    signals.forEach((signal) => process.off(signal, interrupted))
+  }
+}
+
+async function examine(options: Options, ifStopped: (todo: () => void) => void): Promise<Result> {
   const { cwd, test, build, runs = 2, timeoutMs = 600_000, onStep = () => {} } = options
   const root = git(cwd, 'rev-parse', '--show-toplevel').trim()
   const mark = resolve(root, git(root, 'rev-parse', '--git-path', CUT).trim())
@@ -185,13 +197,10 @@ export async function check(options: Options): Promise<Result> {
     rmSync(mark, { force: true })
   }
   let built = false
-  const interrupted = () => {
+  ifStopped(() => {
     putBack()
     if (built) console.error('Your files are back. Build again: the last build was without the fix.')
-    process.exit(130)
-  }
-  const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'] as const
-  signals.forEach((signal) => process.once(signal, interrupted))
+  })
   try {
     writeFileSync(mark, `${after}\n`)
     restore(root, before, undone)
@@ -208,7 +217,6 @@ export async function check(options: Options): Promise<Result> {
     const read = !nonsense.built || nonsense.done.some((r) => !r.ok)
     return { ...answer, ...(!read && { verdict: 'cannot-tell' as const, why: NEVER_READ }), tests, undone }
   } finally {
-    signals.forEach((signal) => process.off(signal, interrupted))
     putBack()
     // Otherwise the person keeps, without knowing it, a build that has the bug.
     if (build && built) {
