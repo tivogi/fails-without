@@ -78,39 +78,23 @@
   ]
  },
  "origins": {
-  "looked": 840,
-  "proved": 62,
-  "arrived-broken": 36,
-  "broke": 26,
-  "withoutSuspects": 106,
+  "looked": 863,
+  "proved": 53,
+  "arrived-broken": 24,
+  "broke": 29,
+  "withoutSuspects": 107,
   "suspects": {
    "it changes no source code": 5,
-   "the fix does not fit there": 474,
-   "the fix does not fix it there": 39,
+   "the fix does not fit there": 512,
+   "the fix does not fix it there": 42,
+   "the test already failed before it": 19,
    "the test already failed before it, in the same way": 186,
    "the test does not fail there": 26,
-   "the tests do not run in that version": 651
+   "the tests do not run in that version": 658
   }
  },
  "exam": {
   "all": {
-   "bugs": 30,
-   "natural": {
-    "does-not-load": 1,
-    "fails-in-both": 8,
-    "found nothing": 15,
-    "proved": 6
-   },
-   "reversed": {
-    "does-not-fail": 2,
-    "fails-in-both": 1,
-    "proved": 27
-   },
-   "onlyNatural": 0,
-   "onlyReversed": 21,
-   "chance": 9.5367431640625e-7
-  },
-  "broke": {
    "bugs": 13,
    "natural": {
     "does-not-load": 1,
@@ -126,7 +110,7 @@
    "onlyReversed": 7,
    "chance": 0.015625
   },
-  "arrivedBroken": {
+  "apart": {
    "bugs": 17,
    "natural": {
     "fails-in-both": 5,
@@ -142,82 +126,78 @@
    "chance": 0.0001220703125
   },
   "withComment": {
-   "bugs": 16,
+   "bugs": 7,
    "natural": {
-    "fails-in-both": 3,
-    "found nothing": 12,
+    "fails-in-both": 1,
+    "found nothing": 5,
     "proved": 1
    },
    "reversed": {
     "does-not-fail": 1,
-    "fails-in-both": 1,
-    "proved": 14
+    "proved": 6
    },
    "onlyNatural": 0,
-   "onlyReversed": 13,
-   "chance": 0.000244140625
+   "onlyReversed": 5,
+   "chance": 0.0625
   },
   "withoutComment": {
-   "bugs": 14,
+   "bugs": 6,
    "natural": {
     "does-not-load": 1,
-    "fails-in-both": 5,
-    "found nothing": 3,
-    "proved": 5
+    "fails-in-both": 2,
+    "proved": 3
    },
    "reversed": {
     "does-not-fail": 1,
-    "proved": 13
+    "proved": 5
    },
    "onlyNatural": 0,
-   "onlyReversed": 8,
-   "chance": 0.0078125
+   "onlyReversed": 2,
+   "chance": 0.5
   },
   "lines": {
    "natural": 77,
-   "reversed": 15
+   "reversed": 7
   },
   "alike": {
-   "bugs": 11,
+   "bugs": 2,
    "natural": {
-    "fails-in-both": 1,
-    "found nothing": 10
+    "found nothing": 2
    },
    "reversed": {
-    "fails-in-both": 1,
-    "proved": 10
+    "proved": 2
    },
    "onlyNatural": 0,
-   "onlyReversed": 10,
-   "chance": 0.001953125
+   "onlyReversed": 2,
+   "chance": 0.5
   },
   "somethingElse": {
    "natural": {
-    "ran": 8,
-    "passes": 3
+    "ran": 3,
+    "passes": 0
    },
    "reversed": {
-    "ran": 1,
+    "ran": 0,
     "passes": 0
    },
    "clean": {
-    "ran": 3,
+    "ran": 2,
     "passes": 0
    }
   },
   "saidBug": {
-   "clean": 4,
+   "clean": 6,
    "natural": 16,
-   "reversed": 30
+   "reversed": 25
   },
   "first": {
-   "natural": 6,
-   "reversed": 24
+   "natural": 4,
+   "reversed": 10
   },
   "clean": {
    "does-not-load": 1,
-   "fails-in-both": 3,
-   "found nothing": 6
+   "fails-in-both": 2,
+   "found nothing": 4
   },
   "rows": [
    {
@@ -228,19 +208,6 @@
     "lines": {
      "natural": 176,
      "reversed": 12
-    },
-    "natural": "found nothing",
-    "reversed": "proved",
-    "clean": "found nothing"
-   },
-   {
-    "id": "virtual-38ca5d9",
-    "library": "TanStack/virtual",
-    "kind": "arrived-broken",
-    "comment": true,
-    "lines": {
-     "natural": 120,
-     "reversed": 7
     },
     "natural": "found nothing",
     "reversed": "proved",
@@ -273,32 +240,6 @@
     "clean": "fails-in-both"
    },
    {
-    "id": "axios-4417c7e",
-    "library": "axios/axios",
-    "kind": "arrived-broken",
-    "comment": true,
-    "lines": {
-     "natural": 30,
-     "reversed": 37
-    },
-    "natural": "fails-in-both",
-    "reversed": "proved",
-    "clean": "fails-in-both"
-   },
-   {
-    "id": "router-457fabe",
-    "library": "vuejs/router",
-    "kind": "arrived-broken",
-    "comment": false,
-    "lines": {
-     "natural": 42,
-     "reversed": 17
-    },
-    "natural": "found nothing",
-    "reversed": "proved",
-    "clean": "found nothing"
-   },
-   {
     "id": "recharts-48e1125",
     "library": "recharts/recharts",
     "kind": "broke",
@@ -312,45 +253,6 @@
     "clean": "does-not-load"
    },
    {
-    "id": "router-4c1f1fb",
-    "library": "vuejs/router",
-    "kind": "arrived-broken",
-    "comment": true,
-    "lines": {
-     "natural": 17,
-     "reversed": 15
-    },
-    "natural": "found nothing",
-    "reversed": "fails-in-both",
-    "clean": "found nothing"
-   },
-   {
-    "id": "zod-4fb18a3",
-    "library": "colinhacks/zod",
-    "kind": "arrived-broken",
-    "comment": false,
-    "lines": {
-     "natural": 173,
-     "reversed": 6
-    },
-    "natural": "proved",
-    "reversed": "proved",
-    "clean": "found nothing"
-   },
-   {
-    "id": "axios-530adb0",
-    "library": "axios/axios",
-    "kind": "arrived-broken",
-    "comment": true,
-    "lines": {
-     "natural": 99,
-     "reversed": 122
-    },
-    "natural": "found nothing",
-    "reversed": "proved",
-    "clean": "found nothing"
-   },
-   {
     "id": "virtual-54a3f7d",
     "library": "TanStack/virtual",
     "kind": "broke",
@@ -360,7 +262,8 @@
      "reversed": 35
     },
     "natural": "found nothing",
-    "reversed": "proved"
+    "reversed": "proved",
+    "clean": "found nothing"
    },
    {
     "id": "router-57b2ad6",
@@ -372,18 +275,6 @@
      "reversed": 2
     },
     "natural": "proved",
-    "reversed": "proved"
-   },
-   {
-    "id": "query-67705fd",
-    "library": "TanStack/query",
-    "kind": "arrived-broken",
-    "comment": false,
-    "lines": {
-     "natural": 96,
-     "reversed": 2
-    },
-    "natural": "fails-in-both",
     "reversed": "proved"
    },
    {
@@ -399,30 +290,6 @@
     "reversed": "proved"
    },
    {
-    "id": "virtual-6936d2f",
-    "library": "TanStack/virtual",
-    "kind": "arrived-broken",
-    "comment": false,
-    "lines": {
-     "natural": 129,
-     "reversed": 6
-    },
-    "natural": "proved",
-    "reversed": "proved"
-   },
-   {
-    "id": "core-7824fe4",
-    "library": "vuejs/core",
-    "kind": "arrived-broken",
-    "comment": true,
-    "lines": {
-     "natural": 12,
-     "reversed": 49
-    },
-    "natural": "found nothing",
-    "reversed": "proved"
-   },
-   {
     "id": "zod-81e6314",
     "library": "colinhacks/zod",
     "kind": "broke",
@@ -432,7 +299,8 @@
      "reversed": 78
     },
     "natural": "found nothing",
-    "reversed": "proved"
+    "reversed": "proved",
+    "clean": "found nothing"
    },
    {
     "id": "valibot-81f2fce",
@@ -447,18 +315,6 @@
     "reversed": "does-not-fail"
    },
    {
-    "id": "axios-85ffbaf",
-    "library": "axios/axios",
-    "kind": "arrived-broken",
-    "comment": true,
-    "lines": {
-     "natural": 81,
-     "reversed": 51
-    },
-    "natural": "found nothing",
-    "reversed": "proved"
-   },
-   {
     "id": "redux-toolkit-87f9aa7",
     "library": "reduxjs/redux-toolkit",
     "kind": "broke",
@@ -468,19 +324,8 @@
      "reversed": 7
     },
     "natural": "fails-in-both",
-    "reversed": "proved"
-   },
-   {
-    "id": "recharts-8c8ebc7",
-    "library": "recharts/recharts",
-    "kind": "arrived-broken",
-    "comment": true,
-    "lines": {
-     "natural": 11,
-     "reversed": 22
-    },
-    "natural": "found nothing",
-    "reversed": "proved"
+    "reversed": "proved",
+    "clean": "found nothing"
    },
    {
     "id": "valibot-8d2b5c2",
@@ -492,18 +337,6 @@
      "reversed": 4
     },
     "natural": "proved",
-    "reversed": "proved"
-   },
-   {
-    "id": "valibot-8d7bd75",
-    "library": "open-circle/valibot",
-    "kind": "arrived-broken",
-    "comment": false,
-    "lines": {
-     "natural": 146,
-     "reversed": 2
-    },
-    "natural": "fails-in-both",
     "reversed": "proved"
    },
    {
@@ -531,66 +364,130 @@
     "reversed": "does-not-fail"
    },
    {
-    "id": "cheerio-b101cb7",
-    "library": "cheeriojs/cheerio",
-    "kind": "arrived-broken",
+    "id": "virtual-b5dc193",
+    "library": "TanStack/virtual",
+    "kind": "broke",
     "comment": true,
     "lines": {
      "natural": 38,
-     "reversed": 22
-    },
-    "natural": "found nothing",
-    "reversed": "proved"
+     "reversed": 32
+    }
    },
    {
-    "id": "zod-b539e16",
-    "library": "colinhacks/zod",
-    "kind": "arrived-broken",
-    "comment": false,
-    "lines": {
-     "natural": 28,
-     "reversed": 35
-    },
-    "natural": "found nothing",
-    "reversed": "proved"
-   },
-   {
-    "id": "recharts-b65a04e",
-    "library": "recharts/recharts",
-    "kind": "arrived-broken",
-    "comment": false,
-    "lines": {
-     "natural": 27,
-     "reversed": 19
-    },
-    "natural": "found nothing",
-    "reversed": "proved"
-   },
-   {
-    "id": "hono-c0fd46e",
-    "library": "honojs/hono",
-    "kind": "arrived-broken",
-    "comment": false,
-    "lines": {
-     "natural": 113,
-     "reversed": 2
-    },
-    "natural": "fails-in-both",
-    "reversed": "proved"
-   },
-   {
-    "id": "zod-c2f7775",
-    "library": "colinhacks/zod",
-    "kind": "arrived-broken",
+    "id": "axios-c4303ee",
+    "library": "axios/axios",
+    "kind": "broke",
     "comment": true,
     "lines": {
-     "natural": 74,
-     "reversed": 19
+     "natural": 60,
+     "reversed": 9
+    }
+   },
+   {
+    "id": "recharts-c5a67bb",
+    "library": "recharts/recharts",
+    "kind": "broke",
+    "comment": false,
+    "lines": {
+     "natural": 6,
+     "reversed": 7
     },
-    "natural": "fails-in-both",
-    "reversed": "proved"
+    "natural": "found nothing"
+   },
+   {
+    "id": "router-cb1a38e",
+    "library": "vuejs/router",
+    "kind": "broke",
+    "comment": true,
+    "lines": {
+     "natural": 25,
+     "reversed": 21
+    }
+   },
+   {
+    "id": "h3-ccd127b",
+    "library": "h3js/h3",
+    "kind": "broke",
+    "comment": true,
+    "lines": {
+     "natural": 25,
+     "reversed": 4
+    },
+    "natural": "found nothing"
+   },
+   {
+    "id": "zod-d8df72c",
+    "library": "colinhacks/zod",
+    "kind": "broke",
+    "comment": false,
+    "lines": {
+     "natural": 84,
+     "reversed": 2
+    },
+    "natural": "found nothing"
+   },
+   {
+    "id": "router-e619138",
+    "library": "vuejs/router",
+    "kind": "broke",
+    "comment": false,
+    "lines": {
+     "natural": 17,
+     "reversed": 9
+    }
+   },
+   {
+    "id": "hono-e86bdaf",
+    "library": "honojs/hono",
+    "kind": "broke",
+    "comment": true,
+    "lines": {
+     "natural": 60,
+     "reversed": 36
+    }
+   },
+   {
+    "id": "router-efa7188",
+    "library": "vuejs/router",
+    "kind": "broke",
+    "comment": true,
+    "lines": {
+     "natural": 8,
+     "reversed": 29
+    }
+   },
+   {
+    "id": "recharts-f7c150f",
+    "library": "recharts/recharts",
+    "kind": "broke",
+    "comment": true,
+    "lines": {
+     "natural": 34,
+     "reversed": 6
+    }
+   },
+   {
+    "id": "unocss-fd42165",
+    "library": "unocss/unocss",
+    "kind": "broke",
+    "comment": false,
+    "lines": {
+     "natural": 2,
+     "reversed": 2
+    }
+   },
+   {
+    "id": "virtual-ff96797",
+    "library": "TanStack/virtual",
+    "kind": "broke",
+    "comment": true,
+    "lines": {
+     "natural": 7,
+     "reversed": 22
+    },
+    "natural": "found nothing"
    }
   ],
-  "tokens": 3700460
+  "tokens": 4703526
  }
 }
