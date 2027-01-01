@@ -180,16 +180,16 @@
   },
   "somethingElse": {
    "natural": {
-    "ran": 3,
-    "passes": 0
+    "ran": 7,
+    "passes": 1
    },
    "reversed": {
-    "ran": 0,
+    "ran": 1,
     "passes": 0
    },
    "clean": {
-    "ran": 2,
-    "passes": 0
+    "ran": 5,
+    "passes": 1
    }
   },
   "saidBug": {

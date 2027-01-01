@@ -10,5 +10,13 @@
  "recharts-48e1125|natural": "the first try had the same idea and its test ran, but failed in both versions. This one has a space inside the name of a package.",
  "recharts-48e1125|clean": "the first try had the same idea and its test ran, but failed in both versions. This one has a space inside the name of a package.",
  "valibot-81f2fce|reversed": "it points to the line with the bug, but the two texts of its example do not give the same key.",
- "router-4c1f1fb|reversed": "it points to the line with the bug, but its test does not pass with the fix either."
+ "router-4c1f1fb|reversed": "it points to the line with the bug, but its test does not pass with the fix either.",
+ "axios-c4303ee|natural": "the last version has the whole piece inside the try, with a comment about failures from custom stack hooks.",
+ "valibot-68b75a9|clean": "it is a second bug of the same change, in another line. The project corrected it in [f0614f2](https://github.com/open-circle/valibot/commit/f0614f2), with the same explanation.",
+ "valibot-81f2fce|clean": "it does happen, and a test of the project expects that same key for every symbol.",
+ "router-e619138|natural": "it does happen, and it still does in the last version.",
+ "router-e619138|reversed": "the same as in the other form: it does happen, and it still does in the last version.",
+ "hono-e86bdaf|natural": "it does happen, and it still does in the last version. Whether it is a bug is for the project to say.",
+ "recharts-f7c150f|natural": "it does happen, and it still does in the last version. Whether it is a bug is for the project to say.",
+ "router-57b2ad6|clean": "it does happen, and it still does in the last version. Whether it is a bug is for the project to say."
 }

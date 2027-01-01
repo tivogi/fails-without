@@ -34,6 +34,7 @@ export function exam(all: Asked[], { lines, alike }: Totals, t: Copy, n: (value:
   }
 
   const clean = all.filter((a) => a.forms.clean)
+  const others = all.flatMap(({ forms }) => [forms.natural, forms.clean]).filter((reply) => reply?.said === 'fails-in-both').map((reply) => reply!)
   const kinds = ORDER.filter((said) => count(all, 'natural', said) || count(all, 'reversed', said) || count(all, 'clean', said))
   const row = (said: Said) => h('tr', {}, h('th', { scope: 'row' }, h('span', { class: 'kind' }, mark(said), t.said[said])), ...(['natural', 'reversed', 'clean'] as const).map((form) => h('td', {}, n(count(all, form, said)))))
   const section = h('section', { class: 'exam' },
@@ -49,7 +50,7 @@ export function exam(all: Asked[], { lines, alike }: Totals, t: Copy, n: (value:
         h('tbody', {}, ...kinds.map(row)))),
     h('div', { class: 'words' },
       h('p', { class: 'measure' }, t.size(n(lines.natural), n(lines.reversed), n(alike.bugs), n(alike.natural.proved ?? 0), n(alike.reversed.proved ?? 0))),
-      h('p', { class: 'measure' }, t.others(n(count(all, 'natural', 'fails-in-both')), n(all.filter((a) => a.forms.natural.later).length))),
+      h('p', { class: 'measure' }, t.others(n(others.length), n(others.filter((reply) => reply.later).length))),
       h('p', { class: 'measure' }, t.examLimits)))
   // It starts with one where the model saw something that the project changed later.
   show(sorted.find((a) => a.forms.natural.later) ?? sorted[0]!)

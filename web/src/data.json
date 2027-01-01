@@ -181,16 +181,16 @@
    },
    "somethingElse": {
     "natural": {
-     "ran": 3,
-     "passes": 0
+     "ran": 7,
+     "passes": 1
     },
     "reversed": {
-     "ran": 0,
+     "ran": 1,
      "passes": 0
     },
     "clean": {
-     "ran": 2,
-     "passes": 0
+     "ran": 5,
+     "passes": 1
     }
    },
    "saidBug": {
@@ -687,7 +687,8 @@
     "clean": {
      "said": "fails-in-both",
      "what": "The new `iu` flags make the scope-ID class `[a-z]` match Unicode case-folding characters, so the invalid IPv6 address `fe80::1%ethK` (containing the Kelvin sign) is now accepted. The previous ASCII-only character classes rejected it; the fix should preserve ASCII case-insensitive matching without admitting non-ASCII characters.",
-     "tries": 2
+     "tries": 2,
+     "later": true
     }
    }
   },
@@ -849,7 +850,8 @@
     "natural": {
      "said": "fails-in-both",
      "what": "When Error.prepareStackTrace returns a non-string stack, the stack-formatting code calls dummy.stack.indexOf outside the protective try block. The resulting TypeError replaces the original request error, so a caller whose adapter rejects with `failure` receives the formatting error instead of `failure`.",
-     "tries": 2
+     "tries": 2,
+     "later": true
     },
     "reversed": {
      "said": "proved",
